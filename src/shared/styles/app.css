@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Each one becomes a utility (bg-canvas, text-content-muted, border-line…), so a
+ * component never writes a raw colour. Dark is the only theme for now.
+ */
+@theme {
+  --color-canvas: #040412;
+  --color-surface: #0d1117;
+  --color-surface-raised: #161b26;
+  --color-line: #262c3a;
+  --color-content: #e6e8ee;
+  --color-content-muted: #9aa3b5;
+  --color-accent: #8b5cf6;
+  --color-accent-strong: #6d28d9;
+  --color-danger: #f87171;
+
+  --radius-card: 0.75rem;
+
+  --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-content);
+  font-family: var(--font-sans);
+}

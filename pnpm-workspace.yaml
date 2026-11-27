@@ -1,0 +1,12 @@
+# Supply-chain settings. Sirius is a single package; this file only holds pnpm settings.
+
+# Never install a version published less than a day ago (minutes).
+minimumReleaseAge: 1440
+
+# A dependency with an install script fails the install until it is reviewed and listed below.
+strictDepBuilds: true
+allowBuilds:
+  # Downloads its platform binary; reached through orval.
+  esbuild: true
+  # Only refreshes a service worker file we do not use yet.
+  msw: false

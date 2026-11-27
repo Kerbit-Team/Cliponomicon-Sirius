@@ -1,0 +1,12 @@
+dist
+coverage
+node_modules
+playwright-report
+test-results
+pnpm-lock.yaml
+src/routeTree.gen.ts
+src/shared/api/generated
+openapi.json
+
+# Markdown is written by hand under its own line caps; Prettier would re-align its tables.
+*.md
