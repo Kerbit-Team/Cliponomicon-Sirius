@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# Runs every project command inside the development container, so nothing but Docker has to be
+# installed on the machine. See README.md.
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+# The container runs as you, so the files it writes into the repo are yours.
+SIRIUS_UID="$(id -u)"
+SIRIUS_GID="$(id -g)"
+export SIRIUS_UID SIRIUS_GID
+
+compose=(docker compose -f docker-compose.dev.yml)
+
+usage() {
+  cat <<'EOF'
+Uso: ./run <comando> [argumentos]
+
+  dev                Arranca el servidor de desarrollo en http://localhost:5173
+  install            Instala las dependencias (pnpm install)
+  check              Documentación, tipos, lint, formato y tests: lo que debe pasar antes de
+                     una merge request
+  lint | typecheck | format | format:check | test | test:watch | build
+                     Cualquier script de package.json
+  test:e2e           Tests de extremo a extremo (Playwright) contra el build de producción
+  shot <ruta> [nombre]
+                     Capturas de esa ruta a 1920, 1280 y 390 px en test-results/shots/
+  api:generate       Regenera el cliente de la API desde openapi.json
+  api:pull           Actualiza openapi.json desde el backend de SIRIUS_OPENAPI_URL
+  pnpm <args>        Ejecuta pnpm con los argumentos dados (p. ej. ./run pnpm add zod)
+  mr create|update|show|comments [--title T] [--reviewer U] [--draft|--ready]
+                     La merge request de la rama actual en GitLab; la descripción, por stdin
+  shell              Abre una terminal dentro del contenedor
+  image              Construye la imagen de producción como sirius:local
+  down               Para y elimina los contenedores de desarrollo
+EOF
+}
+
+# --build keeps the image in step with the Dockerfile (a no-op when nothing changed).
+# Without a terminal (an agent, CI) compose must not allocate a TTY.
+run_flags=(--rm --build --quiet-build)
+if [[ ! -t 0 || ! -t 1 ]]; then
+  run_flags+=(-T)
+fi
+
+in_container() {
+  "${compose[@]}" run "${run_flags[@]}" "$@"
+}
+
+# Marks the last install done through this script; pnpm's own files are rewritten on every run.
+install_marker=node_modules/.sirius-installed
+
+install() {
+  in_container app pnpm install "$@"
+  touch "$install_marker"
+}
+
+# Installs when there is no node_modules, or when the lockfile or package.json changed since the
+# last install (a pull, a merge of develop, a new dependency).
+ensure_installed() {
+  if [[ ! -e "$install_marker" || pnpm-lock.yaml -nt "$install_marker" \
+    || package.json -nt "$install_marker" ]]; then
+    echo "run: dependencias desactualizadas o sin instalar; instalando..." >&2
+    install
+  fi
+}
+
+if [[ $# -eq 0 ]]; then
+  usage
+  exit 1
+fi
+
+command="$1"
+shift
+
+if [[ "$command" != -h && "$command" != --help && "$command" != help ]] \
+  && ! command -v docker >/dev/null 2>&1; then
+  echo "run: no se encuentra 'docker'. Instala Docker y Docker Compose." >&2
+  exit 127
+fi
+
+case "$command" in
+  -h | --help | help)
+    usage
+    ;;
+  dev)
+    exec "${compose[@]}" up --build app "$@"
+    ;;
+  down)
+    exec "${compose[@]}" --profile e2e down "$@"
+    ;;
+  install)
+    install "$@"
+    ;;
+  check)
+    tools/check_agents_md.sh
+    ensure_installed
+    in_container app pnpm check "$@"
+    ;;
+  shot)
+    ensure_installed
+    "${compose[@]}" --profile e2e run "${run_flags[@]}" e2e node tools/shot.mjs "$@"
+    ;;
+  pnpm)
+    in_container app pnpm "$@"
+    ;;
+  mr)
+    if [[ ! -f settings.env ]]; then
+      echo "run: falta settings.env con GITLAB_URL y GITLAB_TOKEN." >&2
+      exit 1
+    fi
+    set -a
+    # shellcheck disable=SC1091
+    . ./settings.env
+    set +a
+    SIRIUS_BRANCH="$(git branch --show-current)"
+    SIRIUS_GITLAB_PROJECT="$(git remote get-url origin | sed -E 's#^.*://[^/]+/##; s#\.git$##')"
+    export SIRIUS_BRANCH SIRIUS_GITLAB_PROJECT
+    # Always without a TTY, so the description can be piped in.
+    "${compose[@]}" run --rm --build --quiet-build -T \
+      -e GITLAB_URL -e GITLAB_TOKEN -e SIRIUS_BRANCH -e SIRIUS_GITLAB_PROJECT \
+      app node tools/mr.mjs "$@"
+    ;;
+  shell)
+    in_container app bash "$@"
+    ;;
+  image)
+    exec docker build --target runtime --tag sirius:local "$@" .
+    ;;
+  test:e2e)
+    ensure_installed
+    "${compose[@]}" --profile e2e run "${run_flags[@]}" e2e pnpm test:e2e "$@"
+    ;;
+  *)
+    ensure_installed
+    in_container app pnpm "$command" "$@"
+    ;;
+esac

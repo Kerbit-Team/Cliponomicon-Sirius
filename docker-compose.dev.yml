@@ -1,0 +1,41 @@
+# Development environment. Use it through ./run, which sets SIRIUS_UID and SIRIUS_GID so that
+# files written from the container (node_modules, the lockfile, generated code) belong to you.
+name: sirius-dev
+
+x-dev: &dev
+  user: '${SIRIUS_UID:-1000}:${SIRIUS_GID:-1000}'
+  working_dir: /app
+  init: true
+  volumes:
+    # node_modules lives in the bind mount, so the editor on the host sees it.
+    - .:/app
+    - pnpm-store:/pnpm-store
+  env_file:
+    - path: .env
+      required: false
+  extra_hosts:
+    # Lets the container reach a backend running on the host machine.
+    - 'host.docker.internal:host-gateway'
+
+services:
+  app:
+    <<: *dev
+    build:
+      context: .
+      target: dev
+    ports:
+      - '${SIRIUS_DEV_PORT:-5173}:5173'
+    command: sh -c "pnpm install && pnpm dev"
+
+  e2e:
+    <<: *dev
+    build:
+      context: .
+      target: e2e
+    profiles: ['e2e']
+    environment:
+      CI: '${CI:-}'
+    command: pnpm test:e2e
+
+volumes:
+  pnpm-store:

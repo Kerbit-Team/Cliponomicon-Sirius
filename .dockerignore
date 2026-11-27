@@ -1,0 +1,27 @@
+.git
+.gitignore
+.claude
+.vscode
+.idea
+
+node_modules
+dist
+coverage
+playwright-report
+test-results
+.pnpm-store
+
+# Secrets and local configuration never enter an image.
+.env
+.env.*
+*.env
+!.env.example
+
+docs
+tests
+tools
+**/AGENTS.md
+README.md
+docker-compose*.yml
+Dockerfile
+run
