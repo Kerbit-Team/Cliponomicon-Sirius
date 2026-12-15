@@ -91,4 +91,5 @@ están su detalle y su motivo.
 - **pnpm no instala versiones de menos de un día y bloquea los scripts de instalación no
   revisados.** Si una instalación falla por eso, se pregunta; no se desactiva la protección.
 - **Añadir, quitar o actualizar una dependencia pide permiso siempre**: `.claude/settings.json`
-  obliga a confirmar `./run pnpm add`, `remove` y `update`, aunque el resto de `./run` no pregunte.
+  obliga a confirmar todo `./run pnpm` y las órdenes directas (`./run add`, `rm`, `update`…),
+  aunque el resto de `./run` no pregunte.

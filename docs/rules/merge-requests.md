@@ -47,6 +47,23 @@ reglas; aquí está cómo se cumplen y por qué. Abrir y cerrar una sesión est�
 - **Un push publica**, por eso lo pide una persona. Dicho una vez para una rama, vale para los
   siguientes push de esa rama, nunca para otra.
 
+## Los hooks de git
+
+Viven en `.githooks/` y frenan a cualquiera, persona o agente (decidido por raider, 2026-12-15).
+Evitan un descuido, no a quien quiera saltárselos: la barrera real es proteger las ramas en GitLab.
+
+| Hook | Rechaza |
+|---|---|
+| `pre-commit`, `pre-merge-commit` | Un commit en `develop` o `main`; un `.env`, código generado o un `CLAUDE.md` |
+| `commit-msg` | Un título con prefijo de tipo, como `feat:` |
+| `pre-push` | Un push a `develop` o `main`, uno forzado, o uno con `tools/check_agents_md.sh` en rojo |
+
+- **`pre-push` no ejecuta `./run check`**: una MR en borrador se sube a medias. Sigue siendo
+  obligatorio antes de pedir la revisión.
+- **Un rechazo se arregla.** Si el hook se equivoca, el agente para y lo dice; saltárselo con
+  `--no-verify` solo lo decide y lo hace una persona.
+- **Un cambio en un hook lleva su caso** en `tools/test_githooks.sh`.
+
 ## Una tarea sin plan guarda su estado en la MR
 
 Una tarea `feat/`, `fix/`, `chore/` o `docs/` no tiene plan ni doc de trabajo donde escribir las

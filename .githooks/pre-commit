@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Stops a commit that breaks a rule of AGENTS.md by accident: one made on develop or main, or one
+# that adds a secret, generated code or a CLAUDE.md. A guard against slips, not a security boundary:
+# only the branch protection in GitLab is one. Tested by tools/test_githooks.sh.
+set -euo pipefail
+
+failed=0
+reject() {
+  echo "pre-commit: $*" >&2
+  failed=1
+}
+
+# Empty on a detached HEAD.
+branch="$(git symbolic-ref --short -q HEAD || true)"
+case "$branch" in
+  develop | main)
+    reject "no se hace commit en '$branch'. Crea una rama: git switch -c <tipo>/<qué> --no-track origin/develop"
+    ;;
+esac
+
+while IFS= read -r -d '' file; do
+  case "${file##*/}" in
+    .env.example) ;;
+    .env | .env.* | *.env)
+      reject "$file: puede llevar secretos. Sácalo con: git restore --staged -- '$file'"
+      ;;
+    CLAUDE.md | CLAUDE.local.md)
+      reject "$file: taparía todos los AGENTS.md. Su contenido va en un AGENTS.md"
+      ;;
+  esac
+  case "$file" in
+    src/routeTree.gen.ts | src/shared/api/generated/*)
+      reject "$file: es código generado, no se sube"
+      ;;
+  esac
+done < <(git diff --cached --name-only --no-renames --diff-filter=d -z)
+
+if ((failed)); then
+  echo "pre-commit: commit rechazado. Las reglas: docs/rules/merge-requests.md" >&2
+  exit 1
+fi
