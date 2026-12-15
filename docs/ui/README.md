@@ -86,6 +86,17 @@ cambio pequeño que mirar. Tiene 150 líneas como máximo, como las reglas.
 - **Tokens**: ningún color, radio o espaciado escrito a mano.
 - **Textos**: todos son claves; ninguno se corta ni rompe la caja con un 40 % más de longitud.
 - **Movimiento**: respeta `prefers-reduced-motion`.
+- **Nada se desplaza de lado** (raider, 2026-12-13). En escritorio, el contenido va en filas
+  completas; en móvil, uno debajo de otro, o en un carrusel con flechas si son pocos elementos
+  del mismo tipo. Una barra de chips enseña los que caben en una línea, y el resto va a otro
+  sitio (un panel). Motivo: la gente espera bajar, no ir de lado. En las pruebas de NN/g, las
+  flechas a menudo pasaban desapercibidas
+  ([artículo](https://www.nngroup.com/articles/horizontal-scrolling/)), y nadie se desplazó de
+  lado: el borde derecho de la pantalla es una barrera casi infranqueable, mientras que el de
+  abajo solo frena el desplazamiento
+  ([artículo](https://www.nngroup.com/articles/horizontal-attention-leans-left/)). En las de
+  Baymard, una zona con scroll lateral se comía el gesto de bajar por la página
+  ([artículo](https://baymard.com/research-articles/mobile-app-ux-trends)).
 
 ## Lo que se conserva del frontend anterior
 
