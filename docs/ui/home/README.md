@@ -1,8 +1,9 @@
 # Home
 
-**Estado:** diseño en el canvas, sexta vuelta aplicada; falta que la mire quien conduce y
-comentarla con el equipo. Sin código. Dónde está, en la
-[ronda de diseño](rondas/2026-12-13-diseno.md). · **Ruta:** `/`
+**Estado:** diseño en el canvas, sexta vuelta aplicada; falta que la mire raider y comentarla
+con el equipo ([ronda de diseño](rondas/2026-12-13-diseno.md)). El código empieza en la
+[ronda del esqueleto](rondas/2026-12-16-esqueleto.md): `src/features/home/` montada en `/`, aún
+sin ninguna pieza. · **Ruta:** `/`
 
 ## El encargo
 

@@ -1,7 +1,7 @@
 # Esqueleto — Home
 
-**Estado:** preguntas respondidas; se crea `src/features/home/` y se monta en `/`, con lo
-mismo que enseñaba la ruta. · **Rama:** `ui/home-esqueleto`
+**Estado:** `src/features/home/` creada y montada en `/`, con lo mismo que enseñaba la ruta;
+falta que la mire vexo. · **Rama:** `ui/home-esqueleto`
 **Conduce:** vexo
 
 ## El encargo
@@ -33,9 +33,9 @@ Preguntas y respuestas (vexo, 2026-12-16):
 
 ## Dónde está
 
-- **Lo último:** la ronda abre con sus preguntas respondidas; aún no hay código.
-- **Qué viene:** crear la carpeta y `HomePage`, montarla en `/` y pasar `./run check` y
-  `./run test:e2e`.
+- **Lo último:** la carpeta y `HomePage` están creadas, y la ruta `/` solo la monta. Pasan
+  `./run check` (30 tests) y `./run test:e2e` (2 tests). En pantalla no cambia nada.
+- **Qué viene:** que vexo diga si el esqueleto vale; después, la primera pieza del diseño.
 
 ## Preguntas abiertas
 
