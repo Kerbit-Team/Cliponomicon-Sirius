@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Rejects a title with a type prefix ("feat: ..."): the branch already names the type.
+# See docs/rules/merge-requests.md.
+set -euo pipefail
+
+# The title is the first line that is neither blank nor a comment.
+title="$(grep -m 1 -vE '^(#|[[:space:]]*$)' "$1" || true)"
+types='feat|fix|docs|chore|refactor|test|style|perf|build|ci|revert'
+
+if [[ "$title" =~ ^($types)(\([^\)]*\))?!?: ]]; then
+  echo "commit-msg: el título lleva un prefijo de tipo: '$title'" >&2
+  echo "commit-msg: va en imperativo y sin prefijo, p. ej. 'Añade el filtro por categoría'" >&2
+  exit 1
+fi

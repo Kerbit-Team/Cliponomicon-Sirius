@@ -21,7 +21,7 @@ este repo: su pipeline no vive aquí.
 |---|---|
 | `./run install` | Instala las dependencias dentro del contenedor |
 | `./run dev` | Arranca el servidor de desarrollo en `http://localhost:5173`, con recarga en caliente |
-| `./run check` | Comprueba la documentación y después tipos, lint, formato y tests. **Es lo que tiene que pasar antes de una MR** |
+| `./run check` | Comprueba la documentación y los hooks de git, y después tipos, lint, formato y tests. **Es lo que tiene que pasar antes de una MR** |
 | `./run lint` · `./run typecheck` · `./run format:check` | Cada parte por separado |
 | `./run format` | Reescribe los ficheros con el formato de Prettier |
 | `./run test` · `./run test:watch` | Tests de Vitest. Admite argumentos: `./run test src/features/clips` |
@@ -44,6 +44,11 @@ puerto 8080 y responde en `/healthz`.
 `tools/check_agents_md.sh` es la parte de `./run check` que corre en el equipo, sin Docker:
 límites de líneas, enlaces rotos, versión de Playwright igual en `package.json` y `Dockerfile`,
 línea `**Estado:**` en planes y rondas, y ningún `CLAUDE.md`.
+
+**Cualquier `./run` activa los hooks de `.githooks/`** en ese clon, poniendo `core.hooksPath`. Si
+el clon ya tenía hooks propios no los toca, y avisa de que los del repo no están activos. Qué
+rechaza cada uno está en [merge-requests.md](merge-requests.md). `tools/test_githooks.sh` los
+prueba en un repo temporal, también sin Docker.
 
 ## Mientras se trabaja
 
@@ -82,9 +87,11 @@ qué es.
 1. Docker con el plugin de compose, y tu usuario en el grupo `docker`.
 2. Acceso a GitLab configurado en git (el agente no pide ni guarda credenciales).
 3. `cp .env.example .env` y ajusta el backend al que apuntas.
-4. `./run install` y `./run check`: los dos pasan antes de tocar nada.
+4. `./run install` y `./run check`: los dos pasan antes de tocar nada. El primer `./run` activa
+   también los hooks de git.
 5. Crea tu `settings.env` con tus propias claves, para que el agente lea Outline y gestione las
    merge requests.
+6. Claude Code 2.1.277 o posterior (`claude --version`): uno anterior no lee `AGENTS.md`.
 
 ## El token de GitLab
 

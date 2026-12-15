@@ -6,6 +6,7 @@ herramienta de preguntas, `.claude/settings.json`), otro agente usa su equivalen
 
 **No hay `CLAUDE.md` ni `CLAUDE.local.md` en el repo.** Claude Code solo lee un `AGENTS.md` cuando
 no hay uno de esos en su carpeta o por encima, así que uno solo taparía en silencio todas las notas.
+Hace falta Claude Code 2.1.277 o posterior: uno anterior no lee este fichero y no avisa.
 
 **Este fichero tiene 200 líneas como máximo; cualquier otro `AGENTS.md` y cualquier fichero de
 `docs/rules/`, 150.** La raíz se lee entera en cada sesión, así que su longitud se paga siempre.
@@ -20,6 +21,18 @@ un grupo de amigos (listado con filtros, reproductor, subida, reacciones, coment
 clipeadores, MultiPOV). Es una SPA en React + TypeScript servida por nginx, que sustituye al
 frontend anterior. El backend es un servicio aparte (Polaris) y **está cambiando**: su contrato se
 lee del esquema OpenAPI, nunca de la memoria.
+
+## Comandos
+
+Todo pasa por `./run`, dentro de Docker; nunca `pnpm`, `npx` ni `node` en el equipo. La lista
+completa está en [environment.md](docs/rules/environment.md).
+
+```bash
+./run dev               # servidor de desarrollo en http://localhost:5173
+./run test <carpeta>    # los tests de lo que tocas
+./run typecheck         # tipos
+./run check             # todo lo que debe pasar antes de una MR
+```
 
 ## Quién es quién
 
@@ -124,6 +137,10 @@ documentación. El cómo está en [merge-requests.md](docs/rules/merge-requests.
    verificó. El agente crea y actualiza la MR con `./run mr`.
 6. **Si la rama choca con `develop`, se mergea `develop` dentro**: ni rebase ni push forzado.
 7. **Informa del enlace de la MR y para.** Una rama mergeada no recibe más push.
+
+**Los hooks de `.githooks/` rechazan los descuidos** (commit o push a `develop` o `main`, secretos,
+push forzado). Un rechazo se arregla, no se rodea: el agente nunca usa `--no-verify` ni cambia la
+ruta de los hooks ([merge-requests.md](docs/rules/merge-requests.md)).
 
 **Cambiar de rama o cerrar la sesión exige el árbol limpio**, con un commit de guardado y nunca
 stash ([session.md](docs/rules/session.md)).

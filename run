@@ -18,8 +18,8 @@ Uso: ./run <comando> [argumentos]
 
   dev                Arranca el servidor de desarrollo en http://localhost:5173
   install            Instala las dependencias (pnpm install)
-  check              Documentación, tipos, lint, formato y tests: lo que debe pasar antes de
-                     una merge request
+  check              Documentación, hooks de git, tipos, lint, formato y tests: lo que debe
+                     pasar antes de una merge request
   lint | typecheck | format | format:check | test | test:watch | build
                      Cualquier script de package.json
   test:e2e           Tests de extremo a extremo (Playwright) contra el build de producción
@@ -73,10 +73,28 @@ fi
 command="$1"
 shift
 
-if [[ "$command" != -h && "$command" != --help && "$command" != help ]] \
-  && ! command -v docker >/dev/null 2>&1; then
-  echo "run: no se encuentra 'docker'. Instala Docker y Docker Compose." >&2
-  exit 127
+# Points this clone at the hooks in .githooks/. Hooks somebody already set up are left alone.
+enable_hooks() {
+  local current own
+  git rev-parse --git-dir >/dev/null 2>&1 || return 0
+  current="$(git config --get core.hooksPath || true)"
+  [[ "$current" == .githooks ]] && return 0
+  own="$(find "$(git rev-parse --git-common-dir)/hooks" -type f ! -name '*.sample' \
+    2>/dev/null || true)"
+  if [[ -n "$current" || -n "$own" ]]; then
+    echo "run: este clon ya tiene sus propios hooks de git; los de .githooks/ no están activos." >&2
+  elif git config core.hooksPath .githooks; then
+    echo "run: hooks de git activados (.githooks/)." >&2
+  fi
+  return 0
+}
+
+if [[ "$command" != -h && "$command" != --help && "$command" != help ]]; then
+  enable_hooks
+  if ! command -v docker >/dev/null 2>&1; then
+    echo "run: no se encuentra 'docker'. Instala Docker y Docker Compose." >&2
+    exit 127
+  fi
 fi
 
 case "$command" in
@@ -94,6 +112,7 @@ case "$command" in
     ;;
   check)
     tools/check_agents_md.sh
+    tools/test_githooks.sh
     ensure_installed
     in_container app pnpm check "$@"
     ;;

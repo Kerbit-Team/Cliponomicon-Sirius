@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+# Stops a push to develop or main and any push that rewrites a remote branch, then checks the
+# documentation. It leaves out types, lint and tests: a draft may be pushed half done, and
+# `./run check` is still required before asking for a review. Tested by tools/test_githooks.sh.
+set -euo pipefail
+
+failed=0
+updates=0
+reject() {
+  echo "pre-push: $*" >&2
+  failed=1
+}
+
+# git sends one line per ref; an all-zero id means "does not exist" (a new or deleted branch).
+while read -r _ local_id remote_ref remote_id; do
+  case "$remote_ref" in
+    refs/heads/develop | refs/heads/main)
+      reject "nada va directo a '${remote_ref#refs/heads/}': llega por una merge request"
+      continue
+      ;;
+    refs/heads/*) ;;
+    *) continue ;;
+  esac
+
+  [[ "$local_id" =~ ^0+$ ]] && continue
+  updates=$((updates + 1))
+
+  if [[ ! "$remote_id" =~ ^0+$ ]] \
+    && ! git merge-base --is-ancestor "$remote_id" "$local_id" 2>/dev/null; then
+    reject "'${remote_ref#refs/heads/}' perdería commits del remoto. Sin push forzado: git fetch y mergea"
+  fi
+done
+
+if ((failed)); then
+  echo "pre-push: push rechazado. Las reglas: docs/rules/merge-requests.md" >&2
+  exit 1
+fi
+
+if ((updates)) && ! report="$(tools/check_agents_md.sh 2>&1)"; then
+  echo "$report" >&2
+  echo "pre-push: push rechazado, la documentación no pasa su comprobación" >&2
+  exit 1
+fi

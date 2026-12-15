@@ -24,6 +24,9 @@ cd sirius
 en <http://localhost:5173>, con recarga en caliente. Las dependencias quedan en `node_modules/`
 dentro del repo, así que el editor las ve con normalidad.
 
+Cualquier `./run` activa también los hooks de git del repo (`.githooks/`), que rechazan un commit o
+un push directo a `develop` o `main`.
+
 Por defecto, las peticiones a `/api` se reenvían a un backend en el puerto 8000 de tu equipo. Para
 apuntar a otro, copia `.env.example` a `.env` y cambia `SIRIUS_API_PROXY_TARGET`.
 
@@ -35,7 +38,7 @@ Todo se ejecuta con `./run`, que lanza el comando dentro del contenedor.
 |---|---|
 | `./run dev` | Servidor de desarrollo en el puerto 5173 |
 | `./run install` | Instala las dependencias |
-| `./run check` | Documentación, tipos, lint, formato y tests; debe pasar antes de una merge request |
+| `./run check` | Documentación, hooks de git, tipos, lint, formato y tests; debe pasar antes de una merge request |
 | `./run test` | Tests unitarios (Vitest), una pasada |
 | `./run test:watch` | Tests unitarios en modo observación |
 | `./run test:e2e` | Tests de extremo a extremo (Playwright) contra el build de producción |

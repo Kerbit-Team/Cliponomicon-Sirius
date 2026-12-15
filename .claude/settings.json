@@ -3,6 +3,7 @@
     "allow": [
       "Bash(./run *)",
       "Bash(tools/check_agents_md.sh)",
+      "Bash(tools/test_githooks.sh)",
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(git log *)",
@@ -16,16 +17,31 @@
       "Bash(git mv *)"
     ],
     "ask": [
-      "Bash(./run pnpm add *)",
-      "Bash(./run pnpm remove *)",
-      "Bash(./run pnpm update *)",
-      "Bash(./run pnpm up *)"
+      "Bash(./run pnpm *)",
+      "Bash(./run add *)",
+      "Bash(./run i *)",
+      "Bash(./run remove *)",
+      "Bash(./run rm *)",
+      "Bash(./run un *)",
+      "Bash(./run uninstall *)",
+      "Bash(./run up *)",
+      "Bash(./run update *)",
+      "Bash(./run upgrade *)"
     ],
     "deny": [
       "Read(./settings.env)",
       "Read(./**/*.env)",
       "Bash(git push *--force*)",
-      "Bash(git push *-f*)",
+      "Bash(git push -f *)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
+      "Bash(git push +*)",
+      "Bash(git push * +*)",
+      "Bash(git *--no-verify*)",
+      "Bash(git commit -n *)",
+      "Bash(git commit * -n)",
+      "Bash(git commit * -n *)",
+      "Bash(git *core.hooksPath*)",
       "Bash(git rebase *)",
       "Bash(git stash *)"
     ]
