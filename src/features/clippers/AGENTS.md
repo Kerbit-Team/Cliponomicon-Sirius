@@ -16,7 +16,6 @@ Todo.
 
 ## Depende del backend
 
-**Hoy no se puede construir con datos reales**: listar usuarios es solo de admin, y el perfil y
-el avatar de otra persona solo los ve ella misma o un rol superior. Falta un listado público de
-clipeadores con sus recuentos. No están definidos el desempate de la categoría estrella ni qué
-pasa cuando alguien se queda sin clips.
+Ya se puede construir: `GET /clippers` es público, busca por nombre, pagina con `limit`/`offset` y
+trae foto, recuento, categoría y clip estrella. Los dos últimos pueden ser `null`. El avatar de
+`/clippers/{id}/avatar` se sirve sin sesión, así que vale para un `<img>`.

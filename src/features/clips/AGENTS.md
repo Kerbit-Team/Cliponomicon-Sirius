@@ -30,5 +30,5 @@ Todo. El listado con datos reales es el primer paso, porque casi todo lo demás 
 
 ## Depende del backend
 
-Visto y no visto, paginación por cursor, carrusel, enlaces temporales y sugerencias de tags no
-existen todavía. El listado actual pagina con `limit`/`offset` y mezcla vídeos sin procesar.
+La paginación por cursor y las sugerencias de tags no existen todavía. El listado pagina con
+`limit`/`offset` y mezcla vídeos sin procesar.

@@ -1,850 +1,19 @@
 {
   "components": {
     "schemas": {
-      "AdminAuditEntryResponse": {
+      "AccessRuleRequest": {
+        "description": "One rule of a clip (the ACL, B-068): who, allow or block, and which action.",
         "properties": {
           "action": {
-            "title": "Action",
-            "type": "string"
+            "$ref": "#/components/schemas/Action"
           },
-          "actorUsername": {
-            "title": "Actorusername",
-            "type": "string"
+          "effect": {
+            "$ref": "#/components/schemas/Effect"
           },
-          "createdAt": {
-            "format": "date-time",
-            "title": "Createdat",
-            "type": "string"
+          "subject": {
+            "$ref": "#/components/schemas/SubjectType"
           },
-          "entity": {
-            "title": "Entity",
-            "type": "string"
-          },
-          "id": {
-            "title": "Id",
-            "type": "string"
-          },
-          "result": {
-            "title": "Result",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "actorUsername",
-          "action",
-          "entity",
-          "result",
-          "createdAt"
-        ],
-        "title": "AdminAuditEntryResponse",
-        "type": "object"
-      },
-      "AdminConfigEntryResponse": {
-        "properties": {
-          "category": {
-            "title": "Category",
-            "type": "string"
-          },
-          "key": {
-            "title": "Key",
-            "type": "string"
-          },
-          "value": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "integer"
-              },
-              {
-                "type": "number"
-              },
-              {
-                "type": "boolean"
-              },
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Value"
-          },
-          "valueType": {
-            "title": "Valuetype",
-            "type": "string"
-          }
-        },
-        "required": [
-          "key",
-          "value",
-          "valueType",
-          "category"
-        ],
-        "title": "AdminConfigEntryResponse",
-        "type": "object"
-      },
-      "AdminDashboardResponse": {
-        "properties": {
-          "recentFailures": {
-            "items": {
-              "$ref": "#/components/schemas/AdminVideoSummaryResponse"
-            },
-            "title": "Recentfailures",
-            "type": "array"
-          },
-          "recentUploads": {
-            "items": {
-              "$ref": "#/components/schemas/AdminVideoSummaryResponse"
-            },
-            "title": "Recentuploads",
-            "type": "array"
-          },
-          "services": {
-            "items": {
-              "$ref": "#/components/schemas/AdminServiceStatusResponse"
-            },
-            "title": "Services",
-            "type": "array"
-          },
-          "totals": {
-            "$ref": "#/components/schemas/AdminDashboardTotalsResponse"
-          }
-        },
-        "required": [
-          "totals",
-          "services",
-          "recentFailures",
-          "recentUploads"
-        ],
-        "title": "AdminDashboardResponse",
-        "type": "object"
-      },
-      "AdminDashboardTotalsResponse": {
-        "properties": {
-          "activeJobs": {
-            "title": "Activejobs",
-            "type": "integer"
-          },
-          "failed": {
-            "title": "Failed",
-            "type": "integer"
-          },
-          "failedJobs": {
-            "title": "Failedjobs",
-            "type": "integer"
-          },
-          "pending": {
-            "title": "Pending",
-            "type": "integer"
-          },
-          "processing": {
-            "title": "Processing",
-            "type": "integer"
-          },
-          "queuedJobs": {
-            "title": "Queuedjobs",
-            "type": "integer"
-          },
-          "ready": {
-            "title": "Ready",
-            "type": "integer"
-          },
-          "videos": {
-            "title": "Videos",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "videos",
-          "pending",
-          "processing",
-          "ready",
-          "failed",
-          "queuedJobs",
-          "activeJobs",
-          "failedJobs"
-        ],
-        "title": "AdminDashboardTotalsResponse",
-        "type": "object"
-      },
-      "AdminProcessingErrorResponse": {
-        "properties": {
-          "attempt": {
-            "title": "Attempt",
-            "type": "integer"
-          },
-          "createdAt": {
-            "format": "date-time",
-            "title": "Createdat",
-            "type": "string"
-          },
-          "durationMs": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Durationms"
-          },
-          "errorMessage": {
-            "title": "Errormessage",
-            "type": "string"
-          },
-          "errorType": {
-            "title": "Errortype",
-            "type": "string"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "jobId": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Jobid"
-          },
-          "videoId": {
-            "format": "uuid",
-            "title": "Videoid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "videoId",
-          "attempt",
-          "errorType",
-          "errorMessage",
-          "jobId",
-          "durationMs",
-          "createdAt"
-        ],
-        "title": "AdminProcessingErrorResponse",
-        "type": "object"
-      },
-      "AdminQueueJobResponse": {
-        "properties": {
-          "attempts": {
-            "title": "Attempts",
-            "type": "integer"
-          },
-          "enqueuedAt": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Enqueuedat"
-          },
-          "id": {
-            "title": "Id",
-            "type": "string"
-          },
-          "status": {
-            "title": "Status",
-            "type": "string"
-          },
-          "videoId": {
-            "title": "Videoid",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "videoId",
-          "status",
-          "attempts",
-          "enqueuedAt"
-        ],
-        "title": "AdminQueueJobResponse",
-        "type": "object"
-      },
-      "AdminRawLogLineResponse": {
-        "properties": {
-          "createdAt": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Createdat"
-          },
-          "line": {
-            "title": "Line",
-            "type": "string"
-          },
-          "source": {
-            "title": "Source",
-            "type": "string"
-          }
-        },
-        "required": [
-          "line",
-          "source",
-          "createdAt"
-        ],
-        "title": "AdminRawLogLineResponse",
-        "type": "object"
-      },
-      "AdminServiceStatusResponse": {
-        "properties": {
-          "detail": {
-            "title": "Detail",
-            "type": "string"
-          },
-          "name": {
-            "title": "Name",
-            "type": "string"
-          },
-          "status": {
-            "title": "Status",
-            "type": "string"
-          }
-        },
-        "required": [
-          "name",
-          "status",
-          "detail"
-        ],
-        "title": "AdminServiceStatusResponse",
-        "type": "object"
-      },
-      "AdminUserDetailResponse": {
-        "properties": {
-          "authProvider": {
-            "$ref": "#/components/schemas/AuthProvider",
-            "default": "local"
-          },
-          "createdAt": {
-            "format": "date-time",
-            "title": "Createdat",
-            "type": "string"
-          },
-          "displayName": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Displayname"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "isActive": {
-            "title": "Isactive",
-            "type": "boolean"
-          },
-          "lastLoginAt": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Lastloginat"
-          },
-          "oidcEmail": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Oidcemail"
-          },
-          "oidcGroups": {
-            "items": {
-              "type": "string"
-            },
-            "title": "Oidcgroups",
-            "type": "array"
-          },
-          "oidcName": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Oidcname"
-          },
-          "oidcSubject": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Oidcsubject"
-          },
-          "recentVideos": {
-            "items": {
-              "$ref": "#/components/schemas/AdminVideoSummaryResponse"
-            },
-            "title": "Recentvideos",
-            "type": "array"
-          },
-          "role": {
-            "$ref": "#/components/schemas/UserRole"
-          },
-          "updatedAt": {
-            "format": "date-time",
-            "title": "Updatedat",
-            "type": "string"
-          },
-          "username": {
-            "title": "Username",
-            "type": "string"
-          },
-          "videoCount": {
-            "title": "Videocount",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "id",
-          "username",
-          "displayName",
-          "role",
-          "isActive",
-          "videoCount",
-          "lastLoginAt",
-          "createdAt",
-          "updatedAt",
-          "recentVideos"
-        ],
-        "title": "AdminUserDetailResponse",
-        "type": "object"
-      },
-      "AdminUserResponse": {
-        "properties": {
-          "authProvider": {
-            "$ref": "#/components/schemas/AuthProvider",
-            "default": "local"
-          },
-          "displayName": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Displayname"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "isActive": {
-            "title": "Isactive",
-            "type": "boolean"
-          },
-          "oidcEmail": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Oidcemail"
-          },
-          "oidcName": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Oidcname"
-          },
-          "role": {
-            "$ref": "#/components/schemas/UserRole"
-          },
-          "username": {
-            "title": "Username",
-            "type": "string"
-          },
-          "videoCount": {
-            "title": "Videocount",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "id",
-          "username",
-          "displayName",
-          "role",
-          "isActive",
-          "videoCount"
-        ],
-        "title": "AdminUserResponse",
-        "type": "object"
-      },
-      "AdminUserUpdateRequest": {
-        "properties": {
-          "isActive": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Isactive"
-          },
-          "role": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/UserRole"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          }
-        },
-        "title": "AdminUserUpdateRequest",
-        "type": "object"
-      },
-      "AdminVideoDetailResponse": {
-        "properties": {
-          "createdAt": {
-            "format": "date-time",
-            "title": "Createdat",
-            "type": "string"
-          },
-          "durationSeconds": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Durationseconds"
-          },
-          "height": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Height"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "latestProcessingError": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AdminProcessingErrorResponse"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "originalFilename": {
-            "title": "Originalfilename",
-            "type": "string"
-          },
-          "ownerId": {
-            "format": "uuid",
-            "title": "Ownerid",
-            "type": "string"
-          },
-          "ownerUsername": {
-            "title": "Ownerusername",
-            "type": "string"
-          },
-          "processingStatus": {
-            "$ref": "#/components/schemas/VideoProcessingStatus"
-          },
-          "sourceCreatedAt": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Sourcecreatedat"
-          },
-          "thumbnailPath": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Thumbnailpath"
-          },
-          "title": {
-            "title": "Title",
-            "type": "string"
-          },
-          "variants": {
-            "items": {
-              "$ref": "#/components/schemas/AdminVideoVariantResponse"
-            },
-            "title": "Variants",
-            "type": "array"
-          },
-          "visibility": {
-            "title": "Visibility",
-            "type": "string"
-          },
-          "width": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Width"
-          }
-        },
-        "required": [
-          "id",
-          "title",
-          "ownerUsername",
-          "ownerId",
-          "processingStatus",
-          "visibility",
-          "durationSeconds",
-          "sourceCreatedAt",
-          "createdAt",
-          "latestProcessingError",
-          "originalFilename",
-          "width",
-          "height",
-          "thumbnailPath",
-          "variants"
-        ],
-        "title": "AdminVideoDetailResponse",
-        "type": "object"
-      },
-      "AdminVideoSummaryResponse": {
-        "properties": {
-          "createdAt": {
-            "format": "date-time",
-            "title": "Createdat",
-            "type": "string"
-          },
-          "durationSeconds": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Durationseconds"
-          },
-          "id": {
-            "format": "uuid",
-            "title": "Id",
-            "type": "string"
-          },
-          "latestProcessingError": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/AdminProcessingErrorResponse"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "ownerId": {
-            "format": "uuid",
-            "title": "Ownerid",
-            "type": "string"
-          },
-          "ownerUsername": {
-            "title": "Ownerusername",
-            "type": "string"
-          },
-          "processingStatus": {
-            "$ref": "#/components/schemas/VideoProcessingStatus"
-          },
-          "sourceCreatedAt": {
-            "anyOf": [
-              {
-                "format": "date-time",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Sourcecreatedat"
-          },
-          "title": {
-            "title": "Title",
-            "type": "string"
-          },
-          "visibility": {
-            "title": "Visibility",
-            "type": "string"
-          }
-        },
-        "required": [
-          "id",
-          "title",
-          "ownerUsername",
-          "ownerId",
-          "processingStatus",
-          "visibility",
-          "durationSeconds",
-          "sourceCreatedAt",
-          "createdAt",
-          "latestProcessingError"
-        ],
-        "title": "AdminVideoSummaryResponse",
-        "type": "object"
-      },
-      "AdminVideoVariantResponse": {
-        "properties": {
-          "codec": {
-            "title": "Codec",
-            "type": "string"
-          },
-          "height": {
-            "title": "Height",
-            "type": "integer"
-          },
-          "sizeBytes": {
-            "title": "Sizebytes",
-            "type": "integer"
-          },
-          "type": {
-            "title": "Type",
-            "type": "string"
-          },
-          "width": {
-            "title": "Width",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "type",
-          "codec",
-          "width",
-          "height",
-          "sizeBytes"
-        ],
-        "title": "AdminVideoVariantResponse",
-        "type": "object"
-      },
-      "AdminWorkerEventResponse": {
-        "properties": {
-          "createdAt": {
-            "format": "date-time",
-            "title": "Createdat",
-            "type": "string"
-          },
-          "eventType": {
-            "title": "Eventtype",
-            "type": "string"
-          },
-          "id": {
-            "title": "Id",
-            "type": "string"
-          },
-          "jobId": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Jobid"
-          },
-          "level": {
-            "title": "Level",
-            "type": "string"
-          },
-          "message": {
-            "title": "Message",
-            "type": "string"
-          },
-          "metadata": {
-            "anyOf": [
-              {
-                "additionalProperties": true,
-                "type": "object"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Metadata"
-          },
-          "videoId": {
+          "user_id": {
             "anyOf": [
               {
                 "format": "uuid",
@@ -854,25 +23,92 @@
                 "type": "null"
               }
             ],
-            "title": "Videoid"
+            "title": "User Id"
+          }
+        },
+        "required": [
+          "subject",
+          "effect",
+          "action"
+        ],
+        "title": "AccessRuleRequest",
+        "type": "object"
+      },
+      "AccessRuleResponse": {
+        "description": "A rule of a clip as the API shows it (B-068, phase C).",
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/Action"
           },
-          "workerName": {
-            "title": "Workername",
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "created_by": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created By"
+          },
+          "effect": {
+            "$ref": "#/components/schemas/Effect"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
             "type": "string"
+          },
+          "subject": {
+            "$ref": "#/components/schemas/SubjectType"
+          },
+          "user_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Id"
           }
         },
         "required": [
           "id",
-          "eventType",
-          "level",
-          "message",
-          "videoId",
-          "jobId",
-          "workerName",
-          "createdAt"
+          "subject",
+          "user_id",
+          "effect",
+          "action",
+          "created_by",
+          "created_at"
         ],
-        "title": "AdminWorkerEventResponse",
+        "title": "AccessRuleResponse",
         "type": "object"
+      },
+      "Action": {
+        "enum": [
+          "view",
+          "download",
+          "interact",
+          "embed"
+        ],
+        "title": "Action",
+        "type": "string"
       },
       "AuthProvider": {
         "enum": [
@@ -886,6 +122,7 @@
         "properties": {
           "avatar": {
             "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "Avatar",
             "type": "string"
           }
@@ -898,6 +135,17 @@
       },
       "Body_upload_video_videos_post": {
         "properties": {
+          "access_rules": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Access Rules"
+          },
           "category_ids": {
             "default": [],
             "items": {
@@ -926,13 +174,9 @@
           },
           "file": {
             "contentMediaType": "application/octet-stream",
+            "format": "binary",
             "title": "File",
             "type": "string"
-          },
-          "is_registered_only": {
-            "default": false,
-            "title": "Is Registered Only",
-            "type": "boolean"
           },
           "source_created_at": {
             "anyOf": [
@@ -969,6 +213,306 @@
         "title": "Body_upload_video_videos_post",
         "type": "object"
       },
+      "CarouselResponse": {
+        "description": "Today's carousel (B-078): the local day of the selection and its clips, as in ``/videos``, in order.",
+        "properties": {
+          "date": {
+            "format": "date",
+            "title": "Date",
+            "type": "string"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/VideoDetailResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "date",
+          "items"
+        ],
+        "title": "CarouselResponse",
+        "type": "object"
+      },
+      "ClipperListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ClipperResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "ClipperListResponse",
+        "type": "object"
+      },
+      "ClipperResponse": {
+        "properties": {
+          "avatar_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avatar Url"
+          },
+          "clip_count": {
+            "title": "Clip Count",
+            "type": "integer"
+          },
+          "display_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Display Name"
+          },
+          "last_clip_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Clip At"
+          },
+          "star_category": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StarCategoryResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "star_clip": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/StarClipResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "user_id": {
+            "format": "uuid",
+            "title": "User Id",
+            "type": "string"
+          },
+          "username": {
+            "title": "Username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "username",
+          "display_name",
+          "avatar_url",
+          "clip_count",
+          "star_category",
+          "star_clip",
+          "last_clip_at"
+        ],
+        "title": "ClipperResponse",
+        "type": "object"
+      },
+      "CommentAuthorResponse": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "username": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Username"
+          }
+        },
+        "required": [
+          "id",
+          "username"
+        ],
+        "title": "CommentAuthorResponse",
+        "type": "object"
+      },
+      "CommentListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CommentResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "CommentListResponse",
+        "type": "object"
+      },
+      "CommentRequest": {
+        "description": "The text of a comment; its maximum is a setting, checked by the use case (B-071).",
+        "properties": {
+          "text": {
+            "maxLength": 10000,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "CommentRequest",
+        "type": "object"
+      },
+      "CommentResponse": {
+        "properties": {
+          "author": {
+            "$ref": "#/components/schemas/CommentAuthorResponse"
+          },
+          "can_delete": {
+            "title": "Can Delete",
+            "type": "boolean"
+          },
+          "can_edit": {
+            "title": "Can Edit",
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "deleted": {
+            "title": "Deleted",
+            "type": "boolean"
+          },
+          "deleted_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deleted At"
+          },
+          "edited_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edited At"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "text": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Text"
+          },
+          "video_id": {
+            "format": "uuid",
+            "title": "Video Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "video_id",
+          "author",
+          "text",
+          "created_at",
+          "edited_at",
+          "deleted",
+          "deleted_at",
+          "can_edit",
+          "can_delete"
+        ],
+        "title": "CommentResponse",
+        "type": "object"
+      },
+      "Effect": {
+        "enum": [
+          "allow",
+          "block"
+        ],
+        "title": "Effect",
+        "type": "string"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -982,6 +526,347 @@
         "title": "HTTPValidationError",
         "type": "object"
       },
+      "LinkAudience": {
+        "enum": [
+          "anyone",
+          "registered"
+        ],
+        "title": "LinkAudience",
+        "type": "string"
+      },
+      "LinkStatus": {
+        "enum": [
+          "active",
+          "expired",
+          "revoked"
+        ],
+        "title": "LinkStatus",
+        "type": "string"
+      },
+      "LinkViewRequest": {
+        "description": "A playback through a temporary link: the origin is always ``link``.",
+        "properties": {
+          "device": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device"
+          }
+        },
+        "title": "LinkViewRequest",
+        "type": "object"
+      },
+      "LinkedVideoResponse": {
+        "description": "A clip opened through a temporary link (B-069): the detail and what the link allows.",
+        "properties": {
+          "aspect_ratio": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VideoAspectRatio"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "can_delete": {
+            "title": "Can Delete",
+            "type": "boolean"
+          },
+          "can_edit": {
+            "title": "Can Edit",
+            "type": "boolean"
+          },
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/VideoCategoryResponse"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "clip_url": {
+            "title": "Clip Url",
+            "type": "string"
+          },
+          "comment_count": {
+            "default": 0,
+            "title": "Comment Count",
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "download_url": {
+            "title": "Download Url",
+            "type": "string"
+          },
+          "duration_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Seconds"
+          },
+          "edited": {
+            "title": "Edited",
+            "type": "boolean"
+          },
+          "edited_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edited At"
+          },
+          "favorite_count": {
+            "title": "Favorite Count",
+            "type": "integer"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Height"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_favorite": {
+            "title": "Is Favorite",
+            "type": "boolean"
+          },
+          "is_owner": {
+            "title": "Is Owner",
+            "type": "boolean"
+          },
+          "latest_processing_error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VideoProcessingErrorResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "link_actions": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "title": "Link Actions",
+            "type": "array"
+          },
+          "link_expires_at": {
+            "format": "date-time",
+            "title": "Link Expires At",
+            "type": "string"
+          },
+          "original_filename": {
+            "title": "Original Filename",
+            "type": "string"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/VideoOwnerResponse"
+          },
+          "playback_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Playback Url"
+          },
+          "popularity_score": {
+            "title": "Popularity Score",
+            "type": "integer"
+          },
+          "processing_status": {
+            "$ref": "#/components/schemas/VideoProcessingStatus"
+          },
+          "reactions": {
+            "items": {
+              "$ref": "#/components/schemas/VideoReactionCountResponse"
+            },
+            "title": "Reactions",
+            "type": "array"
+          },
+          "seen": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seen"
+          },
+          "seen_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seen At"
+          },
+          "source_created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Created At"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/VideoTagResponse"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "thumbnail_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumbnail Error"
+          },
+          "thumbnail_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumbnail Path"
+          },
+          "thumbnail_status": {
+            "default": "ready",
+            "title": "Thumbnail Status",
+            "type": "string"
+          },
+          "thumbnail_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumbnail Url"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "variants": {
+            "items": {
+              "$ref": "#/components/schemas/VideoVariantResponse"
+            },
+            "title": "Variants",
+            "type": "array"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Width"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description",
+          "owner",
+          "edited",
+          "edited_at",
+          "processing_status",
+          "latest_processing_error",
+          "favorite_count",
+          "popularity_score",
+          "categories",
+          "tags",
+          "created_at",
+          "updated_at",
+          "original_filename",
+          "playback_url",
+          "clip_url",
+          "download_url",
+          "thumbnail_url",
+          "aspect_ratio",
+          "width",
+          "height",
+          "duration_seconds",
+          "source_created_at",
+          "thumbnail_path",
+          "variants",
+          "is_owner",
+          "can_edit",
+          "can_delete",
+          "is_favorite",
+          "reactions",
+          "link_actions",
+          "link_expires_at"
+        ],
+        "title": "LinkedVideoResponse",
+        "type": "object"
+      },
       "LoginResponse": {
         "properties": {
           "access_token": {
@@ -989,15 +874,22 @@
             "type": "string"
           },
           "refresh_token": {
-            "title": "Refresh Token",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refresh Token"
           },
           "token_type": {
             "title": "Token Type",
             "type": "string"
           },
           "user": {
-            "$ref": "#/components/schemas/app__modules__auth__entrypoints__schemas__UserResponse"
+            "$ref": "#/components/schemas/app__modules__accounts__entrypoints__auth_schemas__UserResponse"
           }
         },
         "required": [
@@ -1007,6 +899,52 @@
           "user"
         ],
         "title": "LoginResponse",
+        "type": "object"
+      },
+      "MarkSeenRequest": {
+        "description": "Mark several clips as seen: a list of ids, or ``all`` (every clip the user may see now).",
+        "properties": {
+          "all": {
+            "default": false,
+            "title": "All",
+            "type": "boolean"
+          },
+          "video_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "maxItems": 1000,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Video Ids"
+          }
+        },
+        "title": "MarkSeenRequest",
+        "type": "object"
+      },
+      "MarkSeenResponse": {
+        "properties": {
+          "marked": {
+            "title": "Marked",
+            "type": "integer"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "marked",
+          "skipped"
+        ],
+        "title": "MarkSeenResponse",
         "type": "object"
       },
       "OidcAuthorizeResponse": {
@@ -1047,6 +985,21 @@
         "title": "OidcCallbackRequest",
         "type": "object"
       },
+      "OidcExchangeRequest": {
+        "properties": {
+          "code": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "title": "OidcExchangeRequest",
+        "type": "object"
+      },
       "PasswordChangeRequest": {
         "properties": {
           "current_password": {
@@ -1078,14 +1031,17 @@
       "RefreshTokenRequest": {
         "properties": {
           "refresh_token": {
-            "minLength": 1,
-            "title": "Refresh Token",
-            "type": "string"
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refresh Token"
           }
         },
-        "required": [
-          "refresh_token"
-        ],
         "title": "RefreshTokenRequest",
         "type": "object"
       },
@@ -1098,7 +1054,7 @@
             "type": "string"
           },
           "role": {
-            "$ref": "#/components/schemas/UserRole",
+            "$ref": "#/components/schemas/Role",
             "default": "user"
           },
           "username": {
@@ -1113,6 +1069,138 @@
           "password"
         ],
         "title": "RegisterRequest",
+        "type": "object"
+      },
+      "Role": {
+        "enum": [
+          "user",
+          "admin",
+          "super_admin"
+        ],
+        "title": "Role",
+        "type": "string"
+      },
+      "SessionResponse": {
+        "properties": {
+          "client": {
+            "title": "Client",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "current": {
+            "default": false,
+            "title": "Current",
+            "type": "boolean"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "last_used_at": {
+            "format": "date-time",
+            "title": "Last Used At",
+            "type": "string"
+          },
+          "remember": {
+            "title": "Remember",
+            "type": "boolean"
+          },
+          "user_agent": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Agent"
+          }
+        },
+        "required": [
+          "id",
+          "client",
+          "user_agent",
+          "remember",
+          "created_at",
+          "last_used_at",
+          "expires_at"
+        ],
+        "title": "SessionResponse",
+        "type": "object"
+      },
+      "StarCategoryResponse": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "StarCategoryResponse",
+        "type": "object"
+      },
+      "StarClipRequest": {
+        "properties": {
+          "video_id": {
+            "format": "uuid",
+            "title": "Video Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "video_id"
+        ],
+        "title": "StarClipRequest",
+        "type": "object"
+      },
+      "StarClipResponse": {
+        "properties": {
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "thumbnail_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumbnail Url"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "thumbnail_url"
+        ],
+        "title": "StarClipResponse",
         "type": "object"
       },
       "SteamGridDbGameResponse": {
@@ -1473,14 +1561,200 @@
         "title": "SteamVideoCategoryImportRequest",
         "type": "object"
       },
-      "UserRole": {
+      "SubjectType": {
         "enum": [
           "user",
-          "admin",
-          "super_admin"
+          "anonymous",
+          "registered"
         ],
-        "title": "UserRole",
+        "title": "SubjectType",
         "type": "string"
+      },
+      "TemporaryLinkListResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TemporaryLinkResponse"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "limit": {
+            "title": "Limit",
+            "type": "integer"
+          },
+          "offset": {
+            "title": "Offset",
+            "type": "integer"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "limit",
+          "offset"
+        ],
+        "title": "TemporaryLinkListResponse",
+        "type": "object"
+      },
+      "TemporaryLinkRequest": {
+        "description": "A new temporary link of a clip (B-069): who may use it, what it allows and for how long.",
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "minItems": 1,
+            "title": "Actions",
+            "type": "array"
+          },
+          "audience": {
+            "$ref": "#/components/schemas/LinkAudience"
+          },
+          "expires_in_hours": {
+            "anyOf": [
+              {
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires In Hours"
+          }
+        },
+        "required": [
+          "audience",
+          "actions"
+        ],
+        "title": "TemporaryLinkRequest",
+        "type": "object"
+      },
+      "TemporaryLinkResponse": {
+        "description": "A temporary link as the API shows it. ``code`` comes only in the answer that creates it.",
+        "properties": {
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/Action"
+            },
+            "title": "Actions",
+            "type": "array"
+          },
+          "audience": {
+            "$ref": "#/components/schemas/LinkAudience"
+          },
+          "code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Code"
+          },
+          "code_prefix": {
+            "title": "Code Prefix",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "created_by": {
+            "format": "uuid",
+            "title": "Created By",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "last_used_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Used At"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revoked At"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LinkStatus"
+          },
+          "uses": {
+            "title": "Uses",
+            "type": "integer"
+          },
+          "video_id": {
+            "format": "uuid",
+            "title": "Video Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "video_id",
+          "code_prefix",
+          "audience",
+          "actions",
+          "status",
+          "expires_at",
+          "revoked_at",
+          "uses",
+          "last_used_at",
+          "created_by",
+          "created_at"
+        ],
+        "title": "TemporaryLinkResponse",
+        "type": "object"
+      },
+      "ThumbnailRequestResponse": {
+        "properties": {
+          "request_id": {
+            "format": "uuid",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "thumbnail_status": {
+            "default": "pending",
+            "title": "Thumbnail Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id"
+        ],
+        "title": "ThumbnailRequestResponse",
+        "type": "object"
       },
       "UserUpdateRequest": {
         "properties": {
@@ -1524,7 +1798,7 @@
           "role": {
             "anyOf": [
               {
-                "$ref": "#/components/schemas/UserRole"
+                "$ref": "#/components/schemas/Role"
               },
               {
                 "type": "null"
@@ -1739,6 +2013,11 @@
             "title": "Clip Url",
             "type": "string"
           },
+          "comment_count": {
+            "default": 0,
+            "title": "Comment Count",
+            "type": "integer"
+          },
           "created_at": {
             "format": "date-time",
             "title": "Created At",
@@ -1807,10 +2086,6 @@
             "title": "Is Owner",
             "type": "boolean"
           },
-          "is_registered_only": {
-            "title": "Is Registered Only",
-            "type": "boolean"
-          },
           "latest_processing_error": {
             "anyOf": [
               {
@@ -1853,6 +2128,29 @@
             "title": "Reactions",
             "type": "array"
           },
+          "seen": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seen"
+          },
+          "seen_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seen At"
+          },
           "source_created_at": {
             "anyOf": [
               {
@@ -1872,6 +2170,17 @@
             "title": "Tags",
             "type": "array"
           },
+          "thumbnail_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thumbnail Error"
+          },
           "thumbnail_path": {
             "anyOf": [
               {
@@ -1882,6 +2191,11 @@
               }
             ],
             "title": "Thumbnail Path"
+          },
+          "thumbnail_status": {
+            "default": "ready",
+            "title": "Thumbnail Status",
+            "type": "string"
           },
           "thumbnail_url": {
             "anyOf": [
@@ -1927,7 +2241,6 @@
           "title",
           "description",
           "owner",
-          "is_registered_only",
           "edited",
           "edited_at",
           "processing_status",
@@ -2247,17 +2560,6 @@
             ],
             "title": "Edited"
           },
-          "is_registered_only": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Is Registered Only"
-          },
           "source_created_at": {
             "anyOf": [
               {
@@ -2372,7 +2674,45 @@
         "title": "VideoVariantType",
         "type": "string"
       },
-      "app__modules__auth__entrypoints__schemas__UserResponse": {
+      "VideoViewRequest": {
+        "description": "A playback that starts (B-070, decision 33).",
+        "properties": {
+          "device": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/ViewOrigin"
+          }
+        },
+        "required": [
+          "origin"
+        ],
+        "title": "VideoViewRequest",
+        "type": "object"
+      },
+      "ViewOrigin": {
+        "description": "Where a view started (plan answer): a fixed list, so it can be grouped later.",
+        "enum": [
+          "carousel",
+          "direct",
+          "search",
+          "external",
+          "link",
+          "other"
+        ],
+        "title": "ViewOrigin",
+        "type": "string"
+      },
+      "app__modules__accounts__entrypoints__auth_schemas__UserResponse": {
         "properties": {
           "auth_provider": {
             "$ref": "#/components/schemas/AuthProvider"
@@ -2481,7 +2821,7 @@
             "title": "Oidc Subject"
           },
           "role": {
-            "$ref": "#/components/schemas/UserRole"
+            "$ref": "#/components/schemas/Role"
           },
           "updated_at": {
             "format": "date-time",
@@ -2514,7 +2854,7 @@
         "title": "UserResponse",
         "type": "object"
       },
-      "app__modules__users__entrypoints__schemas__UserResponse": {
+      "app__modules__accounts__entrypoints__user_schemas__UserResponse": {
         "properties": {
           "auth_provider": {
             "$ref": "#/components/schemas/AuthProvider"
@@ -2627,7 +2967,7 @@
             "title": "Oidc Subject"
           },
           "role": {
-            "$ref": "#/components/schemas/UserRole"
+            "$ref": "#/components/schemas/Role"
           },
           "updated_at": {
             "format": "date-time",
@@ -2680,1027 +3020,11 @@
       "url": "https://github.com/SrSpooderman"
     },
     "description": "API for cliponomicon videos and clips.",
-    "title": "SpiderShare",
-    "version": "1.0.0"
+    "title": "Cliponomicon Polaris",
+    "version": "1.2.0"
   },
   "openapi": "3.1.0",
   "paths": {
-    "/admin/audit": {
-      "get": {
-        "operationId": "admin_audit_admin_audit_get",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "limit",
-            "required": false,
-            "schema": {
-              "default": 100,
-              "maximum": 500,
-              "minimum": 1,
-              "title": "Limit",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "query",
-            "name": "offset",
-            "required": false,
-            "schema": {
-              "default": 0,
-              "minimum": 0,
-              "title": "Offset",
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminAuditEntryResponse"
-                  },
-                  "title": "Response Admin Audit Admin Audit Get",
-                  "type": "array"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Audit",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/config": {
-      "get": {
-        "operationId": "admin_config_admin_config_get",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminConfigEntryResponse"
-                  },
-                  "title": "Response Admin Config Admin Config Get",
-                  "type": "array"
-                }
-              }
-            },
-            "description": "Successful Response"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Config",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/dashboard": {
-      "get": {
-        "operationId": "admin_dashboard_admin_dashboard_get",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminDashboardResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Dashboard",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/queue/failed-jobs": {
-      "delete": {
-        "operationId": "admin_clear_failed_jobs_admin_queue_failed_jobs_delete",
-        "responses": {
-          "204": {
-            "description": "Successful Response"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Clear Failed Jobs",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/queue/jobs": {
-      "get": {
-        "operationId": "admin_queue_jobs_admin_queue_jobs_get",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminQueueJobResponse"
-                  },
-                  "title": "Response Admin Queue Jobs Admin Queue Jobs Get",
-                  "type": "array"
-                }
-              }
-            },
-            "description": "Successful Response"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Queue Jobs",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/queue/jobs/{job_id}": {
-      "delete": {
-        "operationId": "admin_delete_job_admin_queue_jobs__job_id__delete",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "job_id",
-            "required": true,
-            "schema": {
-              "title": "Job Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Delete Job",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/queue/jobs/{job_id}/requeue": {
-      "post": {
-        "operationId": "admin_requeue_job_admin_queue_jobs__job_id__requeue_post",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "job_id",
-            "required": true,
-            "schema": {
-              "title": "Job Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminQueueJobResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Requeue Job",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/users": {
-      "get": {
-        "operationId": "admin_users_admin_users_get",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "username",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Username"
-            }
-          },
-          {
-            "in": "query",
-            "name": "role",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "pattern": "^(user|admin|super_admin)$",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Role"
-            }
-          },
-          {
-            "in": "query",
-            "name": "is_active",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "boolean"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Is Active"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminUserResponse"
-                  },
-                  "title": "Response Admin Users Admin Users Get",
-                  "type": "array"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Users",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/users/{user_id}": {
-      "get": {
-        "operationId": "admin_get_user_admin_users__user_id__get",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "user_id",
-            "required": true,
-            "schema": {
-              "format": "uuid",
-              "title": "User Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminUserDetailResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Get User",
-        "tags": [
-          "admin"
-        ]
-      },
-      "patch": {
-        "operationId": "admin_update_user_admin_users__user_id__patch",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "user_id",
-            "required": true,
-            "schema": {
-              "format": "uuid",
-              "title": "User Id",
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AdminUserUpdateRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminUserDetailResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Update User",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/videos": {
-      "get": {
-        "operationId": "admin_list_videos_admin_videos_get",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "status",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "$ref": "#/components/schemas/VideoProcessingStatus"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Status"
-            }
-          },
-          {
-            "in": "query",
-            "name": "title",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Title"
-            }
-          },
-          {
-            "in": "query",
-            "name": "owner_id",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "format": "uuid",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Owner Id"
-            }
-          },
-          {
-            "in": "query",
-            "name": "owner",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Owner"
-            }
-          },
-          {
-            "in": "query",
-            "name": "visibility",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "pattern": "^(public|registered)$",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Visibility"
-            }
-          },
-          {
-            "in": "query",
-            "name": "sort_by",
-            "required": false,
-            "schema": {
-              "default": "created_at",
-              "title": "Sort By",
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "sort_direction",
-            "required": false,
-            "schema": {
-              "default": "desc",
-              "title": "Sort Direction",
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "limit",
-            "required": false,
-            "schema": {
-              "default": 50,
-              "maximum": 100,
-              "minimum": 1,
-              "title": "Limit",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "query",
-            "name": "offset",
-            "required": false,
-            "schema": {
-              "default": 0,
-              "minimum": 0,
-              "title": "Offset",
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminVideoSummaryResponse"
-                  },
-                  "title": "Response Admin List Videos Admin Videos Get",
-                  "type": "array"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin List Videos",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/videos/{video_id}": {
-      "delete": {
-        "operationId": "admin_delete_video_admin_videos__video_id__delete",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "video_id",
-            "required": true,
-            "schema": {
-              "format": "uuid",
-              "title": "Video Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Delete Video",
-        "tags": [
-          "admin"
-        ]
-      },
-      "get": {
-        "operationId": "admin_get_video_admin_videos__video_id__get",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "video_id",
-            "required": true,
-            "schema": {
-              "format": "uuid",
-              "title": "Video Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminVideoDetailResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Get Video",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/videos/{video_id}/processing/retry": {
-      "post": {
-        "operationId": "admin_retry_video_processing_admin_videos__video_id__processing_retry_post",
-        "parameters": [
-          {
-            "in": "path",
-            "name": "video_id",
-            "required": true,
-            "schema": {
-              "format": "uuid",
-              "title": "Video Id",
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AdminVideoDetailResponse"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Retry Video Processing",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/worker/events": {
-      "get": {
-        "operationId": "admin_worker_events_admin_worker_events_get",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "video_id",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "format": "uuid",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Video Id"
-            }
-          },
-          {
-            "in": "query",
-            "name": "job_id",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Job Id"
-            }
-          },
-          {
-            "in": "query",
-            "name": "level",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Level"
-            }
-          },
-          {
-            "in": "query",
-            "name": "event_type",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Event Type"
-            }
-          },
-          {
-            "in": "query",
-            "name": "worker_name",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Worker Name"
-            }
-          },
-          {
-            "in": "query",
-            "name": "search",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "maxLength": 200,
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Search"
-            }
-          },
-          {
-            "in": "query",
-            "name": "created_from",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "format": "date-time",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Created From"
-            }
-          },
-          {
-            "in": "query",
-            "name": "created_to",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "format": "date-time",
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "Created To"
-            }
-          },
-          {
-            "in": "query",
-            "name": "limit",
-            "required": false,
-            "schema": {
-              "default": 100,
-              "maximum": 500,
-              "minimum": 1,
-              "title": "Limit",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "query",
-            "name": "offset",
-            "required": false,
-            "schema": {
-              "default": 0,
-              "minimum": 0,
-              "title": "Offset",
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminWorkerEventResponse"
-                  },
-                  "title": "Response Admin Worker Events Admin Worker Events Get",
-                  "type": "array"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Worker Events",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
-    "/admin/worker/logs": {
-      "get": {
-        "operationId": "admin_worker_logs_admin_worker_logs_get",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "limit",
-            "required": false,
-            "schema": {
-              "default": 200,
-              "maximum": 500,
-              "minimum": 1,
-              "title": "Limit",
-              "type": "integer"
-            }
-          },
-          {
-            "in": "query",
-            "name": "offset",
-            "required": false,
-            "schema": {
-              "default": 0,
-              "minimum": 0,
-              "title": "Offset",
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "items": {
-                    "$ref": "#/components/schemas/AdminRawLogLineResponse"
-                  },
-                  "title": "Response Admin Worker Logs Admin Worker Logs Get",
-                  "type": "array"
-                }
-              }
-            },
-            "description": "Successful Response"
-          },
-          "422": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            },
-            "description": "Validation Error"
-          }
-        },
-        "security": [
-          {
-            "OAuth2PasswordBearer": []
-          }
-        ],
-        "summary": "Admin Worker Logs",
-        "tags": [
-          "admin"
-        ]
-      }
-    },
     "/auth/login": {
       "post": {
         "operationId": "login_auth_login_post",
@@ -3722,6 +3046,48 @@
         ]
       }
     },
+    "/auth/logout": {
+      "post": {
+        "description": "Close the session of the refresh token (cookie or body) and drop the cookie; always 204.\n\nThe access token is not stored, so it keeps working until it expires (15 min by default).",
+        "operationId": "logout_auth_logout_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RefreshTokenRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Logout",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/auth/me": {
       "get": {
         "operationId": "me_auth_me_get",
@@ -3730,7 +3096,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__auth__entrypoints__schemas__UserResponse"
+                  "$ref": "#/components/schemas/app__modules__accounts__entrypoints__auth_schemas__UserResponse"
                 }
               }
             },
@@ -3884,18 +3250,68 @@
         ]
       }
     },
+    "/auth/oidc/exchange": {
+      "post": {
+        "description": "Swap the code of the OIDC redirect for the tokens, as ``/auth/login`` returns them.",
+        "operationId": "oidc_exchange_auth_oidc_exchange_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OidcExchangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Oidc Exchange",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
     "/auth/refresh": {
       "post": {
+        "description": "Swap the refresh token (cookie or body) for a new pair; the old one stops working (decision 25).",
         "operationId": "refresh_auth_refresh_post",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/RefreshTokenRequest"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/RefreshTokenRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -3943,7 +3359,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__auth__entrypoints__schemas__UserResponse"
+                  "$ref": "#/components/schemas/app__modules__accounts__entrypoints__auth_schemas__UserResponse"
                 }
               }
             },
@@ -3968,6 +3384,385 @@
         "summary": "Register",
         "tags": [
           "auth"
+        ]
+      }
+    },
+    "/auth/sessions": {
+      "delete": {
+        "description": "Close every session of yours; with ``keep_current``, all but this one (a token without ``sid`` keeps none).",
+        "operationId": "close_my_sessions_auth_sessions_delete",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "keep_current",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Keep Current",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Close My Sessions",
+        "tags": [
+          "auth"
+        ]
+      },
+      "get": {
+        "description": "Your open sessions, most recently used first; ``current`` marks the one of this access token.",
+        "operationId": "list_my_sessions_auth_sessions_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SessionResponse"
+                  },
+                  "title": "Response List My Sessions Auth Sessions Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "List My Sessions",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/auth/sessions/{session_id}": {
+      "delete": {
+        "operationId": "close_my_session_auth_sessions__session_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Session Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Close My Session",
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/backoffice/mateu/v3/documents/{token}": {
+      "get": {
+        "operationId": "document_backoffice_mateu_v3_documents__token__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "token",
+            "required": true,
+            "schema": {
+              "title": "Token",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Document"
+      }
+    },
+    "/backoffice/mateu/v3/manifest": {
+      "get": {
+        "operationId": "manifest_backoffice_mateu_v3_manifest_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Manifest"
+      }
+    },
+    "/backoffice/mateu/v3/pwa/{file}": {
+      "get": {
+        "operationId": "pwa_file_backoffice_mateu_v3_pwa__file__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "file",
+            "required": true,
+            "schema": {
+              "title": "File",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Pwa File"
+      }
+    },
+    "/backoffice/mateu/v3/sse": {
+      "post": {
+        "operationId": "sse_backoffice_mateu_v3_sse_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "route",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Route",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sse"
+      }
+    },
+    "/backoffice/mateu/v3/sse/{route}": {
+      "post": {
+        "operationId": "sse_backoffice_mateu_v3_sse__route__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "route",
+            "required": true,
+            "schema": {
+              "title": "Route",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sse"
+      }
+    },
+    "/backoffice/mateu/v3/sync": {
+      "post": {
+        "operationId": "sync_backoffice_mateu_v3_sync_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "route",
+            "required": false,
+            "schema": {
+              "default": "",
+              "title": "Route",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sync"
+      }
+    },
+    "/backoffice/mateu/v3/sync/{route}": {
+      "post": {
+        "operationId": "sync_backoffice_mateu_v3_sync__route__post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "route",
+            "required": true,
+            "schema": {
+              "title": "Route",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Sync"
+      }
+    },
+    "/carousel": {
+      "get": {
+        "description": "Today's carousel (B-078, decision 37), without a session; each clip as in ``/videos``.",
+        "operationId": "get_carousel_carousel_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CarouselResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get Carousel",
+        "tags": [
+          "videos"
         ]
       }
     },
@@ -4439,6 +4234,163 @@
         ]
       }
     },
+    "/clippers": {
+      "get": {
+        "operationId": "list_clippers_clippers_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClipperListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "List Clippers",
+        "tags": [
+          "clippers"
+        ]
+      }
+    },
+    "/clippers/{user_id}": {
+      "get": {
+        "operationId": "get_clipper_clippers__user_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClipperResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Clipper",
+        "tags": [
+          "clippers"
+        ]
+      }
+    },
+    "/clippers/{user_id}/avatar": {
+      "get": {
+        "operationId": "get_clipper_avatar_clippers__user_id__avatar_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Clipper Avatar",
+        "tags": [
+          "clippers"
+        ]
+      }
+    },
     "/health": {
       "get": {
         "operationId": "health_check_health_get",
@@ -4746,6 +4698,870 @@
         "summary": "React To Video Route",
         "tags": [
           "interactions"
+        ]
+      }
+    },
+    "/links/{code}": {
+      "get": {
+        "description": "The clip of a link. Each successful opening counts as one use.",
+        "operationId": "open_link_links__code__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LinkedVideoResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Open Link",
+        "tags": [
+          "videos"
+        ]
+      }
+    },
+    "/links/{code}/clip": {
+      "get": {
+        "description": "The MP4 alone, to paste in Discord or a player: needs «embed» (phase A answer).",
+        "operationId": "linked_clip_video_links__code__clip_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Linked Clip Video",
+        "tags": [
+          "videos"
+        ]
+      }
+    },
+    "/links/{code}/comments": {
+      "get": {
+        "description": "Needs «ver» in the link. Every failure of the link is the same 404.",
+        "operationId": "list_linked_video_comments_links__code__comments_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "List Linked Video Comments",
+        "tags": [
+          "temporary links"
+        ]
+      },
+      "post": {
+        "description": "Needs «interactuar» in the link and a session (401 before looking at the link).",
+        "operationId": "post_linked_video_comment_links__code__comments_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Post Linked Video Comment",
+        "tags": [
+          "temporary links"
+        ]
+      }
+    },
+    "/links/{code}/download": {
+      "get": {
+        "operationId": "download_linked_video_links__code__download_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Download Linked Video",
+        "tags": [
+          "videos"
+        ]
+      }
+    },
+    "/links/{code}/favorite": {
+      "delete": {
+        "operationId": "unfavorite_linked_video_links__code__favorite_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Unfavorite Linked Video",
+        "tags": [
+          "temporary links"
+        ]
+      },
+      "post": {
+        "operationId": "favorite_linked_video_links__code__favorite_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Favorite Linked Video",
+        "tags": [
+          "temporary links"
+        ]
+      }
+    },
+    "/links/{code}/reactions": {
+      "delete": {
+        "operationId": "delete_linked_video_reaction_links__code__reactions_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Delete Linked Video Reaction",
+        "tags": [
+          "temporary links"
+        ]
+      },
+      "post": {
+        "operationId": "react_to_linked_video_links__code__reactions_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoReactionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VideoReactionResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "React To Linked Video",
+        "tags": [
+          "temporary links"
+        ]
+      }
+    },
+    "/links/{code}/stream": {
+      "get": {
+        "operationId": "stream_linked_video_links__code__stream_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "variant_type",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/VideoVariantType",
+              "default": "low_h264"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Stream Linked Video",
+        "tags": [
+          "videos"
+        ]
+      }
+    },
+    "/links/{code}/thumbnail": {
+      "get": {
+        "operationId": "linked_video_thumbnail_links__code__thumbnail_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Linked Video Thumbnail",
+        "tags": [
+          "videos"
+        ]
+      }
+    },
+    "/links/{code}/views": {
+      "post": {
+        "description": "Playback through a link, with origin ``link``. Every failure of the link is the same 404.",
+        "operationId": "record_linked_video_view_links__code__views_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "code",
+            "required": true,
+            "schema": {
+              "title": "Code",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LinkViewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Record Linked Video View",
+        "tags": [
+          "temporary links"
+        ]
+      }
+    },
+    "/mateu/v3/upload": {
+      "post": {
+        "operationId": "upload_mateu_v3_upload_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Upload"
+      }
+    },
+    "/mateu/v3/upload/target": {
+      "post": {
+        "operationId": "target_mateu_v3_upload_target_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Target"
+      }
+    },
+    "/me/clipper/star-clip": {
+      "delete": {
+        "operationId": "clear_star_clip_me_clipper_star_clip_delete",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Clear Star Clip",
+        "tags": [
+          "clippers"
+        ]
+      },
+      "put": {
+        "operationId": "choose_star_clip_me_clipper_star_clip_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StarClipRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Choose Star Clip",
+        "tags": [
+          "clippers"
+        ]
+      }
+    },
+    "/me/links": {
+      "get": {
+        "operationId": "list_my_links_me_links_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemporaryLinkListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "List My Links",
+        "tags": [
+          "temporary links"
+        ]
+      }
+    },
+    "/share/{clip_id}": {
+      "get": {
+        "description": "Always 200: a clip that does not exist looks like a private one, so the page says nothing about it.",
+        "operationId": "share_page_share__clip_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "clip_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Clip Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Share Page",
+        "tags": [
+          "share"
+        ]
+      }
+    },
+    "/share/{clip_id}/thumbnail.jpg": {
+      "get": {
+        "operationId": "share_thumbnail_share__clip_id__thumbnail_jpg_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "clip_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Clip Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Share Thumbnail",
+        "tags": [
+          "share"
+        ]
+      }
+    },
+    "/share/{clip_id}/video.mp4": {
+      "get": {
+        "operationId": "share_video_share__clip_id__video_mp4_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "clip_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Clip Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Share Video",
+        "tags": [
+          "share"
         ]
       }
     },
@@ -5075,7 +5891,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/app__modules__users__entrypoints__schemas__UserResponse"
+                    "$ref": "#/components/schemas/app__modules__accounts__entrypoints__user_schemas__UserResponse"
                   },
                   "title": "Response List Users Users Get",
                   "type": "array"
@@ -5155,7 +5971,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__users__entrypoints__schemas__UserResponse"
+                  "$ref": "#/components/schemas/app__modules__accounts__entrypoints__user_schemas__UserResponse"
                 }
               }
             },
@@ -5211,7 +6027,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__users__entrypoints__schemas__UserResponse"
+                  "$ref": "#/components/schemas/app__modules__accounts__entrypoints__user_schemas__UserResponse"
                 }
               }
             },
@@ -5259,7 +6075,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__users__entrypoints__schemas__UserResponse"
+                  "$ref": "#/components/schemas/app__modules__accounts__entrypoints__user_schemas__UserResponse"
                 }
               }
             },
@@ -5359,7 +6175,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/app__modules__users__entrypoints__schemas__UserResponse"
+                  "$ref": "#/components/schemas/app__modules__accounts__entrypoints__user_schemas__UserResponse"
                 }
               }
             },
@@ -5389,6 +6205,7 @@
     },
     "/users/{user_id}/password": {
       "patch": {
+        "description": "Closes the user's sessions (B-136); changing your own keeps the session of this request.",
         "operationId": "change_password_users__user_id__password_patch",
         "parameters": [
           {
@@ -5433,6 +6250,99 @@
           }
         ],
         "summary": "Change Password",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/users/{user_id}/sessions": {
+      "delete": {
+        "description": "Close every session of a user you manage (audited).",
+        "operationId": "close_user_sessions_users__user_id__sessions_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Close User Sessions",
+        "tags": [
+          "users"
+        ]
+      },
+      "get": {
+        "description": "The open sessions of a user you manage (or your own), most recently used first.",
+        "operationId": "list_user_sessions_users__user_id__sessions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SessionResponse"
+                  },
+                  "title": "Response List User Sessions Users  User Id  Sessions Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "List User Sessions",
         "tags": [
           "users"
         ]
@@ -5609,6 +6519,22 @@
           },
           {
             "in": "query",
+            "name": "seen",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seen"
+            }
+          },
+          {
+            "in": "query",
             "name": "sort_by",
             "required": false,
             "schema": {
@@ -5743,6 +6669,52 @@
         "summary": "Upload Video",
         "tags": [
           "videos"
+        ]
+      }
+    },
+    "/videos/seen": {
+      "post": {
+        "operationId": "mark_videos_seen_videos_seen_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkSeenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkSeenResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Mark Videos Seen",
+        "tags": [
+          "temporary links"
         ]
       }
     },
@@ -5889,6 +6861,410 @@
         ]
       }
     },
+    "/videos/{video_id}/access-rules": {
+      "get": {
+        "operationId": "list_video_access_rules_videos__video_id__access_rules_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AccessRuleResponse"
+                  },
+                  "title": "Response List Video Access Rules Videos  Video Id  Access Rules Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "List Video Access Rules",
+        "tags": [
+          "videos"
+        ]
+      },
+      "post": {
+        "operationId": "add_video_access_rule_videos__video_id__access_rules_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccessRuleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRuleResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Add Video Access Rule",
+        "tags": [
+          "videos"
+        ]
+      }
+    },
+    "/videos/{video_id}/access-rules/{rule_id}": {
+      "delete": {
+        "operationId": "remove_video_access_rule_videos__video_id__access_rules__rule_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "rule_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Rule Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Remove Video Access Rule",
+        "tags": [
+          "videos"
+        ]
+      }
+    },
+    "/videos/{video_id}/comments": {
+      "get": {
+        "description": "Oldest first, like a conversation; deleted ones keep their place without text.",
+        "operationId": "list_video_comments_videos__video_id__comments_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 20,
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "title": "Offset",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "List Video Comments",
+        "tags": [
+          "temporary links"
+        ]
+      },
+      "post": {
+        "operationId": "post_video_comment_videos__video_id__comments_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Post Video Comment",
+        "tags": [
+          "temporary links"
+        ]
+      }
+    },
+    "/videos/{video_id}/comments/{comment_id}": {
+      "delete": {
+        "operationId": "delete_video_comment_videos__video_id__comments__comment_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "comment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Comment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Delete Video Comment",
+        "tags": [
+          "temporary links"
+        ]
+      },
+      "patch": {
+        "operationId": "edit_video_comment_videos__video_id__comments__comment_id__patch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "comment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Comment Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Edit Video Comment",
+        "tags": [
+          "temporary links"
+        ]
+      }
+    },
     "/videos/{video_id}/download": {
       "get": {
         "operationId": "download_video_videos__video_id__download_get",
@@ -5932,6 +7308,165 @@
         "summary": "Download Video",
         "tags": [
           "videos"
+        ]
+      }
+    },
+    "/videos/{video_id}/links": {
+      "get": {
+        "operationId": "list_video_links_videos__video_id__links_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TemporaryLinkResponse"
+                  },
+                  "title": "Response List Video Links Videos  Video Id  Links Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "List Video Links",
+        "tags": [
+          "temporary links"
+        ]
+      },
+      "post": {
+        "operationId": "create_video_link_videos__video_id__links_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TemporaryLinkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TemporaryLinkResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Create Video Link",
+        "tags": [
+          "temporary links"
+        ]
+      }
+    },
+    "/videos/{video_id}/links/{link_id}": {
+      "delete": {
+        "operationId": "revoke_video_link_videos__video_id__links__link_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "link_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Link Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Revoke Video Link",
+        "tags": [
+          "temporary links"
         ]
       }
     },
@@ -5980,6 +7515,86 @@
         "summary": "Retry Video Processing",
         "tags": [
           "videos"
+        ]
+      }
+    },
+    "/videos/{video_id}/seen": {
+      "delete": {
+        "operationId": "unmark_video_seen_videos__video_id__seen_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Unmark Video Seen",
+        "tags": [
+          "temporary links"
+        ]
+      },
+      "put": {
+        "operationId": "mark_video_seen_videos__video_id__seen_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Mark Video Seen",
+        "tags": [
+          "temporary links"
         ]
       }
     },
@@ -6039,6 +7654,53 @@
       }
     },
     "/videos/{video_id}/thumbnail": {
+      "delete": {
+        "description": "Back to the default: the frame at the instant of «Configuración» › Miniaturas.",
+        "operationId": "reset_video_thumbnail_videos__video_id__thumbnail_delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThumbnailRequestResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Reset Video Thumbnail",
+        "tags": [
+          "videos"
+        ]
+      },
       "get": {
         "operationId": "get_video_thumbnail_videos__video_id__thumbnail_get",
         "parameters": [
@@ -6081,6 +7743,105 @@
         "summary": "Get Video Thumbnail",
         "tags": [
           "videos"
+        ]
+      },
+      "put": {
+        "description": "A frame (JSON ``{\"at_seconds\": …}``) or an image (multipart, field ``image``). 202: the worker does it.",
+        "operationId": "change_video_thumbnail_videos__video_id__thumbnail_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ThumbnailRequestResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Change Video Thumbnail",
+        "tags": [
+          "videos"
+        ]
+      }
+    },
+    "/videos/{video_id}/views": {
+      "post": {
+        "description": "Playback started. Anonymous visitors get 204 and nothing is recorded.",
+        "operationId": "record_video_view_videos__video_id__views_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "video_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Video Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoViewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Record Video View",
+        "tags": [
+          "temporary links"
         ]
       }
     }

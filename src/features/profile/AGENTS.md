@@ -19,5 +19,5 @@ Todo. El frontend anterior solo volcaba el JSON del perfil.
 ## Depende del backend
 
 El avatar solo se sirve con la cabecera `Authorization`, así que no se puede pintar con
-`<img src>`. `/auth/me` no trae `has_avatar` y `/users/{id}` sí. El clip estrella no tiene
-contrato todavía.
+`<img src>`. `/auth/me` no trae `has_avatar` y `/users/{id}` sí. El clip estrella se
+elige en `PUT /me/clipper/star-clip`.
