@@ -7,7 +7,8 @@ RF-06.2.
 
 - **Son lineales en V2.** El backend prevé una columna para respuestas que no se usa; la
   interfaz no deja sitio a hilos.
-- **Quién puede editar o borrar un comentario lo dirá el backend**; no se deduce aquí.
+- **Quién puede editar o borrar un comentario lo dice el backend** (`can_edit`, `can_delete`); no
+  se deduce aquí.
 
 ## Sin construir
 
@@ -15,6 +16,6 @@ Todo.
 
 ## Depende del backend
 
-**No existe nada**: ni tabla ni endpoints. Los permisos de edición y borrado están pendientes en
-*Solución Técnica*. Mientras tanto se puede construir contra un mock de MSW con una forma
-propuesta, que hay que acordar antes con quien lleva el backend.
+Ya existe todo: leer, escribir, editar y borrar, en `/videos/{id}/comments`. Vienen del más antiguo
+al más nuevo, y uno borrado conserva su sitio sin texto. El máximo de caracteres lo fija la
+instancia y no se puede leer todavía.

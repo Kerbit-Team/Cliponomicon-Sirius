@@ -1,19 +1,21 @@
 # Lo que Sirius sabe del backend
 
-Se lee antes de llamar a la API o de tocar `src/shared/api/`. Las trampas y los pendientes de
-abajo salen de leer el código de `spiderShareAPI` (rama `main`, commit `8e3ef5c`) el
-**2026-11-27**; lo del listado de vídeos, de su rama `develop` (commit `c2b562d`) el
-**2026-12-23**.
+Se lee antes de llamar a la API o de tocar `src/shared/api/`. **El contrato es el de Polaris 1.2.0**
+(antes `spiderShareAPI`), tomado el **2026-12-23**. Su código aún no está publicado, así que lo que
+el esquema no dice sale de dos sitios, y cada trampa de abajo puede venir de cualquiera de ellos:
 
-**El backend va a cambiar** (pasa a llamarse Polaris, con enrutado y contratos nuevos), y casi
-nada de esto se comprobó contra una instancia en marcha. Cuando algo deje de ser cierto, se
-corrige en la misma MR que lo descubre.
+- **Leer el código anterior**, la rama `main` de `spiderShareAPI` (commit `8e3ef5c`), el 2026-11-27.
+  Lo que dependa de esto se vuelve a comprobar antes de construir encima.
+- **Probar la instancia de desarrollo**, el 2026-12-23, solo con lecturas y sin sesión. No tenía
+  ningún clip público, así que nada de un clip real está comprobado.
+
+Cuando algo deje de ser cierto, se corrige en la misma MR que lo descubre.
 
 ## El contrato es `openapi.json`
 
 **La fuente de verdad es el fichero `openapi.json` de la raíz del repo**, una copia del esquema
-de la instancia de desarrollo (`https://cliponomicon-develop.luigifun.es/api/openapi.json`,
-tomada el 2026-11-27, con 45 rutas). El cliente se genera de esa copia, no del backend que cada
+de la instancia de desarrollo (`https://cliponomicon-developv2.luigifun.es/api/openapi.json`,
+tomada el 2026-12-23, con 72 rutas). El cliente se genera de esa copia, no del backend que cada
 persona tenga a mano: así el equipo de quien escribe, el de quien revisa y Jenkins comprueban
 contra lo mismo.
 
@@ -30,7 +32,8 @@ contra lo mismo.
 ## Lo básico
 
 - **FastAPI**, con el esquema en `/openapi.json` y Swagger en `/docs`, sin autenticación.
-- **JSON en `snake_case`**, salvo `/admin/*`, que responde en `camelCase`.
+- **JSON en `snake_case`.** Las rutas `/admin/*` ya no existen; las de `mateu` son del backoffice, y
+  Sirius no las llama.
 - **Identificadores UUID** como texto.
 - **Sin tiempo real**: ni WebSocket ni SSE. El estado de procesado de un vídeo se consulta
   repitiendo `GET /videos/{id}`.
@@ -51,13 +54,11 @@ contra lo mismo.
 - **Un PATCH reemplaza las listas enteras** (`category_ids`, `tag_ids`).
 - **`GET /videos` devuelve también vídeos pendientes y fallidos de todo el mundo**, sin filtro
   de estado. La interfaz los oculta o los marca. `total` también los cuenta.
-- **`GET /videos` ordena solo por** `created_at` (la subida), `source_created_at`, `updated_at`,
-  `title`, `favorite_count` y `duration_seconds`; otro valor da 422. El esquema dice solo
-  *string*. Los empates se resuelven por `id`.
-- **Los filtros de fecha miran `created_at`**, la subida, no la fecha original del clip.
-- **`GET /videos` sin sesión da solo los clips públicos**; con sesión, también los de solo
-  registrados.
 - **El cuerpo de `POST /auth/login` y los endpoints de ficheros no salen tipados** en el esquema.
+- **`GET /videos` ordena solo por** `created_at` (la subida), `source_created_at`, `updated_at`,
+  `title`, `favorite_count` y `duration_seconds`; otro valor da 422. El esquema dice solo *string*.
+- **Los filtros de fecha miran `created_at`**, la subida, no la fecha original del clip.
+- **`GET /videos?seen=…` sin sesión da 401**, no una lista vacía.
 - **Paginación mezclada**: vídeos y favoritos dan `{items, total, limit, offset}`; categorías,
   tags y usuarios, una lista sin total.
 - **Las reacciones no dicen cuáles son del usuario**: solo `[{type, count}]`. Y el DELETE borra
@@ -76,43 +77,35 @@ Lo que el frontend necesita y hoy no existe o no encaja. Una fase que dependa de
 
 | Qué | Hoy | Hace falta | Afecta a |
 |---|---|---|---|
-| Autenticación de vídeo, miniatura y avatar | Solo cabecera `Authorization`, que `<video src>` e `<img src>` no pueden enviar | Cookie o URL firmada | Reproducir clips privados con salto; RF-03 |
-| Renovación de sesión | La instancia de desarrollo ya tiene `POST /auth/refresh` (rama `develop` del backend), con el token en el cuerpo; en `main` no existe y el token dura 15 min | Refresh en cookie httpOnly (Architecture) y *Recuérdame* | RNF-10 |
-| Retorno de OIDC | Los tokens llegan como parámetros de la URL a `/login/oidc/callback` | Idealmente cookie; si no, leerlos y limpiar la URL al instante | RF-01 |
-| Visto / no visto | No existe | Estado por clip en el listado, endpoints individual y masivo ([propuesta](#forma-propuesta-para-la-home)) | RF-02, RNF-02 |
-| Comentarios | No existen | CRUD lineal | RF-06.2 |
+| Autenticación de vídeo y miniatura | El esquema solo declara la cabecera `Authorization`, que `<video src>` e `<img src>` no pueden enviar | Cookie o URL firmada | Reproducir clips privados con salto; RF-03 |
+| *Recuérdame* | Una sesión dice si se recuerda (`remember`), pero el esquema no dice cómo se pide al entrar | Saber qué campo lo pide, y cuánto dura | RNF-10 |
+| Deshacer «Marcar todos como vistos» | `POST /videos/seen` devuelve solo cuántos marcó, y se desmarcan de uno en uno | Los clips marcados, y desmarcar varios a la vez | RF-02, RNF-02 |
+| Quién puede ver un clip, en el listado | `is_registered_only` ya no está; las reglas de acceso se piden clip a clip | Un dato en el listado, si la card lo va a enseñar | RF-02 |
 | Reacciones propias | Solo recuentos | Qué reacciones son del usuario, y borrar una | RF-06.1 |
-| Perfiles y avatares ajenos | Solo uno mismo o un rol superior; listar usuarios es de admin | Listado público de clipeadores con foto, recuento, categoría y clip estrella | RF-05 |
 | Paginación por cursor | `limit`/`offset` | Cursor, para el scroll infinito | Listados |
-| Formato de error | `detail` variable, sin código | Carga única con código (está en el TODO del backend) | Todo |
+| Formato de error | `detail` variable, sin código | Carga única con código | Todo |
 | Configuración pública de la instancia | No existe | SSO activo, modo demo, máximo de reacciones | RF-01, RNF-04 |
-| Endpoint de embed | `/clip/{id}/h264` devuelve el MP4 | HTML mínimo con OpenGraph que respete permisos | RNF-09 |
 | MultiPOV | No existe | Composición guardada, pistas de audio separadas, error por clip sin permiso | RF-04 |
-| Enlaces temporales, sugerencias de tags, carrusel, miniatura elegida | No existen | Según *Solución Técnica* | RF-12, RNF-06, RNF-07, RNF-11 |
+| Sugerencias de tags | No existen | Según *Solución Técnica* | RNF-06 |
 | Recuento de clips por categoría | No existe | Para las cards de categorías | Categorías |
-
-### Forma propuesta para la Home
-
-**Sin acordar con quien lleva el backend.** Es contra lo que corre el mock, y vive en
-`src/shared/api/proposed.ts`, que dice también cuáles existen ya. Al llegar uno al
-esquema, su parte de ese fichero se borra y se usa el cliente generado.
-
-| Petición | Responde | Para |
-|---|---|---|
-| `GET /videos/daily` | `{date, items}`, con hasta 5 vídeos públicos ya procesados, los mismos para todos hasta que cambie el día | Clips del día (RNF-07) |
-| `is_seen` en cada vídeo, y `GET /videos?seen=false` | Lo mismo que hoy | Recomendados y la marca de visto (RF-02) |
-| `POST /interactions/me/seen-videos` con `{all: true}` | `{video_ids}`, solo los que ha marcado ahora | «Marcar todos como vistos» (RNF-02) |
-| `DELETE /interactions/me/seen-videos` con `{video_ids}` | 204 | «Deshacer» |
-
-**`/videos/daily` tiene que declararse antes que `/videos/{video_id}`**: si no, FastAPI lee
-`daily` como un identificador y responde 422.
 
 ## Lo que ya sirve
 
-Login local y OIDC, listado de vídeos con filtros (título, propietario, categorías, tags, fechas,
-editado) y orden, detalle, subida, edición y borrado, categorías (con búsqueda e importación de
-SteamGridDB para admin), tags, favoritos, reacciones de texto libre de hasta 32 caracteres (con
-un máximo por usuario y vídeo), perfil propio, avatar y cambio de contraseña.
+- **Sesión:** login local; OIDC, que vuelve con un código que se cambia por los tokens en
+  `POST /auth/oidc/exchange`; renovación en `POST /auth/refresh`, con el token en cookie o en el
+  cuerpo; cierre de sesión, y lista de sesiones abiertas.
+- **Clips:** listado con filtros (título, propietario, categorías, tags, fechas, editado, visto) y
+  orden, detalle, subida, edición y borrado, miniatura elegida (un instante o una imagen), reglas
+  de acceso por clip y enlaces temporales.
+- **Carrusel del día:** `GET /carousel`, también sin sesión. Da la fecha y los clips en orden; el
+  esquema no dice cuántos.
+- **Visto y no visto:** `seen` en cada clip (`null` sin sesión), `GET /videos?seen=false`, y
+  marcar uno, varios (1.000 como máximo) o todos.
+- **Lo social:** favoritos, comentarios lineales, reacciones de texto libre de hasta 32 caracteres
+  (con un máximo por usuario y vídeo) y registro de reproducciones.
+- **Clipeadores:** listado público con foto, recuento, categoría y clip estrella.
+- **Lo demás:** categorías (con búsqueda e importación de SteamGridDB para admin), tags, perfil
+  propio, avatar y contraseña, y `/share/{id}`, la página con OpenGraph para Discord.
 
 Cada respuesta de vídeo trae `is_owner`, `can_edit`, `can_delete` e `is_favorite` para quien la
-pide: se usan esos campos, no se recalculan.
+pide: se usan esos campos, no se recalculan. Un comentario trae los suyos.
