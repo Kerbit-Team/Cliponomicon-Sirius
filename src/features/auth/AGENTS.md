@@ -11,8 +11,8 @@ cambiar de cabecera a cookie cuando el backend lo permita es un cambio en un sit
 
 ## Lo que ya está decidido
 
-- **El retorno de OIDC llega a `/login/oidc/callback` con los tokens en la URL.** Se leen y la
-  URL se limpia en el mismo paso, antes de pintar nada, para que no queden en el historial.
+- **El retorno de OIDC llega con un código, no con los tokens.** Se cambia por ellos en
+  `POST /auth/oidc/exchange` y la URL se limpia en el mismo paso, para que no quede en el historial.
 - **La caducidad se detecta en el cliente**: el backend trata un token caducado como anónimo en
   los endpoints de autenticación opcional, sin 401.
 - **Tras entrar se vuelve a la página que se pidió**, no siempre al inicio.
@@ -26,6 +26,6 @@ Todo. El orden natural: sesión y login local, retorno de OIDC, renovación, *Re
 
 ## Depende del backend
 
-Dónde se guarda el token (hoy solo puede ser en JavaScript; Architecture pide cookie httpOnly),
-la renovación de sesión y la duración de *Recuérdame* están sin cerrar. Ver la tabla de
-pendientes de [backend.md](../../../docs/notes/backend.md).
+La renovación ya admite una cookie (`POST /auth/refresh`): falta probar con una cuenta si el login
+la pone y si es httpOnly, como pide Architecture. Cómo se pide *Recuérdame* y cuánto dura está en
+la tabla de pendientes de [backend.md](../../../docs/notes/backend.md).

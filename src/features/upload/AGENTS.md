@@ -24,6 +24,7 @@ Todo.
 
 ## Depende del backend
 
-Elegir el instante de la miniatura (RNF-11) no tiene contrato todavía; subir una imagen propia
-sí está preparado, según *Solución Técnica*. El 413 de vídeo demasiado grande devuelve un objeto
+La miniatura (RNF-11) se cambia después de subir, en `PUT /videos/{id}/thumbnail`, con un instante o
+con una imagen; responde 202 y la hace el worker. Quién puede ver el clip va en `access_rules`, un
+texto cuyo formato el esquema no dice. El 413 de vídeo demasiado grande devuelve un objeto
 con los límites, a diferencia de los demás errores.
