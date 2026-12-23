@@ -1,13 +1,15 @@
-import { getRuntimeConfig } from '@/shared/config/runtime-config';
-import { t } from '@/shared/i18n';
+import { DailySection } from './components/DailySection';
+import { LibraryLink } from './components/LibraryLink';
+import { RecentSection } from './components/RecentSection';
+import { RecommendedSection } from './components/RecommendedSection';
 
 export function HomePage() {
-  const { instanceName } = getRuntimeConfig();
-
   return (
-    <main className="mx-auto flex max-w-xl flex-col gap-2 p-6">
-      <h1 className="text-2xl font-semibold">{t('home.title', { instance: instanceName })}</h1>
-      <p className="text-content-muted">{t('home.empty')}</p>
-    </main>
+    <div className="flex flex-col md:gap-11 md:px-8 md:pt-5 md:pb-14">
+      <DailySection />
+      <RecommendedSection />
+      <RecentSection />
+      <LibraryLink />
+    </div>
   );
 }

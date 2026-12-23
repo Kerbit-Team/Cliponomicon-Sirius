@@ -59,7 +59,8 @@ cambio pequeño que mirar. Tiene 150 líneas como máximo, como las reglas.
    ([questions.md](../rules/questions.md)) y después su doc, que es el primer commit.
 2. **Haz un cambio pequeño y di cómo verlo**: la ruta y, si hace falta, el estado de datos.
 3. **Compruébalo tú antes de entregarlo** con la lista de abajo: `./run shot <ruta>` saca
-   capturas a 1920, 1280 y 390 px en `test-results/shots/`, y se miran. El tiempo de la persona
+   capturas a 1920, 1280 y 390 px en `test-results/shots/`, y se miran; `--mock session` las saca
+   con [datos de ejemplo](../rules/environment.md#el-modo-de-ejemplo). El tiempo de la persona
    va al gusto, no a «se sale de la pantalla». Lo que no se pudo mirar se dice.
 4. **La persona mira y responde.** Anota la respuesta en el mismo turno: lo nuevo en *El
    encargo*, lo sustituido en *Decidido y descartado* con su motivo, y *Dónde está*.
@@ -112,3 +113,9 @@ Un diseño de Penpot, cuando lo haya, manda sobre esto: se enlaza en *El encargo
 
 Se añaden aquí, en la sesión en que aparecen, las de interfaz. Las generales van a
 [mistakes.md](../rules/mistakes.md).
+
+- **Un `z-index` dentro de una pieza tapa lo que está fuera de ella** (2026-12-23): los clips del
+  carrusel escondían el aviso «Muy pronto». La pieza que apila cosas dentro lleva `isolate`.
+- **`toBeVisible()` de Playwright no ve que algo esté tapado** (2026-12-23): eso lo comprueba
+  `click({ trial: true })`.
+- **Un `role="status"` dentro de un botón lo deja sin nombre accesible** (2026-12-23): va al lado.

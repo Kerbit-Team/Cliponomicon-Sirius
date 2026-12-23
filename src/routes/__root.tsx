@@ -1,6 +1,7 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createRootRouteWithContext, Link, Outlet } from '@tanstack/react-router';
 
+import { AppShell } from '@/features/navigation';
 import { t } from '@/shared/i18n';
 
 export interface RouterContext {
@@ -14,19 +15,19 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 
 function RootLayout() {
   return (
-    <div className="min-h-dvh bg-canvas text-content">
+    <AppShell>
       <Outlet />
-    </div>
+    </AppShell>
   );
 }
 
 function NotFound() {
   return (
-    <main className="mx-auto flex max-w-xl flex-col items-start gap-4 p-6">
+    <div className="mx-auto flex max-w-xl flex-col items-start gap-4 p-6">
       <h1 className="text-2xl font-semibold">{t('errors.notFound.title')}</h1>
-      <Link to="/" className="text-accent underline">
+      <Link to="/" className="text-accent-text underline">
         {t('errors.notFound.backHome')}
       </Link>
-    </main>
+    </div>
   );
 }

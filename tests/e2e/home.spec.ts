@@ -1,0 +1,56 @@
+import { expect, test } from '@playwright/test';
+
+import { t } from '../../src/shared/i18n';
+import { makeVideo } from '../../src/test/mocks/videos';
+
+const videos = Array.from({ length: 12 }, (_, index) =>
+  makeVideo({ id: `clip-${index}`, title: `Clip número ${index}` }),
+);
+
+test.beforeEach(async ({ page }) => {
+  await page.route('**/api/**', (route) => route.fulfill({ status: 404, json: { detail: '' } }));
+  await page.route('**/api/videos?*', (route) =>
+    route.fulfill({ json: { items: videos, total: 1210, limit: 16, offset: 0 } }),
+  );
+});
+
+test('the home shows the last eight clips and opens one', async ({ page }) => {
+  await page.goto('/');
+
+  const recent = page.getByRole('region', { name: t('home.recent.title') });
+  await expect(recent.getByRole('article')).toHaveCount(8);
+
+  await recent.getByRole('link', { name: 'Clip número 0' }).click();
+  await expect(page).toHaveURL('/clip/clip-0');
+});
+
+test('the home leads to the library', async ({ page }) => {
+  await page.goto('/');
+
+  await page
+    .getByRole('link', { name: t('home.library.linkWithCount', { count: '1.210' }) })
+    .click();
+  await expect(page).toHaveURL('/biblioteca');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(t('library.title'));
+});
+
+test('on a tablet the menu opens over the page, and Escape returns to its button', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/');
+
+  const open = page.getByRole('button', { name: t('nav.openMenu') });
+  await open.click();
+  const menu = page.getByRole('dialog', { name: t('nav.label') });
+  await expect(menu).toBeVisible();
+
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(open).toBeFocused();
+
+  await open.click();
+  await menu.getByRole('link', { name: t('nav.items.library') }).click();
+  await expect(menu).toBeHidden();
+  await expect(page).toHaveURL('/biblioteca');
+});

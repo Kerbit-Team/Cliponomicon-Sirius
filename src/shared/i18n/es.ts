@@ -26,8 +26,6 @@ export const es = {
   'errors.notFound.backHome': 'Volver al inicio',
   'errors.notFound.title': 'Página no encontrada',
 
-  'home.title': 'Clips de {instance}',
-  'home.empty': 'Todavía no hay nada aquí.',
   'home.comingSoon': 'Muy pronto',
   'home.daily.empty': 'Hoy no hay clips del día.',
   'home.daily.title': 'Clips del día',

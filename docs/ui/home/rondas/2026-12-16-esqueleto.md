@@ -1,7 +1,7 @@
 # Esqueleto y primera versión — Home
 
-**Estado:** se construye la Home del canvas pieza a pieza; el tablero de *Cambios* dice por
-dónde va. · **Rama:** `ui/home-esqueleto`
+**Estado:** la primera versión está construida; espera a que vexo la mire.
+· **Rama:** `ui/home-esqueleto`
 **Conduce:** vexo
 
 ## El encargo
@@ -57,16 +57,22 @@ buscador sale desactivado hasta que exista la Biblioteca.
 | Cambio | Pieza | Estado |
 |---|---|---|
 | `src/features/home/` con `AGENTS.md`, `index.ts` y `HomePage`; la ruta `/` solo la monta | La página | EN CURSO |
-| Tokens del canvas, Inter y modo de ejemplo | Todas | PENDIENTE |
-| Card, rejilla de 8 y sus datos | Card de clip | PENDIENTE |
-| Carrusel | Clips del día | PENDIENTE |
-| Barra superior, lateral, carril y barra inferior | Navegación | PENDIENTE |
-| Las tres secciones, el botón final y las páginas provisionales | Clips del día, Recomendados, Recientes, Botón | PENDIENTE |
+| Tokens del canvas, Inter y modo de ejemplo | Todas | EN CURSO |
+| Card, rejilla de 8 y sus datos | Card de clip | EN CURSO |
+| Carrusel | Clips del día | EN CURSO |
+| Barra superior, lateral, carril y barra inferior | Navegación | EN CURSO |
+| Las tres secciones, el botón final y las páginas provisionales | Clips del día, Recomendados, Recientes, Botón | EN CURSO |
 
 ## Dónde está
 
-- **Lo último:** preguntas respondidas y adelante dado; aún no hay ninguna pieza.
-- **Qué viene:** las piezas, en el orden de *Cambios*.
+- **Lo último:** las piezas de *Cambios* están construidas y comprobadas a 1920, 1440, 1280, 820,
+  390 y 3440 px, con sesión, sin ella y sin backend. `./run check` y `./run test:e2e` pasan.
+- **Qué falta:** que vexo la mire y diga qué piezas valen. Los tests de aspecto se escriben
+  entonces; los de la lógica ya están.
+- **Lo que no se ha podido probar:** Recientes contra un backend real. La instancia de desarrollo
+  respondía 503 el 2026-12-23.
+- **Qué viene:** acordar con quien lleva el backend la forma propuesta en
+  [backend.md](../../../notes/backend.md), y después la Biblioteca.
 
 ## Preguntas abiertas
 

@@ -1,8 +1,8 @@
 # Home
 
 **Estado:** diseño en el canvas, sexta vuelta aplicada; falta que la mire raider y comentarla
-con el equipo ([ronda de diseño](rondas/2026-12-13-diseno.md)). El código empieza en la
-[ronda del esqueleto](rondas/2026-12-16-esqueleto.md), que construye la primera versión.
+con el equipo ([ronda de diseño](rondas/2026-12-13-diseno.md)). La primera versión en código está
+construida y espera a que la mire vexo ([ronda](rondas/2026-12-16-esqueleto.md)).
 · **Ruta:** `/`
 
 ## El encargo
@@ -28,12 +28,12 @@ y con sus respuestas, están en la [ronda de diseño](rondas/2026-12-13-diseno.m
 
 | Pieza | Qué es | Estado |
 |---|---|---|
-| Clips del día | Los cinco clips públicos del día (RNF-07), en carrusel | PENDIENTE |
-| Recomendados | Ocho clips sin ver, los de más favoritos primero, con «Marcar todos como vistos» | PENDIENTE |
-| Recientes | Los ocho últimos clips | PENDIENTE |
-| Botón a la Biblioteca | Al final de la Home, fuera de las filas; sale siempre | PENDIENTE |
-| Card de clip | La card de RF-02, la misma que en la Biblioteca | PENDIENTE |
-| Navegación | Barra superior, barra lateral, carril de iconos y barra inferior | PENDIENTE |
+| Clips del día | Los cinco clips públicos del día (RNF-07), en carrusel | EN CURSO |
+| Recomendados | Ocho clips sin ver, los de más favoritos primero, con «Marcar todos como vistos» | EN CURSO |
+| Recientes | Los ocho últimos clips | EN CURSO |
+| Botón a la Biblioteca | Al final de la Home, fuera de las filas; sale siempre | EN CURSO |
+| Card de clip | La card de RF-02, la misma que en la Biblioteca | EN CURSO |
+| Navegación | Barra superior, barra lateral, carril de iconos y barra inferior | EN CURSO |
 
 ## La disposición
 
@@ -120,6 +120,9 @@ endpoint ([backend.md](../../notes/backend.md)).
 
 ## Esperando a que se mire
 
+- **La primera versión en código, entera** (2026-12-23): las seis piezas y los placeholders.
+- **A 1280 px con la barra lateral abierta caben 2 columnas**, no 4: el contenido mide 976 px y la
+  card, 260 como mínimo. Al plegar la barra son 4.
 - **Fondo #05000C, en prueba** (antes #0f0f11); las superficies siguen en gris neutro.
 - Copiar enlace, favorito y marcar como visto pasan de la card a un menú ⋮; la card deja de
   enseñar el recuento de favoritos (★).
