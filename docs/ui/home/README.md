@@ -2,8 +2,8 @@
 
 **Estado:** diseño en el canvas, sexta vuelta aplicada; falta que la mire raider y comentarla
 con el equipo ([ronda de diseño](rondas/2026-12-13-diseno.md)). El código empieza en la
-[ronda del esqueleto](rondas/2026-12-16-esqueleto.md): `src/features/home/` montada en `/`, aún
-sin ninguna pieza. · **Ruta:** `/`
+[ronda del esqueleto](rondas/2026-12-16-esqueleto.md), que construye la primera versión.
+· **Ruta:** `/`
 
 ## El encargo
 
@@ -29,7 +29,7 @@ y con sus respuestas, están en la [ronda de diseño](rondas/2026-12-13-diseno.m
 | Pieza | Qué es | Estado |
 |---|---|---|
 | Clips del día | Los cinco clips públicos del día (RNF-07), en carrusel | PENDIENTE |
-| Recomendados | Ocho clips sin ver, con «Marcar todos como vistos» | PENDIENTE |
+| Recomendados | Ocho clips sin ver, los de más favoritos primero, con «Marcar todos como vistos» | PENDIENTE |
 | Recientes | Los ocho últimos clips | PENDIENTE |
 | Botón a la Biblioteca | Al final de la Home, fuera de las filas; sale siempre | PENDIENTE |
 | Card de clip | La card de RF-02, la misma que en la Biblioteca | PENDIENTE |
@@ -64,8 +64,10 @@ y con sus respuestas, están en la [ronda de diseño](rondas/2026-12-13-diseno.m
 
 ## Cómo llegar
 
-La ruta `/`. Del backend solo existe el listado de vídeos: el carrusel diario y el estado de
-visto no existen todavía ([backend.md](../../notes/backend.md)), así que se trabajará con MSW.
+La ruta `/`, con el modo de ejemplo encendido
+([environment.md](../../rules/environment.md#el-modo-de-ejemplo)). Del backend solo existe lo que
+necesita Recientes; Clips del día y Recomendados enseñan un placeholder hasta que llegue su
+endpoint ([backend.md](../../notes/backend.md)).
 
 ## Decidido y descartado
 
@@ -111,6 +113,10 @@ visto no existen todavía ([backend.md](../../notes/backend.md)), así que se tr
   están siempre desplegadas. (raider)
 - **2026-12-13 — Recientes en móvil cargando más al bajar:** ahora son 8, como en escritorio.
   (raider)
+
+- **2026-12-23 — Recomendados con los más favoritos de toda la colección, vistos o no:**
+  descartado; siguen siendo los no vistos, con los de más favoritos primero. (vexo)
+- **2026-12-23 — Clips del día elegidos en el navegador:** descartado, los elige el backend. (vexo)
 
 ## Esperando a que se mire
 

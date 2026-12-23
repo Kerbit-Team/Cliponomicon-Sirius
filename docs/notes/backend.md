@@ -2,7 +2,8 @@
 
 Se lee antes de llamar a la API o de tocar `src/shared/api/`. Las trampas y los pendientes de
 abajo salen de leer el código de `spiderShareAPI` (rama `main`, commit `8e3ef5c`) el
-**2026-11-27**.
+**2026-11-27**; lo del listado de vídeos, de su rama `develop` (commit `c2b562d`) el
+**2026-12-23**.
 
 **El backend va a cambiar** (pasa a llamarse Polaris, con enrutado y contratos nuevos), y casi
 nada de esto se comprobó contra una instancia en marcha. Cuando algo deje de ser cierto, se
@@ -49,7 +50,13 @@ contra lo mismo.
   cliente.
 - **Un PATCH reemplaza las listas enteras** (`category_ids`, `tag_ids`).
 - **`GET /videos` devuelve también vídeos pendientes y fallidos de todo el mundo**, sin filtro
-  de estado. La interfaz los oculta o los marca.
+  de estado. La interfaz los oculta o los marca. `total` también los cuenta.
+- **`GET /videos` ordena solo por** `created_at` (la subida), `source_created_at`, `updated_at`,
+  `title`, `favorite_count` y `duration_seconds`; otro valor da 422. El esquema dice solo
+  *string*. Los empates se resuelven por `id`.
+- **Los filtros de fecha miran `created_at`**, la subida, no la fecha original del clip.
+- **`GET /videos` sin sesión da solo los clips públicos**; con sesión, también los de solo
+  registrados.
 - **El cuerpo de `POST /auth/login` y los endpoints de ficheros no salen tipados** en el esquema.
 - **Paginación mezclada**: vídeos y favoritos dan `{items, total, limit, offset}`; categorías,
   tags y usuarios, una lista sin total.
@@ -72,7 +79,7 @@ Lo que el frontend necesita y hoy no existe o no encaja. Una fase que dependa de
 | Autenticación de vídeo, miniatura y avatar | Solo cabecera `Authorization`, que `<video src>` e `<img src>` no pueden enviar | Cookie o URL firmada | Reproducir clips privados con salto; RF-03 |
 | Renovación de sesión | La instancia de desarrollo ya tiene `POST /auth/refresh` (rama `develop` del backend), con el token en el cuerpo; en `main` no existe y el token dura 15 min | Refresh en cookie httpOnly (Architecture) y *Recuérdame* | RNF-10 |
 | Retorno de OIDC | Los tokens llegan como parámetros de la URL a `/login/oidc/callback` | Idealmente cookie; si no, leerlos y limpiar la URL al instante | RF-01 |
-| Visto / no visto | No existe | Estado por clip en el listado, endpoints individual y masivo | RF-02, RNF-02 |
+| Visto / no visto | No existe | Estado por clip en el listado, endpoints individual y masivo ([propuesta](#forma-propuesta-para-la-home)) | RF-02, RNF-02 |
 | Comentarios | No existen | CRUD lineal | RF-06.2 |
 | Reacciones propias | Solo recuentos | Qué reacciones son del usuario, y borrar una | RF-06.1 |
 | Perfiles y avatares ajenos | Solo uno mismo o un rol superior; listar usuarios es de admin | Listado público de clipeadores con foto, recuento, categoría y clip estrella | RF-05 |
@@ -83,6 +90,22 @@ Lo que el frontend necesita y hoy no existe o no encaja. Una fase que dependa de
 | MultiPOV | No existe | Composición guardada, pistas de audio separadas, error por clip sin permiso | RF-04 |
 | Enlaces temporales, sugerencias de tags, carrusel, miniatura elegida | No existen | Según *Solución Técnica* | RF-12, RNF-06, RNF-07, RNF-11 |
 | Recuento de clips por categoría | No existe | Para las cards de categorías | Categorías |
+
+### Forma propuesta para la Home
+
+**Sin acordar con quien lleva el backend.** Es contra lo que corre el mock, y vive en
+`src/shared/api/proposed.ts`, que dice también cuáles existen ya. Al llegar uno al
+esquema, su parte de ese fichero se borra y se usa el cliente generado.
+
+| Petición | Responde | Para |
+|---|---|---|
+| `GET /videos/daily` | `{date, items}`, con hasta 5 vídeos públicos ya procesados, los mismos para todos hasta que cambie el día | Clips del día (RNF-07) |
+| `is_seen` en cada vídeo, y `GET /videos?seen=false` | Lo mismo que hoy | Recomendados y la marca de visto (RF-02) |
+| `POST /interactions/me/seen-videos` con `{all: true}` | `{video_ids}`, solo los que ha marcado ahora | «Marcar todos como vistos» (RNF-02) |
+| `DELETE /interactions/me/seen-videos` con `{video_ids}` | 204 | «Deshacer» |
+
+**`/videos/daily` tiene que declararse antes que `/videos/{video_id}`**: si no, FastAPI lee
+`daily` como un identificador y responde 422.
 
 ## Lo que ya sirve
 
