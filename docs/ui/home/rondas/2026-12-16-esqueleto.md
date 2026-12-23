@@ -1,6 +1,7 @@
 # Esqueleto y primera versión — Home
 
-**Estado:** la primera versión está construida; espera a que vexo la mire.
+**Estado:** la primera versión está construida; conectarla al backend espera al merge de
+`chore/contrato-2026-12-23`, y el aspecto, a que vexo la mire.
 · **Rama:** `ui/home-esqueleto`
 **Conduce:** vexo
 
@@ -52,6 +53,18 @@ Dicho a vexo antes de empezar, y dado el adelante: los clips sin procesar no sal
 menú ⋮ solo trae «Copiar enlace»; la vista previa al pasar el ratón queda para otra ronda; el
 buscador sale desactivado hasta que exista la Biblioteca.
 
+vexo, 2026-12-23, con la primera versión ya construida:
+
+> te paso la docu del backend: https://cliponomicon-developv2.luigifun.es/api/docs
+
+El backend 1.2.0 ya tiene el carrusel del día y el visto. Propuesto a vexo, y dado el adelante:
+
+- **El contrato se actualiza antes, en su propia MR**, `chore/contrato-2026-12-23`; la Home se
+  conecta cuando se mergee.
+- **«Marcar todos como vistos» pide confirmación, sin «Deshacer»:** el backend solo dice cuántos
+  ha marcado y desmarca de uno en uno; con unos 1.200 clips serían 1.200 peticiones.
+- **La card pierde el candado de «Solo registrados»:** el listado ya no trae ese dato.
+
 ## Cambios
 
 | Cambio | Pieza | Estado |
@@ -62,6 +75,9 @@ buscador sale desactivado hasta que exista la Biblioteca.
 | Carrusel | Clips del día | EN CURSO |
 | Barra superior, lateral, carril y barra inferior | Navegación | EN CURSO |
 | Las tres secciones, el botón final y las páginas provisionales | Clips del día, Recomendados, Recientes, Botón | EN CURSO |
+| Pasar Clips del día y Recomendados al cliente generado y borrar `proposed.ts` | Clips del día, Recomendados | PENDIENTE |
+| Confirmación en lugar de «Deshacer» | Recomendados | PENDIENTE |
+| Quitar el candado | Card de clip | PENDIENTE |
 
 ## Dónde está
 
@@ -69,10 +85,10 @@ buscador sale desactivado hasta que exista la Biblioteca.
   390 y 3440 px, con sesión, sin ella y sin backend. `./run check` y `./run test:e2e` pasan.
 - **Qué falta:** que vexo la mire y diga qué piezas valen. Los tests de aspecto se escriben
   entonces; los de la lógica ya están.
-- **Lo que no se ha podido probar:** Recientes contra un backend real. La instancia de desarrollo
-  respondía 503 el 2026-12-23.
-- **Qué viene:** acordar con quien lleva el backend la forma propuesta en
-  [backend.md](../../../notes/backend.md), y después la Biblioteca.
+- **Contra la instancia nueva**, Recientes carga y enseña su estado vacío: no había ningún clip
+  público. Con clips reales no se ha probado nada.
+- **Qué viene:** con el contrato en `develop`, mergearlo aquí y hacer las tres filas pendientes de
+  *Cambios*. Recomendados no se verá en una instancia real hasta que exista el login.
 
 ## Preguntas abiertas
 

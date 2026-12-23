@@ -117,6 +117,9 @@ endpoint ([backend.md](../../notes/backend.md)).
 - **2026-12-23 — Recomendados con los más favoritos de toda la colección, vistos o no:**
   descartado; siguen siendo los no vistos, con los de más favoritos primero. (vexo)
 - **2026-12-23 — Clips del día elegidos en el navegador:** descartado, los elige el backend. (vexo)
+- **2026-12-23 — «Deshacer» tras marcar todos como vistos:** pasa a pedir confirmación antes; el
+  backend no dice qué clips ha marcado. (vexo)
+- **2026-12-23 — Candado de «Solo registrados» en la card:** se quita, el listado ya no lo trae. (vexo)
 
 ## Esperando a que se mire
 
@@ -127,13 +130,11 @@ endpoint ([backend.md](../../notes/backend.md)).
 - Copiar enlace, favorito y marcar como visto pasan de la card a un menú ⋮; la card deja de
   enseñar el recuento de favoritos (★).
 - Campana en la barra superior para las sugerencias de etiquetas (RF-06 del análisis).
-- «Marcar todos como vistos» se puede deshacer, en lugar de pedir confirmación.
 - Al pasar el ratón por la card, vista previa muda con su barra de progreso. Tipografía Inter.
 - En móvil, Clips del día enseña solo los dos vecinos del central: los otros dos no caben.
 - Con menos de 8 clips sin ver, Recomendados enseña los que haya, aunque la última fila quede a
   medias: así el número no depende de la pantalla.
-- «Solo registrados» también pasa a icono cuadrado (un candado); en el menú ⋮ de un clip visto,
-  «Marcar como no visto».
+- En el menú ⋮ de un clip visto, «Marcar como no visto».
 - El morado del logo es el acento (#8b5cf6) y el de las marcas, #a78bfa.
 
 ## Preguntas abiertas
