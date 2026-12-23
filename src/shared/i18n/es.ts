@@ -16,7 +16,6 @@ export const es = {
   'clips.carousel.previous': 'Clip anterior',
   'clips.carousel.role': 'carrusel',
   'clips.marks.edited': 'Editado',
-  'clips.marks.registeredOnly': 'Solo registrados',
   'clips.marks.seen': 'Visto',
   'clips.menu.copyFailed': 'No se ha podido copiar',
   'clips.menu.copyLink': 'Copiar enlace',
@@ -26,7 +25,6 @@ export const es = {
   'errors.notFound.backHome': 'Volver al inicio',
   'errors.notFound.title': 'Página no encontrada',
 
-  'home.comingSoon': 'Muy pronto',
   'home.daily.empty': 'Hoy no hay clips del día.',
   'home.daily.title': 'Clips del día',
   'home.library.link': 'Ver todos los clips en la Biblioteca',
@@ -37,10 +35,14 @@ export const es = {
   'home.recent.title': 'Recientes',
   'home.recommended.allSeen.body': 'Has visto todos los clips. Los nuevos aparecerán aquí.',
   'home.recommended.allSeen.title': 'Estás al día',
+  'home.recommended.confirm.accept': 'Marcar todos',
+  'home.recommended.confirm.body':
+    'Se marcarán todos los clips de la Biblioteca, no solo los que ves aquí. No se puede deshacer.',
+  'home.recommended.confirm.cancel': 'Cancelar',
+  'home.recommended.confirm.title': '¿Marcar todos los clips como vistos?',
   'home.recommended.markAll': 'Marcar todos como vistos',
   'home.recommended.markError': 'No se ha podido guardar el cambio. Inténtalo de nuevo.',
   'home.recommended.title': 'Recomendados',
-  'home.recommended.undo': 'Deshacer',
   'home.section.collapse': 'Plegar {section}',
   'home.section.expand': 'Desplegar {section}',
 

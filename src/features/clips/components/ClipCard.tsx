@@ -76,13 +76,10 @@ export function ClipCard({ clip, edgeToEdge = false }: ClipCardProps) {
   );
 }
 
-/** The outline of a card. `still` when it stands for something missing, not for something loading. */
-export function ClipCardSkeleton({ edgeToEdge = false, still = false }) {
+/** The outline of a card that is loading. */
+export function ClipCardSkeleton({ edgeToEdge = false }) {
   return (
-    <div
-      aria-hidden
-      className={`flex flex-col gap-2.5 ${still ? '' : 'animate-pulse motion-reduce:animate-none'}`}
-    >
+    <div aria-hidden className="flex animate-pulse flex-col gap-2.5 motion-reduce:animate-none">
       <div
         className={`aspect-video rounded-card bg-surface ${edgeToEdge ? 'max-md:rounded-none' : ''}`}
       />

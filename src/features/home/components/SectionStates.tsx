@@ -52,17 +52,3 @@ export function ClipsState({ query, loading, empty, children }: ClipsStateProps)
   }
   return loading;
 }
-
-/** Holds the place of a section whose endpoint the backend does not have yet. */
-export function ComingSoon({ outline }: { outline: ReactNode }) {
-  return (
-    <div className="relative">
-      {outline}
-      <p className="absolute inset-0 grid place-items-center">
-        <span className="rounded-full border border-line bg-canvas/85 px-4 py-2 font-semibold">
-          {t('home.comingSoon')}
-        </span>
-      </p>
-    </div>
-  );
-}

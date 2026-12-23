@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
 
 import { useMeAuthMeGet } from '@/shared/api/generated/auth/auth';
-import type { AppModulesAuthEntrypointsSchemasUserResponse } from '@/shared/api/generated/model';
+import type { AppModulesAccountsEntrypointsAuthSchemasUserResponse } from '@/shared/api/generated/model';
 import { setAccessTokenProvider } from '@/shared/api/http';
 
 /**
@@ -32,7 +32,7 @@ export interface SessionUser {
   username: string;
 }
 
-function toSessionUser(user: AppModulesAuthEntrypointsSchemasUserResponse): SessionUser {
+function toSessionUser(user: AppModulesAccountsEntrypointsAuthSchemasUserResponse): SessionUser {
   return { id: user.id, username: user.username };
 }
 

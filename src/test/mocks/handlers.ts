@@ -1,21 +1,21 @@
 import { http, HttpResponse } from 'msw';
 
 import type {
-  AppModulesAuthEntrypointsSchemasUserResponse,
+  AppModulesAccountsEntrypointsAuthSchemasUserResponse,
+  CarouselResponse,
+  MarkSeenRequest,
+  MarkSeenResponse,
+  VideoDetailResponse,
   VideoListResponse,
 } from '@/shared/api/generated/model';
-import type { VideoWithSeen } from '@/shared/api/proposed';
 
 import { exampleVideos } from './videos';
 
-/**
- * A small backend for the example data and the tests: it answers like the real one where the
- * contract exists, and like docs/notes/backend.md proposes where it does not.
- */
+/** A small backend for the example data and the tests, typed with the contract of the real one. */
 
 const API = '/api';
 
-export const exampleUser: AppModulesAuthEntrypointsSchemasUserResponse = {
+export const exampleUser: AppModulesAccountsEntrypointsAuthSchemasUserResponse = {
   id: 'user-ada',
   username: 'ada',
   display_name: 'Ada',
@@ -36,7 +36,7 @@ export const exampleUser: AppModulesAuthEntrypointsSchemasUserResponse = {
 
 const isSignedIn = (request: Request) => request.headers.has('Authorization');
 
-function compare(a: VideoWithSeen, b: VideoWithSeen, sortBy: string): number {
+function compare(a: VideoDetailResponse, b: VideoDetailResponse, sortBy: string): number {
   const byField =
     sortBy === 'favorite_count'
       ? a.favorite_count - b.favorite_count
@@ -58,13 +58,12 @@ function picture(seed: string, width: number, height: number) {
   return new HttpResponse(svg, { headers: { 'Content-Type': 'image/svg+xml' } });
 }
 
-export function createHandlers(source: readonly VideoWithSeen[] = exampleVideos) {
-  const seen = new Set(source.filter((video) => video.is_seen).map((video) => video.id));
+export function createHandlers(source: readonly VideoDetailResponse[] = exampleVideos) {
+  const seen = new Set(source.filter((video) => video.seen).map((video) => video.id));
 
-  const visibleTo = (request: Request) =>
-    source
-      .filter((video) => isSignedIn(request) || !video.is_registered_only)
-      .map((video) => ({ ...video, is_seen: isSignedIn(request) && seen.has(video.id) }));
+  /** The videos as this request gets them: without a session, `seen` is null. */
+  const videosFor = (request: Request) =>
+    source.map((video) => ({ ...video, seen: isSignedIn(request) ? seen.has(video.id) : null }));
 
   return [
     http.get(`${API}/auth/me`, ({ request }) =>
@@ -73,13 +72,12 @@ export function createHandlers(source: readonly VideoWithSeen[] = exampleVideos)
         : HttpResponse.json({ detail: 'Not authenticated' }, { status: 401 }),
     ),
 
-    // Before `/videos/:id`, as the backend will have to declare it.
-    http.get(`${API}/videos/daily`, ({ request }) =>
-      HttpResponse.json({
+    http.get(`${API}/carousel`, ({ request }) =>
+      HttpResponse.json<CarouselResponse>({
         date: '2026-12-20',
-        items: visibleTo(request)
-          .filter((video) => video.processing_status === 'ready' && !video.is_registered_only)
-          .slice(4, 9),
+        items: videosFor(request)
+          .filter((video) => video.processing_status === 'ready')
+          .slice(5, 10),
       }),
     ),
 
@@ -89,9 +87,13 @@ export function createHandlers(source: readonly VideoWithSeen[] = exampleVideos)
       const offset = Number(query.get('offset') ?? 0);
       const direction = query.get('sort_direction') === 'asc' ? 1 : -1;
       const sortBy = query.get('sort_by') ?? 'created_at';
+      const wantedSeen = query.get('seen');
 
-      const matches = visibleTo(request)
-        .filter((video) => query.get('seen') !== 'false' || !video.is_seen)
+      if (wantedSeen !== null && !isSignedIn(request)) {
+        return HttpResponse.json({ detail: 'seen needs a session' }, { status: 401 });
+      }
+      const matches = videosFor(request)
+        .filter((video) => wantedSeen === null || String(video.seen) === wantedSeen)
         .sort((a, b) => direction * compare(a, b, sortBy));
 
       return HttpResponse.json<VideoListResponse>({
@@ -102,20 +104,16 @@ export function createHandlers(source: readonly VideoWithSeen[] = exampleVideos)
       });
     }),
 
-    http.post(`${API}/interactions/me/seen-videos`, ({ request }) => {
-      const marked = visibleTo(request).filter((video) => !video.is_seen);
-      marked.forEach((video) => seen.add(video.id));
-      return HttpResponse.json({ video_ids: marked.map((video) => video.id) });
+    http.post<never, MarkSeenRequest>(`${API}/videos/seen`, async ({ request }) => {
+      const { all, video_ids: ids } = await request.json();
+      const wanted = source.filter((video) => all || ids?.includes(video.id));
+      const unseen = wanted.filter((video) => !seen.has(video.id));
+      unseen.forEach((video) => seen.add(video.id));
+      return HttpResponse.json<MarkSeenResponse>({
+        marked: unseen.length,
+        skipped: wanted.length - unseen.length,
+      });
     }),
-
-    http.delete<never, { video_ids: string[] }>(
-      `${API}/interactions/me/seen-videos`,
-      async ({ request }) => {
-        const { video_ids: ids } = await request.json();
-        ids.forEach((id) => seen.delete(id));
-        return new HttpResponse(null, { status: 204 });
-      },
-    ),
 
     http.get<{ id: string }>(`${API}/videos/:id/thumbnail`, ({ params }) =>
       source.some((video) => video.id === params.id)

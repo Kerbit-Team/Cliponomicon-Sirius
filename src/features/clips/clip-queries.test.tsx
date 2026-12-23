@@ -19,7 +19,7 @@ import {
 const videos = [
   makeVideo({ id: 'old', created_at: '2026-10-01T00:00:00', favorite_count: 9 }),
   makeVideo({ id: 'new', created_at: '2026-12-01T00:00:00', favorite_count: 1 }),
-  makeVideo({ id: 'seen', created_at: '2026-11-01T00:00:00', favorite_count: 20, is_seen: true }),
+  makeVideo({ id: 'seen', created_at: '2026-11-01T00:00:00', favorite_count: 20, seen: true }),
   makeVideo({ id: 'pending', created_at: '2026-12-02T00:00:00', processing_status: 'pending' }),
 ];
 
@@ -80,18 +80,22 @@ describe('useDailyClips', () => {
 });
 
 describe('useMarkAllSeen', () => {
-  it('empties the unseen list, and undo brings back only what it marked', async () => {
-    const { result } = renderClipHook(() => ({ unseen: useUnseenClips(), seen: useMarkAllSeen() }));
+  it('empties the unseen list and refreshes the other rows', async () => {
+    const { result } = renderClipHook(() => ({
+      unseen: useUnseenClips(),
+      recent: useRecentClips(),
+      daily: useDailyClips(),
+      seen: useMarkAllSeen(),
+    }));
     await waitFor(() => expect(ids(result.current.unseen.data)).toEqual(['old', 'new']));
-    expect(result.current.seen.canUndo).toBe(false);
+    await waitFor(() => expect(result.current.recent.data?.[0]?.isSeen).toBe(false));
 
     act(() => result.current.seen.markAll());
-    await waitFor(() => expect(ids(result.current.unseen.data)).toEqual([]));
-    await waitFor(() => expect(result.current.seen.canUndo).toBe(true));
 
-    act(() => result.current.seen.undo());
-    // `seen` was already seen before, so it does not come back.
-    await waitFor(() => expect(ids(result.current.unseen.data)).toEqual(['old', 'new']));
-    await waitFor(() => expect(result.current.seen.canUndo).toBe(false));
+    await waitFor(() => expect(ids(result.current.unseen.data)).toEqual([]));
+    await waitFor(() =>
+      expect(result.current.recent.data?.every((clip) => clip.isSeen)).toBe(true),
+    );
+    await waitFor(() => expect(result.current.daily.data?.every((clip) => clip.isSeen)).toBe(true));
   });
 });

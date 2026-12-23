@@ -1,5 +1,5 @@
+import type { VideoDetailResponse } from '@/shared/api/generated/model';
 import { resolveApiUrl } from '@/shared/api/http';
-import type { VideoWithSeen } from '@/shared/api/proposed';
 import { parseApiDate } from '@/shared/lib/format';
 
 /**
@@ -17,11 +17,11 @@ export interface Clip {
   thumbnailUrl: string | null;
   category: { name: string; coverUrl: string | null } | null;
   isEdited: boolean;
+  /** Always false without a session. */
   isSeen: boolean;
-  isRegisteredOnly: boolean;
 }
 
-export function toClip(video: VideoWithSeen): Clip {
+export function toClip(video: VideoDetailResponse): Clip {
   const category = video.categories[0];
   return {
     id: video.id,
@@ -37,13 +37,12 @@ export function toClip(video: VideoWithSeen): Clip {
         }
       : null,
     isEdited: video.edited,
-    isSeen: video.is_seen ?? false,
-    isRegisteredOnly: video.is_registered_only,
+    isSeen: video.seen ?? false,
   };
 }
 
 /** The first `count` clips that can be played: a list also brings pending and failed videos. */
-export function toPlayableClips(videos: readonly VideoWithSeen[], count: number): Clip[] {
+export function toPlayableClips(videos: readonly VideoDetailResponse[], count: number): Clip[] {
   return videos
     .filter((video) => video.processing_status === 'ready')
     .slice(0, count)

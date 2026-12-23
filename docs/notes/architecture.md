@@ -73,9 +73,6 @@ tests/e2e/    Playwright
   detalle del clip monta el reproductor y las reacciones). Si dos se necesitan mutuamente, lo
   compartido baja a `shared` o la composición sube a la ruta.
 - **`shared` no sabe de dominio.** `shared/api` conoce el contrato; no decide qué se muestra.
-- **Lo que el backend aún no tiene vive en un solo fichero, `shared/api/proposed.ts`**: la forma
-  propuesta y un interruptor por endpoint, apagado hasta que exista. Mientras, la interfaz enseña
-  un placeholder. Al llegar a `openapi.json`, se pasa al cliente generado y se borra de ahí.
 - **ESLint impone el sentido de las capas**: `shared` no puede importar de `app`, `features` ni
   `routes`, y `features` no puede importar de `app` ni `routes`.
 - **ESLint impone también la puerta `index.ts`**: desde `routes`, `app` u otra funcionalidad solo

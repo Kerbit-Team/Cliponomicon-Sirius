@@ -12,6 +12,9 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/api/videos?*', (route) =>
     route.fulfill({ json: { items: videos, total: 1210, limit: 16, offset: 0 } }),
   );
+  await page.route('**/api/carousel', (route) =>
+    route.fulfill({ json: { date: '2026-12-23', items: videos.slice(7) } }),
+  );
 });
 
 test('the home shows the last eight clips and opens one', async ({ page }) => {
@@ -22,6 +25,22 @@ test('the home shows the last eight clips and opens one', async ({ page }) => {
 
   await recent.getByRole('link', { name: 'Clip número 0' }).click();
   await expect(page).toHaveURL('/clip/clip-0');
+});
+
+test('signed out, the clips of the day turn with the arrows and nothing is recommended', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  const daily = page.getByRole('region', { name: t('home.daily.title') });
+  await daily.getByRole('button', { name: t('clips.carousel.next') }).click();
+  await daily
+    .getByRole('link', { name: t('clips.carousel.play', { title: 'Clip número 8' }) })
+    .click({ trial: true });
+  await expect(page.getByRole('region', { name: t('home.recommended.title') })).toHaveCount(0);
+
+  await daily.getByRole('link').click();
+  await expect(page).toHaveURL('/clip/clip-8');
 });
 
 test('the home leads to the library', async ({ page }) => {

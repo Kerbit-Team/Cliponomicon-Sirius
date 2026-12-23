@@ -65,9 +65,8 @@ y con sus respuestas, están en la [ronda de diseño](rondas/2026-12-13-diseno.m
 ## Cómo llegar
 
 La ruta `/`, con el modo de ejemplo encendido
-([environment.md](../../rules/environment.md#el-modo-de-ejemplo)). Del backend solo existe lo que
-necesita Recientes; Clips del día y Recomendados enseñan un placeholder hasta que llegue su
-endpoint ([backend.md](../../notes/backend.md)).
+([environment.md](../../rules/environment.md#el-modo-de-ejemplo)). Las tres secciones usan ya el
+backend, pero Recomendados necesita una sesión y todavía no hay login.
 
 ## Decidido y descartado
 
@@ -123,7 +122,7 @@ endpoint ([backend.md](../../notes/backend.md)).
 
 ## Esperando a que se mire
 
-- **La primera versión en código, entera** (2026-12-23): las seis piezas y los placeholders.
+- **La primera versión en código, entera** (2026-12-23): las seis piezas y la confirmación.
 - **A 1280 px con la barra lateral abierta caben 2 columnas**, no 4: el contenido mide 976 px y la
   card, 260 como mínimo. Al plegar la barra son 4.
 - **Fondo #05000C, en prueba** (antes #0f0f11); las superficies siguen en gris neutro.

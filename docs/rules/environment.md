@@ -75,8 +75,8 @@ prueba en un repo temporal, también sin Docker.
 simulados y una sesión iniciada; con `anonymous`, sin sesión (vexo, 2026-12-23). MSW contesta a
 `/api` en el navegador y no hace falta backend.
 
-- **Contesta también a los endpoints que el backend aún no tiene** (`src/shared/api/proposed.ts`),
-  así que enseña secciones que en una instancia real son un placeholder.
+- **Las respuestas llevan los tipos del cliente generado**: un cambio de contrato las rompe al
+  compilar, no en pantalla.
 - **Solo existe en desarrollo**: la compilación de producción no lo incluye.
 - **Los datos están en `src/test/mocks/`, y los tests usan los mismos.** Una pantalla nueva añade
   ahí sus respuestas. Llevan a propósito los casos límite: título larguísimo, miniatura rota, sin

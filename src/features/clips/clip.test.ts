@@ -21,10 +21,8 @@ describe('toClip', () => {
     expect(toClip({ ...video, thumbnail_url: null }).thumbnailUrl).toBeNull();
   });
 
-  it('takes a video as unseen while the backend does not say', () => {
-    const video = makeVideo({ id: 'a' });
-    delete video.is_seen;
-    expect(toClip(video).isSeen).toBe(false);
+  it('takes a video as unseen when nobody is signed in', () => {
+    expect(toClip(makeVideo({ id: 'a', seen: null })).isSeen).toBe(false);
   });
 
   it('has no category when the video has none', () => {

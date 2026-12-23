@@ -38,29 +38,3 @@ export function SectionGridSkeleton() {
     </div>
   );
 }
-
-/** One row of outlines, whatever fits in it, for a section with nothing to load yet. */
-export function SectionGridPlaceholder() {
-  return (
-    <div className="@container">
-      <div className={GRID}>
-        {slots.map((slot) => (
-          <div
-            key={slot}
-            className={
-              slot === 0
-                ? ''
-                : slot === 1
-                  ? 'hidden @clips-2:block'
-                  : slot < 4
-                    ? 'hidden @clips-4:block'
-                    : 'hidden @clips-8:block'
-            }
-          >
-            <ClipCardSkeleton edgeToEdge still />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}

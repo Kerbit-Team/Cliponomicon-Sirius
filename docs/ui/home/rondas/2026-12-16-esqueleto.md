@@ -1,7 +1,6 @@
 # Esqueleto y primera versión — Home
 
-**Estado:** la primera versión está construida; conectarla al backend espera al merge de
-`chore/contrato-2026-12-23`, y el aspecto, a que vexo la mire.
+**Estado:** la primera versión está construida y conectada al backend; espera a que vexo la mire.
 · **Rama:** `ui/home-esqueleto`
 **Conduce:** vexo
 
@@ -75,20 +74,21 @@ El backend 1.2.0 ya tiene el carrusel del día y el visto. Propuesto a vexo, y d
 | Carrusel | Clips del día | EN CURSO |
 | Barra superior, lateral, carril y barra inferior | Navegación | EN CURSO |
 | Las tres secciones, el botón final y las páginas provisionales | Clips del día, Recomendados, Recientes, Botón | EN CURSO |
-| Pasar Clips del día y Recomendados al cliente generado y borrar `proposed.ts` | Clips del día, Recomendados | PENDIENTE |
-| Confirmación en lugar de «Deshacer» | Recomendados | PENDIENTE |
-| Quitar el candado | Card de clip | PENDIENTE |
+| Pasar Clips del día y Recomendados al cliente generado y borrar `proposed.ts` | Clips del día, Recomendados | EN CURSO |
+| Confirmación en lugar de «Deshacer» | Recomendados | EN CURSO |
+| Quitar el candado | Card de clip | EN CURSO |
 
 ## Dónde está
 
-- **Lo último:** las piezas de *Cambios* están construidas y comprobadas a 1920, 1440, 1280, 820,
-  390 y 3440 px, con sesión, sin ella y sin backend. `./run check` y `./run test:e2e` pasan.
+- **Lo último:** las tres secciones usan el cliente generado del contrato 1.2.0 y `proposed.ts` ya no
+  existe. Comprobado con datos de ejemplo a 1440 y 390 px, y antes de conectar también a 1920, 1280,
+  820 y 3440. `./run check` y `./run test:e2e` pasan.
+- **Contra la instancia de desarrollo**, el 2026-12-23: Clips del día y Recientes cargan sin errores
+  y enseñan su estado vacío, porque no había ningún clip público. **Con clips reales no se ha
+  probado nada.** Durante unos minutos `/videos`, `/carousel` y `/clippers` dieron 500.
 - **Qué falta:** que vexo la mire y diga qué piezas valen. Los tests de aspecto se escriben
   entonces; los de la lógica ya están.
-- **Contra la instancia nueva**, Recientes carga y enseña su estado vacío: no había ningún clip
-  público. Con clips reales no se ha probado nada.
-- **Qué viene:** con el contrato en `develop`, mergearlo aquí y hacer las tres filas pendientes de
-  *Cambios*. Recomendados no se verá en una instancia real hasta que exista el login.
+- **Qué viene:** el login, sin el que Recomendados no se ve en una instancia real, y la Biblioteca.
 
 ## Preguntas abiertas
 

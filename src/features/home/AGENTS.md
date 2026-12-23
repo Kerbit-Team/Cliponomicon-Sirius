@@ -19,11 +19,9 @@ Recomendados, Recientes) y el botón a la Biblioteca. Cómo se ve vive en
   secciones es cambiar `HomePage`.
 - **Ocho clips en cualquier pantalla.** `SectionGrid` mide su propio ancho con *container
   queries*, no el de la ventana: plegar la barra lateral cambia las columnas.
-- **La ruta precarga Recientes** (`src/routes/index.tsx`); el botón a la Biblioteca saca su
-  número de esa misma petición.
-
-## Depende del backend
-
-Clips del día (RNF-07) y Recomendados (RF-02, RNF-02) enseñan un placeholder mientras su endpoint
-esté apagado en `shared/api/proposed.ts`; encenderlo ahí es lo único que hace falta. Recomendados
-sale entonces solo con sesión; el placeholder, siempre. Recientes ya usa el listado real.
+- **La ruta precarga Clips del día y Recientes** (`src/routes/index.tsx`); el botón a la
+  Biblioteca saca su número de la petición de Recientes.
+- **Recomendados solo existe con sesión**: sin ella el backend no sabe qué has visto y responde
+  401. Mientras `auth` no inicie sesiones, en una instancia real no sale.
+- **«Marcar todos como vistos» pide confirmación** porque no tiene vuelta atrás: el backend dice
+  cuántos ha marcado, no cuáles ([backend.md](../../../docs/notes/backend.md)).

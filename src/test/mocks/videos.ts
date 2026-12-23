@@ -1,5 +1,4 @@
-import type { VideoCategoryResponse } from '@/shared/api/generated/model';
-import type { VideoWithSeen } from '@/shared/api/proposed';
+import type { VideoCategoryResponse, VideoDetailResponse } from '@/shared/api/generated/model';
 
 /**
  * Example videos, typed with the generated client so a contract change breaks them at compile
@@ -20,7 +19,9 @@ function makeCategory(name: string, hasCover = true): VideoCategoryResponse {
 }
 
 /** A processed public video. Override only what a test is about. */
-export function makeVideo(overrides: Partial<VideoWithSeen> & { id: string }): VideoWithSeen {
+export function makeVideo(
+  overrides: Partial<VideoDetailResponse> & { id: string },
+): VideoDetailResponse {
   const { id } = overrides;
   return {
     title: `Clip ${id}`,
@@ -40,7 +41,6 @@ export function makeVideo(overrides: Partial<VideoWithSeen> & { id: string }): V
     source_created_at: null,
     edited: false,
     edited_at: null,
-    is_registered_only: false,
     is_owner: false,
     is_favorite: false,
     can_edit: false,
@@ -54,7 +54,11 @@ export function makeVideo(overrides: Partial<VideoWithSeen> & { id: string }): V
     download_url: `/videos/${id}/download`,
     thumbnail_url: `/videos/${id}/thumbnail`,
     thumbnail_path: `${id}.jpg`,
-    is_seen: false,
+    comment_count: 0,
+    thumbnail_status: 'ready',
+    thumbnail_error: null,
+    seen: false,
+    seen_at: null,
     ...overrides,
   };
 }
@@ -102,9 +106,8 @@ function daysBeforeNewest(days: number): string {
   return new Date(NEWEST - days * DAY_MS).toISOString().slice(0, 19);
 }
 
-const EDGE_CASES: Readonly<Record<number, Partial<VideoWithSeen>>> = {
-  1: { edited: true, is_seen: true },
-  2: { is_registered_only: true },
+const EDGE_CASES: Readonly<Record<number, Partial<VideoDetailResponse>>> = {
+  1: { edited: true, seen: true },
   // Nobody can play it yet: the Home leaves it out.
   3: { processing_status: 'pending', playback_url: null, thumbnail_url: null },
   4: {
@@ -115,19 +118,20 @@ const EDGE_CASES: Readonly<Record<number, Partial<VideoWithSeen>>> = {
   },
   5: { thumbnail_url: '/videos/missing/thumbnail' },
   6: { categories: [] },
-  7: { is_seen: true },
+  7: { seen: true },
 };
 
-export const exampleVideos: readonly VideoWithSeen[] = TITLES.map(([title, category], index) =>
-  makeVideo({
-    id: `example-${index + 1}`,
-    title,
-    owner: OWNERS[index % 7 === 6 ? 2 : index % 2 === 0 ? 0 : 1],
-    categories: [category],
-    duration_seconds: 4 + ((index * 17) % 90),
-    favorite_count: (index * 7) % 11,
-    created_at: daysBeforeNewest(index),
-    source_created_at: daysBeforeNewest(index + 3),
-    ...EDGE_CASES[index],
-  }),
+export const exampleVideos: readonly VideoDetailResponse[] = TITLES.map(
+  ([title, category], index) =>
+    makeVideo({
+      id: `example-${index + 1}`,
+      title,
+      owner: OWNERS[index % 7 === 6 ? 2 : index % 2 === 0 ? 0 : 1],
+      categories: [category],
+      duration_seconds: 4 + ((index * 17) % 90),
+      favorite_count: (index * 7) % 11,
+      created_at: daysBeforeNewest(index),
+      source_created_at: daysBeforeNewest(index + 3),
+      ...EDGE_CASES[index],
+    }),
 );

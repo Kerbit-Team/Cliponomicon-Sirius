@@ -178,11 +178,11 @@ export function ClipCarousel({ clips, labelledBy }: ClipCarouselProps) {
   );
 }
 
-/** The outline of the carousel. `still` when it stands for something missing, not loading. */
-export function ClipCarouselSkeleton({ still = false }) {
+/** The outline of the carousel while it loads. */
+export function ClipCarouselSkeleton() {
   return (
     <div aria-hidden className="@container">
-      <div className={`${STAGE} ${still ? '' : 'animate-pulse motion-reduce:animate-none'}`}>
+      <div className={`${STAGE} animate-pulse motion-reduce:animate-none`}>
         {[-1, 0, 1].map((offset) => (
           <div
             key={offset}

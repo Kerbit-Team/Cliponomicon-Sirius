@@ -1,6 +1,7 @@
 export type { Clip } from './clip';
 export {
   CLIPS_PER_SECTION,
+  dailyVideosQuery,
   recentVideosQuery,
   useClipTotal,
   useDailyClips,
