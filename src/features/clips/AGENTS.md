@@ -24,11 +24,26 @@ responsabilidad (por ejemplo `clips/filters/`), con su propio `AGENTS.md`.
 - **Editar y borrar se muestran según `can_edit` y `can_delete`.**
 - **Ver el listado no marca nada como visto.**
 
+## Cómo encaja
+
+- **Los componentes reciben un `Clip`, nunca el vídeo del backend.** `toClip` es el único sitio
+  que conoce la forma de la API, así que un cambio de contrato se arregla ahí.
+- **`clip-queries.ts` es la única puerta a los datos.** Las claves salen del cliente generado o de
+  `shared/api/proposed.ts`, nunca de un texto: invalidar los listados alcanza a todos.
+- **Una fila pide el doble de lo que enseña.** El listado trae vídeos sin procesar, que se quitan
+  en el navegador; con muchos seguidos en proceso, una fila puede quedar corta.
+- **`ClipCard` es la card de todas las pantallas.** Toda ella abre el clip y el menú ⋮ va encima;
+  una acción nueva entra en `ClipMenu`, no en la card.
+
 ## Sin construir
 
-Todo. El listado con datos reales es el primer paso, porque casi todo lo demás se monta sobre él.
+El listado con filtros (`/biblioteca`) y el clip (`/clip/:id`) son páginas provisionales. Faltan
+también la vista previa al pasar el ratón, el tamaño de las cards, la edición y el borrado. En
+`ClipMenu`, solo está «Copiar enlace».
 
 ## Depende del backend
 
-Visto y no visto, paginación por cursor, carrusel, enlaces temporales y sugerencias de tags no
-existen todavía. El listado actual pagina con `limit`/`offset` y mezcla vídeos sin procesar.
+Visto y no visto y el carrusel diario están construidos sobre una **propuesta sin acordar**
+([backend.md](../../../docs/notes/backend.md)) y apagados en `shared/api/proposed.ts`. Paginación
+por cursor, enlaces temporales y sugerencias de tags no existen todavía. El listado actual pagina
+con `limit`/`offset`.
