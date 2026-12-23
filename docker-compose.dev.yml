@@ -23,6 +23,9 @@ services:
     build:
       context: .
       target: dev
+    environment:
+      # Passed through when set, so `SIRIUS_MOCK_API=session ./run dev` works without a `.env`.
+      - SIRIUS_MOCK_API
     ports:
       - '${SIRIUS_DEV_PORT:-5173}:5173'
     command: sh -c "pnpm install && pnpm dev"

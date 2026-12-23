@@ -28,7 +28,8 @@ Cualquier `./run` activa también los hooks de git del repo (`.githooks/`), que 
 un push directo a `develop` o `main`.
 
 Por defecto, las peticiones a `/api` se reenvían a un backend en el puerto 8000 de tu equipo. Para
-apuntar a otro, copia `.env.example` a `.env` y cambia `SIRIUS_API_PROXY_TARGET`.
+apuntar a otro, copia `.env.example` a `.env` y cambia `SIRIUS_API_PROXY_TARGET`. Sin backend a
+mano, `SIRIUS_MOCK_API=session ./run dev` arranca con datos de ejemplo.
 
 ## Comandos
 
@@ -46,7 +47,7 @@ Todo se ejecuta con `./run`, que lanza el comando dentro del contenedor.
 | `./run typecheck` | Comprobación de tipos |
 | `./run format` | Formatea el código con Prettier |
 | `./run build` | Compila el bundle de producción en `dist/` |
-| `./run shot <ruta>` | Capturas de una ruta a 1920, 1280 y 390 px en `test-results/shots/` |
+| `./run shot <ruta>` | Capturas de una ruta a 1920, 1280 y 390 px en `test-results/shots/`; con `--mock session`, con datos de ejemplo |
 | `./run api:generate` | Regenera el cliente de la API desde `openapi.json` |
 | `./run api:pull` | Actualiza `openapi.json` desde `SIRIUS_OPENAPI_URL` |
 | `./run mr <orden>` | Crea, actualiza o lee la merge request de la rama actual |

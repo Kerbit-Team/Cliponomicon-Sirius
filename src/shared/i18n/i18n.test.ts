@@ -5,18 +5,18 @@ import { interpolate, t } from './index';
 
 describe('t', () => {
   it('returns the text of a key without placeholders', () => {
-    expect(t('home.empty')).toBe(es['home.empty']);
+    expect(t('home.recent.title')).toBe(es['home.recent.title']);
   });
 
   it('fills the placeholders of a key', () => {
-    expect(t('home.title', { instance: 'Cliponomicon' })).toBe('Clips de Cliponomicon');
+    expect(t('clips.card.byline', { author: 'ada', date: '2 dic 2026' })).toBe('@ada · 2 dic 2026');
   });
 
   it('rejects missing or unknown params at compile time', () => {
-    // @ts-expect-error 'home.title' needs its `instance` param
-    t('home.title');
-    // @ts-expect-error 'home.empty' takes no params
-    t('home.empty', { instance: 'x' });
+    // @ts-expect-error 'clips.menu.open' needs its `title` param
+    t('clips.menu.open');
+    // @ts-expect-error 'home.recent.title' takes no params
+    t('home.recent.title', { title: 'x' });
     // @ts-expect-error unknown key
     t('home.missing');
   });

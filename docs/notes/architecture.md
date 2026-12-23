@@ -24,6 +24,7 @@ compilar.
 | TanStack Query | Estado del servidor, caché, scroll infinito | Sustituye a cualquier store global para datos remotos |
 | Orval | Cliente de la API generado desde OpenAPI | El generador mejor mantenido; `openapi-typescript` anunció su fin en 2026-09 |
 | Tailwind 4 + shadcn/ui sobre Base UI | Estilos y componentes accesibles | shadcn copia el código al repo; Base UI es su opción por defecto y Radix depende de una persona |
+| Inter, desde `@fontsource-variable/inter` | Tipografía | La sirve la propia instancia: nadie avisa a Google de cada visita (vexo, 2026-12-23) |
 | zod 4 | Validar lo que llega de fuera | Lo aceptan Orval y TanStack Router |
 | ESLint + Prettier | Lint y formato | Tienen las reglas de hooks y los plugins de TanStack |
 | Vitest, Testing Library, MSW, Playwright | Tests | Ver [code.md](../rules/code.md) |
@@ -59,6 +60,7 @@ src/
     lib/      utilidades y hooks sin dominio
     styles/   tokens y Tailwind
     ui/       componentes de shadcn
+  test/       preparación de los tests y mocks/, los datos de ejemplo de tests y desarrollo
 tests/e2e/    Playwright
 ```
 
@@ -71,6 +73,9 @@ tests/e2e/    Playwright
   detalle del clip monta el reproductor y las reacciones). Si dos se necesitan mutuamente, lo
   compartido baja a `shared` o la composición sube a la ruta.
 - **`shared` no sabe de dominio.** `shared/api` conoce el contrato; no decide qué se muestra.
+- **Lo que el backend aún no tiene vive en un solo fichero, `shared/api/proposed.ts`**: la forma
+  propuesta y un interruptor por endpoint, apagado hasta que exista. Mientras, la interfaz enseña
+  un placeholder. Al llegar a `openapi.json`, se pasa al cliente generado y se borra de ahí.
 - **ESLint impone el sentido de las capas**: `shared` no puede importar de `app`, `features` ni
   `routes`, y `features` no puede importar de `app` ni `routes`.
 - **ESLint impone también la puerta `index.ts`**: desde `routes`, `app` u otra funcionalidad solo

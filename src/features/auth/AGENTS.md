@@ -22,7 +22,9 @@ cambiar de cabecera a cookie cuando el backend lo permita es un cambio en un sit
 
 ## Sin construir
 
-Todo. El orden natural: sesión y login local, retorno de OIDC, renovación, *Recuérdame*.
+Casi todo. `session.ts` ya es el dueño del token, de momento en memoria, y `useSession()` dice
+quién ha entrado; pero nada inicia una sesión, salvo el modo de ejemplo. El orden natural: login
+local, retorno de OIDC, renovación, *Recuérdame*.
 
 ## Depende del backend
 

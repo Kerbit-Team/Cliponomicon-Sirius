@@ -23,8 +23,9 @@ Uso: ./run <comando> [argumentos]
   lint | typecheck | format | format:check | test | test:watch | build
                      Cualquier script de package.json
   test:e2e           Tests de extremo a extremo (Playwright) contra el build de producción
-  shot <ruta> [nombre]
-                     Capturas de esa ruta a 1920, 1280 y 390 px en test-results/shots/
+  shot <ruta> [nombre] [--mock session|anonymous]
+                     Capturas de esa ruta a 1920, 1280 y 390 px en test-results/shots/;
+                     con --mock, con datos de ejemplo
   api:generate       Regenera el cliente de la API desde openapi.json
   api:pull           Actualiza openapi.json desde el backend de SIRIUS_OPENAPI_URL
   pnpm <args>        Ejecuta pnpm con los argumentos dados (p. ej. ./run pnpm add zod)
