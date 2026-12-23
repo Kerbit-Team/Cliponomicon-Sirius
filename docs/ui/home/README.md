@@ -1,8 +1,8 @@
 # Home
 
-**Estado:** diseño en el canvas, sexta vuelta aplicada; falta que la mire raider y comentarla
-con el equipo ([ronda de diseño](rondas/2026-12-13-diseno.md)). La primera versión en código está
-construida y espera a que la mire vexo ([ronda](rondas/2026-12-16-esqueleto.md)).
+**Estado:** la primera versión en código está construida, conectada al backend y aprobada por vexo
+([ronda](rondas/archive/2026-12-16-esqueleto.md)). El canvas sigue esperando a que lo dé por bueno
+raider ([ronda de diseño](rondas/2026-12-13-diseno.md)).
 · **Ruta:** `/`
 
 ## El encargo
@@ -28,12 +28,12 @@ y con sus respuestas, están en la [ronda de diseño](rondas/2026-12-13-diseno.m
 
 | Pieza | Qué es | Estado |
 |---|---|---|
-| Clips del día | Los cinco clips públicos del día (RNF-07), en carrusel | EN CURSO |
-| Recomendados | Ocho clips sin ver, los de más favoritos primero, con «Marcar todos como vistos» | EN CURSO |
-| Recientes | Los ocho últimos clips | EN CURSO |
-| Botón a la Biblioteca | Al final de la Home, fuera de las filas; sale siempre | EN CURSO |
-| Card de clip | La card de RF-02, la misma que en la Biblioteca | EN CURSO |
-| Navegación | Barra superior, barra lateral, carril de iconos y barra inferior | EN CURSO |
+| Clips del día | Los cinco clips públicos del día (RNF-07), en carrusel | APROBADA |
+| Recomendados | Ocho clips sin ver, los de más favoritos primero, con «Marcar todos como vistos» | APROBADA |
+| Recientes | Los ocho últimos clips | APROBADA |
+| Botón a la Biblioteca | Al final de la Home, fuera de las filas; sale siempre | APROBADA |
+| Card de clip | La card de RF-02, la misma que en la Biblioteca | APROBADA |
+| Navegación | Barra superior, barra lateral, carril de iconos y barra inferior | APROBADA |
 
 ## La disposición
 
@@ -122,19 +122,20 @@ backend, pero Recomendados necesita una sesión y todavía no hay login.
 
 ## Esperando a que se mire
 
-- **La primera versión en código, entera** (2026-12-23): las seis piezas y la confirmación.
+**Visto y aprobado por vexo el 2026-12-23; falta raider**, que lo mira en la revisión de la MR:
+
 - **A 1280 px con la barra lateral abierta caben 2 columnas**, no 4: el contenido mide 976 px y la
   card, 260 como mínimo. Al plegar la barra son 4.
-- **Fondo #05000C, en prueba** (antes #0f0f11); las superficies siguen en gris neutro.
-- Copiar enlace, favorito y marcar como visto pasan de la card a un menú ⋮; la card deja de
-  enseñar el recuento de favoritos (★).
-- Campana en la barra superior para las sugerencias de etiquetas (RF-06 del análisis).
-- Al pasar el ratón por la card, vista previa muda con su barra de progreso. Tipografía Inter.
+- Fondo #05000C (antes #0f0f11), con las superficies en gris neutro; el morado del logo es el acento
+  (#8b5cf6) y el de las marcas, #a78bfa. Tipografía Inter.
+- La card no enseña el recuento de favoritos (★), y sus acciones van en un menú ⋮.
 - En móvil, Clips del día enseña solo los dos vecinos del central: los otros dos no caben.
 - Con menos de 8 clips sin ver, Recomendados enseña los que haya, aunque la última fila quede a
   medias: así el número no depende de la pantalla.
-- En el menú ⋮ de un clip visto, «Marcar como no visto».
-- El morado del logo es el acento (#8b5cf6) y el de las marcas, #a78bfa.
+
+**En el canvas y sin construir:** la vista previa muda al pasar el ratón por la card, favorito y
+«Marcar como visto» o «no visto» en el menú ⋮, y las sugerencias de etiquetas de la campana (RF-06
+del análisis).
 
 ## Preguntas abiertas
 

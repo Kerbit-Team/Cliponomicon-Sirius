@@ -60,7 +60,8 @@ src/
     lib/      utilidades y hooks sin dominio
     styles/   tokens y Tailwind
     ui/       componentes de shadcn
-  test/       preparación de los tests y mocks/, los datos de ejemplo de tests y desarrollo
+  test/       preparación de los tests, renderAtHome para montar un componente con enlaces o
+              datos, y mocks/, los datos de ejemplo de tests y desarrollo
 tests/e2e/    Playwright
 ```
 

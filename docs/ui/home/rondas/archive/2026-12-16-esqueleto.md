@@ -1,6 +1,6 @@
 # Esqueleto y primera versión — Home
 
-**Estado:** la primera versión está construida y conectada al backend; espera a que vexo la mire.
+**Estado:** terminada; vexo dio por buenas todas las piezas el 2026-12-23.
 · **Rama:** `ui/home-esqueleto`
 **Conduce:** vexo
 
@@ -11,7 +11,7 @@ vexo, 2026-12-16:
 > vale, vamos a crear una home, crea la carpeta y un archivo limpio para empezar
 
 Es la primera ronda con código de la Home. El diseño está en el canvas y en la
-[ronda de diseño](2026-12-13-diseno.md); **raider aún no lo ha dado por bueno**, así que su
+[ronda de diseño](../2026-12-13-diseno.md); **raider aún no lo ha dado por bueno**, así que su
 revisión puede pedir cambios.
 
 Preguntas y respuestas (vexo, 2026-12-16):
@@ -64,32 +64,34 @@ El backend 1.2.0 ya tiene el carrusel del día y el visto. Propuesto a vexo, y d
   ha marcado y desmarca de uno en uno; con unos 1.200 clips serían 1.200 peticiones.
 - **La card pierde el candado de «Solo registrados»:** el listado ya no trae ese dato.
 
+vexo, 2026-12-23, tras mirar la versión conectada al backend:
+
+> me parece todo bien, en un futuro alomejor cambio algunos estilos o colores pero asi esta bien
+
+Por eso los tests comprueban lo que hace cada pieza y nunca una clase ni un color.
+
 ## Cambios
 
 | Cambio | Pieza | Estado |
 |---|---|---|
-| `src/features/home/` con `AGENTS.md`, `index.ts` y `HomePage`; la ruta `/` solo la monta | La página | EN CURSO |
-| Tokens del canvas, Inter y modo de ejemplo | Todas | EN CURSO |
-| Card, rejilla de 8 y sus datos | Card de clip | EN CURSO |
-| Carrusel | Clips del día | EN CURSO |
-| Barra superior, lateral, carril y barra inferior | Navegación | EN CURSO |
-| Las tres secciones, el botón final y las páginas provisionales | Clips del día, Recomendados, Recientes, Botón | EN CURSO |
-| Pasar Clips del día y Recomendados al cliente generado y borrar `proposed.ts` | Clips del día, Recomendados | EN CURSO |
-| Confirmación en lugar de «Deshacer» | Recomendados | EN CURSO |
-| Quitar el candado | Card de clip | EN CURSO |
+| `src/features/home/` con `AGENTS.md`, `index.ts` y `HomePage`; la ruta `/` solo la monta | La página | APROBADA |
+| Tokens del canvas, Inter y modo de ejemplo | Todas | APROBADA |
+| Card, rejilla de 8 y sus datos | Card de clip | APROBADA |
+| Carrusel | Clips del día | APROBADA |
+| Barra superior, lateral, carril y barra inferior | Navegación | APROBADA |
+| Las tres secciones, el botón final y las páginas provisionales | Clips del día, Recomendados, Recientes, Botón | APROBADA |
+| Pasar Clips del día y Recomendados al cliente generado y borrar `proposed.ts` | Clips del día, Recomendados | APROBADA |
+| Confirmación en lugar de «Deshacer» | Recomendados | APROBADA |
+| Quitar el candado | Card de clip | APROBADA |
 
 ## Dónde está
 
-- **Lo último:** las tres secciones usan el cliente generado del contrato 1.2.0 y `proposed.ts` ya no
-  existe. Comprobado con datos de ejemplo a 1440 y 390 px, y antes de conectar también a 1920, 1280,
-  820 y 3440. `./run check` y `./run test:e2e` pasan.
-- **Contra la instancia de desarrollo**, el 2026-12-23: Clips del día y Recientes cargan sin errores
-  y enseñan su estado vacío, porque no había ningún clip público. **Con clips reales no se ha
-  probado nada.** Durante unos minutos `/videos`, `/carousel` y `/clippers` dieron 500.
-- **Qué falta:** que vexo la mire y diga qué piezas valen. Los tests de aspecto se escriben
-  entonces; los de la lógica ya están.
-- **Qué viene:** el login, sin el que Recomendados no se ve en una instancia real, y la Biblioteca.
+- **Lo último:** todo aprobado y con sus tests. Lo que depende del CSS (plegar en móvil, la barra
+  lateral, el menú ⋮) lo prueba Playwright; el resto, Vitest.
+- **Sin probar:** clips reales. La instancia de desarrollo no tenía ninguno público el 2026-12-23.
+- **Qué viene, en otras ramas:** el login, sin el que Recomendados no se ve en una instancia real, y
+  la Biblioteca.
 
 ## Preguntas abiertas
 
-Ninguna propia de la ronda; las de la pantalla están en el [README](../README.md).
+Ninguna propia de la ronda; las de la pantalla están en el [README](../../README.md).

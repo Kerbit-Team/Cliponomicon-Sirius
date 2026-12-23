@@ -23,6 +23,12 @@ test('the home shows the last eight clips and opens one', async ({ page }) => {
   const recent = page.getByRole('region', { name: t('home.recent.title') });
   await expect(recent.getByRole('article')).toHaveCount(8);
 
+  await recent
+    .getByRole('button', { name: t('clips.menu.open', { title: 'Clip número 0' }), exact: true })
+    .click();
+  await expect(page.getByRole('button', { name: t('clips.menu.copyLink') })).toBeVisible();
+  await page.keyboard.press('Escape');
+
   await recent.getByRole('link', { name: 'Clip número 0' }).click();
   await expect(page).toHaveURL('/clip/clip-0');
 });
@@ -72,4 +78,35 @@ test('on a tablet the menu opens over the page, and Escape returns to its button
   await menu.getByRole('link', { name: t('nav.items.library') }).click();
   await expect(menu).toBeHidden();
   await expect(page).toHaveURL('/biblioteca');
+});
+
+test('on a phone, folding a section leaves its first clip', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+
+  const title = t('home.recent.title');
+  const clips = page.getByRole('region', { name: title }).getByRole('article');
+  await expect(clips).toHaveCount(8);
+
+  await page.getByRole('button', { name: t('home.section.collapse', { section: title }) }).click();
+  await expect(clips).toHaveCount(1);
+
+  await page.getByRole('button', { name: t('home.section.expand', { section: title }) }).click();
+  await expect(clips).toHaveCount(8);
+});
+
+test('on a wide screen the sidebar folds, and stays folded', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+
+  // Only the full sidebar names each place to explore.
+  const categories = page.getByRole('link', { name: t('nav.items.categories') });
+  await expect(categories).toBeVisible();
+
+  await page.getByRole('button', { name: t('nav.toggleMenu') }).click();
+  await expect(categories).toBeHidden();
+
+  await page.reload();
+  await expect(page.getByRole('link', { name: t('nav.items.library'), exact: true })).toBeVisible();
+  await expect(categories).toBeHidden();
 });
