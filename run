@@ -30,6 +30,8 @@ Uso: ./run <comando> [argumentos]
   pnpm <args>        Ejecuta pnpm con los argumentos dados (p. ej. ./run pnpm add zod)
   mr create|update|show|comments [--title T] [--reviewer U] [--draft|--ready]
                      La merge request de la rama actual en GitLab; la descripción, por stdin
+  mr comment [--file F --line N] [--branch R]
+                     Publica un comentario en la merge request; el texto, por stdin
   shell              Abre una terminal dentro del contenedor
   image              Construye la imagen de producción como sirius:local
   down               Para y elimina los contenedores de desarrollo

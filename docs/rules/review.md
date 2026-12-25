@@ -43,9 +43,19 @@ Los totales se anotan: son lo que se compara con *Cómo se verificó* del cuerpo
   es quien sabe qué se decidió.
 - **Entrega una lista ordenada por gravedad**, cada punto con fichero y línea, qué pasa y qué
   regla o requisito toca. Distingue lo que impide mergear de lo que es una sugerencia.
-- **Quien revisa decide qué se pide** y lo escribe en GitLab, sobre la línea a la que se
+- **Quien revisa decide qué se pide**, y queda escrito en GitLab, sobre la línea a la que se
   refiere. El agente de la otra persona lo lee con `./run mr comments`, y los cambios llegan en
-  commits nuevos. El agente que revisa no escribe en la MR.
+  commits nuevos.
+- **El agente publica un comentario solo cuando quien revisa ha visto su texto y lo ha pedido**
+  (raider, 2026-12-25): sale firmado con la cuenta de quien revisa. No aprueba, no resuelve hilos
+  y no cambia el título ni el cuerpo de una MR ajena. El texto entra desde un fichero temporal
+  fuera del repo; sin `--file` ni `--line`, el comentario es general:
+
+  ```
+  ./run mr comment --branch <rama> --file <fichero> --line <línea> < comentario.md
+  ```
+
+  GitLab solo admite una línea que la MR añade o cambia.
 - **Algo mal que ya estaba en `develop`** no es de esa MR: va al
   [backlog](../notes/backlog/README.md), en una rama propia.
 

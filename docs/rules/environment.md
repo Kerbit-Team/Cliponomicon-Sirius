@@ -32,6 +32,7 @@ este repo: su pipeline no vive aquí.
 | `./run build` | Compila para producción en `dist/` |
 | `./run image` | Construye la imagen final (nginx) como `sirius:local` |
 | `./run mr create` · `update` · `show` · `comments` | La merge request de la rama actual en GitLab ([merge-requests.md](merge-requests.md)) |
+| `./run mr comment` | Publica un comentario en una merge request, al revisarla ([review.md](review.md)) |
 | `./run pnpm <args>` | Cualquier orden de pnpm, por ejemplo añadir una dependencia ya acordada |
 | `./run shell` | Una terminal dentro del contenedor |
 | `./run down` | Para y elimina los contenedores de desarrollo |
@@ -98,8 +99,8 @@ qué es.
 `settings.env` lleva `GITLAB_URL=https://gitlab.luigifun.es` y `GITLAB_TOKEN=...`. Se crea en
 GitLab, en *Edit profile → Access tokens*, **con permisos detallados y solo los que hacen
 falta**: sobre el proyecto, *Merge Request* en lectura y escritura, y *Project*, *Branch* y
-*Pipeline* en lectura. Con eso el agente crea y edita merge requests y lee sus comentarios; no
-puede cambiar ajustes del proyecto ni tocar otros repositorios.
+*Pipeline* en lectura. Con eso el agente crea y edita merge requests, y lee y publica
+comentarios; no puede cambiar ajustes del proyecto ni tocar otros repositorios.
 
 - **El token no se imprime ni se pega en el chat**; solo lo usa `./run mr`.
 - **Sin token todo sigue funcionando**: el agente da el cuerpo de la MR para pegarlo.
