@@ -1,6 +1,6 @@
-// Creates, updates and reads the GitLab merge request of the current branch.
+// Creates, updates, reads and comments on the GitLab merge request of the current branch.
 // Runs inside the dev container through `./run mr`, which passes GITLAB_URL, GITLAB_TOKEN,
-// SIRIUS_BRANCH and the project path. The description is read from stdin.
+// SIRIUS_BRANCH and the project path. The description, or the comment, is read from stdin.
 import { text } from 'node:stream/consumers';
 import { parseArgs } from 'node:util';
 
@@ -13,6 +13,8 @@ const { positionals, values } = parseArgs({
     title: { type: 'string' },
     branch: { type: 'string' },
     reviewer: { type: 'string' },
+    file: { type: 'string' },
+    line: { type: 'string' },
     draft: { type: 'boolean', default: false },
     ready: { type: 'boolean', default: false },
   },
@@ -77,7 +79,7 @@ async function reviewerId(username) {
   return user.id;
 }
 
-async function readDescription() {
+async function readStdin() {
   if (process.stdin.isTTY) {
     return undefined;
   }
@@ -102,6 +104,21 @@ function summary(mergeRequest) {
   ].join('\n');
 }
 
+// GitLab only takes a line the merge request adds or changes, and it needs the commits of the diff,
+// which come with the merge request itself and not with the list `findMergeRequest` reads.
+async function diffPosition(iid, file, line) {
+  const { diff_refs: refs } = await api('GET', `/merge_requests/${iid}`);
+  return {
+    position_type: 'text',
+    base_sha: refs.base_sha,
+    start_sha: refs.start_sha,
+    head_sha: refs.head_sha,
+    old_path: file,
+    new_path: file,
+    new_line: Number(line),
+  };
+}
+
 const [command] = positionals;
 
 if (command === 'create') {
@@ -111,7 +128,7 @@ if (command === 'create') {
   if (await findMergeRequest()) {
     fail(`la rama ${SIRIUS_BRANCH} ya tiene una merge request abierta; usa update.`);
   }
-  const description = await readDescription();
+  const description = await readStdin();
   if (!description) {
     fail('create necesita la descripción por la entrada estándar.');
   }
@@ -127,7 +144,7 @@ if (command === 'create') {
   console.log(summary(created));
 } else if (command === 'update') {
   const current = await requireMergeRequest();
-  const description = await readDescription();
+  const description = await readStdin();
   const changes = {};
   if (description) {
     changes.description = description;
@@ -146,6 +163,24 @@ if (command === 'create') {
 } else if (command === 'show') {
   const current = await requireMergeRequest();
   console.log(`${summary(current)}\n\n${current.description ?? ''}`);
+} else if (command === 'comment') {
+  const { file, line } = values;
+  if ((file === undefined) !== (line === undefined)) {
+    fail('comment necesita --file y --line juntos, o ninguno para un comentario general.');
+  }
+  if (line !== undefined && !/^[1-9]\d*$/.test(line)) {
+    fail(`--line es un número de línea, no «${line}».`);
+  }
+  const comment = await readStdin();
+  if (!comment) {
+    fail('comment necesita el texto por la entrada estándar.');
+  }
+  const current = await requireMergeRequest();
+  const discussion = await api('POST', `/merge_requests/${current.iid}/discussions`, {
+    body: comment,
+    ...(file ? { position: await diffPosition(current.iid, file, line) } : {}),
+  });
+  console.log(`${current.web_url}#note_${discussion.notes[0].id}`);
 } else if (command === 'comments') {
   const current = await requireMergeRequest();
   const discussions = await api('GET', `/merge_requests/${current.iid}/discussions?per_page=100`);
@@ -167,6 +202,8 @@ if (command === 'create') {
   }
 } else {
   fail(
-    'uso: ./run mr create|update|show|comments [--title T] [--reviewer U] [--draft|--ready] [--branch R]',
+    'uso: ./run mr create|update|show|comments [--title T] [--reviewer U]\n' +
+      '         [--draft|--ready] [--branch R]\n' +
+      '     ./run mr comment [--file F --line N] [--branch R]',
   );
 }
