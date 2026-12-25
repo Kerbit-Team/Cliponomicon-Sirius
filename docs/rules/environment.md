@@ -103,7 +103,7 @@ puede cambiar ajustes del proyecto ni tocar otros repositorios.
 
 - **El token no se imprime ni se pega en el chat**; solo lo usa `./run mr`.
 - **Sin token todo sigue funcionando**: el agente da el cuerpo de la MR para pegarlo.
-- **El push no usa este token**, sino la credencial de git del equipo, y lo pide una persona.
+- **El push no usa este token**, sino la credencial de git del equipo.
 
 ## La imagen de producción
 

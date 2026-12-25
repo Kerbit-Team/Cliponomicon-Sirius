@@ -42,8 +42,8 @@ revisión y para un Jenkins en rojo.
 2. **La línea `**Estado:**` queda al día**, y *Dónde está* en un doc de ronda: qué se probó lo
    último y qué viene después. En una tarea sin plan, el agente actualiza el cuerpo de la MR
    (`./run mr update`).
-3. **Se dice a quien conduce si la rama tiene commits sin subir.** El agente no hace push por
-   su cuenta, y una rama sin subir deja el trabajo atrapado en este equipo.
+3. **La rama queda subida**: `git status -sb` no dice `ahead`, y la rama tiene remota. Una rama
+   sin subir deja el trabajo atrapado en este equipo; si el push falla, se dice a quien conduce.
 4. **Si queda una pregunta sin responder**, va escrita en *Preguntas abiertas*, no solo dicha.
 
 `/clear` va después de estos pasos, no antes.

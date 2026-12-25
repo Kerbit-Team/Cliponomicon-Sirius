@@ -44,8 +44,11 @@ reglas; aquí está cómo se cumplen y por qué. Abrir y cerrar una sesión est�
   *Añade el filtro por categoría al listado*, no *feat: filtro*.
 - **Nunca se hace commit de un secreto.** `settings.env` y todo `*.env` están ignorados; si uno
   aparece en `git status`, se para y se avisa.
-- **Un push publica**, por eso lo pide una persona. Dicho una vez para una rama, vale para los
-  siguientes push de esa rama, nunca para otra.
+- **Cada commit se sube al hacerlo**: el primero con `git push -u origin <rama>`, los demás con
+  `git push`. Lo que solo está en un equipo no lo ve la otra persona, y se pierde con él.
+- **Un push que falla se dice enseguida** a quien conduce, con su error.
+- **Subir directo a `develop` es un caso especial, y lo hace una persona** con `--no-verify`. El
+  agente explica por qué haría falta y para (decidido por raider, 2026-12-25).
 
 ## Los hooks de git
 
