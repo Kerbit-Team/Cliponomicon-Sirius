@@ -174,7 +174,8 @@ El detalle y los motivos están en [code.md](docs/rules/code.md).
 - **Lo que llega de fuera se valida**: respuestas sin tipo generado, parámetros de la URL,
   `localStorage` y configuración de runtime pasan por un esquema zod.
 - **Los permisos vienen del backend** (`can_edit`, `can_delete`), nunca se deducen en el cliente.
-- **Una línea tiene 100 caracteres como máximo.**
+- **Una línea tiene 100 caracteres como máximo**, salvo las cadenas de clases y los imports del
+  cliente generado.
 
 ## Tests y hecho
 
