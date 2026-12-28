@@ -87,6 +87,11 @@ Lo que el frontend necesita y hoy no existe o no encaja. Una fase que dependa de
 | MultiPOV | No existe | Composición guardada, pistas de audio separadas, error por clip sin permiso | RF-04 |
 | Sugerencias de tags | No existen | Según *Solución Técnica* | RNF-06 |
 | Recuento de clips por categoría | No existe | Para las cards de categorías | Categorías |
+| Orden de los comentarios | Solo del más antiguo al más nuevo | Poder pedir los más nuevos primero | RF-06.2, móvil |
+| Comentarios borrados | Vienen en la lista, sin texto | Saber si `comment_count` y `total` los cuentan; mejor, que no | RF-06.2 |
+| Permiso para comentar y descargar | El detalle no lo trae | Saber si puede todo el que ve el clip o, si no, un campo como `can_edit` | RF-03, RF-06.2 |
+| Clip privado o inexistente | El esquema no dice qué error da cada uno | Saber si se distinguen: hay un aviso para cada caso | RF-03 |
+| Vídeos en vertical | `aspect_ratio` solo es 4:3, 16:9, 21:9 o vacío | Saber si se rechazan o llegan sin proporción | Reproductor, subida |
 
 ## Lo que ya sirve
 
