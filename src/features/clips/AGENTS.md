@@ -15,6 +15,10 @@ responsabilidad (por ejemplo `clips/filters/`), con su propio `AGENTS.md`.
 - **El clip se abre en un modal con URL propia**, `/clip/:id`, sobre el listado; recargar esa URL
   muestra la página completa del clip. El modal monta `player`, `reactions` y `comments` por sus
   `index.ts`.
+- **Las flechas del modal recorren el listado desde el que se abrió**, tal como estaba en ese
+  momento, sin dar la vuelta. Sustituyen la entrada del historial, y *atrás* cierra el modal
+  (raider, 2026-12-28; el detalle, en el
+  [diseño](../../../docs/ui/clip/piezas/card.md#flechas-de-anterior-y-siguiente)).
 - **El tamaño de las cards es una preferencia del navegador** (`usePreference`), con columnas
   variables en una cuadrícula CSS. La misma preferencia sirve a `categories` y `clippers`.
 - **Un clip sin procesar o fallido no se presenta como reproducible**: `playback_url` y
