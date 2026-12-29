@@ -1,21 +1,21 @@
 import { ClipCarousel, ClipCarouselSkeleton, useDailyClips } from '@/features/clips';
 import { t } from '@/shared/i18n';
 
+import type { HomeSectionProps } from '../sections';
+import { ClipsState } from './ClipsState';
 import { HomeSection } from './HomeSection';
-import { ClipsState, SectionNotice } from './SectionStates';
-
-const HEADING_ID = 'home-daily';
+import { SectionNotice } from './SectionNotice';
 
 /** The clips the backend picks each day, the same for everybody (RNF-07). */
-export function DailySection() {
+export function DailySection({ id, title }: HomeSectionProps) {
   return (
-    <HomeSection id={HEADING_ID} title={t('home.daily.title')} heading="h1">
+    <HomeSection id={id} title={title} isLead>
       <ClipsState
         query={useDailyClips()}
         loading={<ClipCarouselSkeleton />}
         empty={<SectionNotice>{t('home.daily.empty')}</SectionNotice>}
       >
-        {(clips) => <ClipCarousel clips={clips} labelledBy={HEADING_ID} />}
+        {(clips) => <ClipCarousel clips={clips} labelledBy={id} />}
       </ClipsState>
     </HomeSection>
   );

@@ -41,10 +41,18 @@ export function toClip(video: VideoDetailResponse): Clip {
   };
 }
 
+/** What one row of a page shows. */
+export interface ClipRow {
+  clips: readonly Clip[];
+  /** Nothing to show, but only because no video of the answer can be played: there are more. */
+  isUnready: boolean;
+}
+
 /** The first `count` clips that can be played: a list also brings pending and failed videos. */
-export function toPlayableClips(videos: readonly VideoDetailResponse[], count: number): Clip[] {
-  return videos
+export function toClipRow(videos: readonly VideoDetailResponse[], count: number): ClipRow {
+  const clips = videos
     .filter((video) => video.processing_status === 'ready')
     .slice(0, count)
     .map(toClip);
+  return { clips, isUnready: clips.length === 0 && videos.length > 0 };
 }

@@ -1,55 +1,28 @@
-import { CircleCheck } from 'lucide-react';
-
 import { useSession } from '@/features/auth';
-import { useMarkAllSeen, useUnseenClips } from '@/features/clips';
-import { t } from '@/shared/i18n';
 
+import type { HomeSectionProps } from '../sections';
 import { HomeSection } from './HomeSection';
-import { MarkAllSeen } from './MarkAllSeen';
-import { SectionGrid, SectionGridSkeleton } from './SectionGrid';
-import { ClipsState, SectionNotice } from './SectionStates';
+import { SectionGridSkeleton } from './SectionGridSkeleton';
+import { UnseenClips } from './UnseenClips';
 
 /**
  * What the person has not seen, most favourited first (RF-02). Signed out there is nothing to
  * tell apart, and the backend answers 401, so the section only exists with a session.
  */
-export function RecommendedSection() {
-  const user = useSession();
-  return user && <UnseenClips />;
-}
+export function RecommendedSection({ id, title }: HomeSectionProps) {
+  const session = useSession();
 
-function UnseenClips() {
-  const unseen = useUnseenClips();
-  const seen = useMarkAllSeen();
-  const hasClips = unseen.data !== undefined && unseen.data.length > 0;
-
-  return (
-    <HomeSection
-      id="home-recommended"
-      title={t('home.recommended.title')}
-      foldable={hasClips}
-      actions={hasClips && <MarkAllSeen onConfirm={seen.markAll} isPending={seen.isPending} />}
-    >
-      {seen.isError && (
-        <p role="alert" className="mb-4 text-danger max-md:mx-4">
-          {t('home.recommended.markError')}
-        </p>
-      )}
-      <ClipsState
-        query={unseen}
-        loading={<SectionGridSkeleton />}
-        empty={
-          <SectionNotice>
-            <CircleCheck aria-hidden className="size-7 flex-none text-accent-icon" />
-            <div role="status" className="min-w-48 flex-1">
-              <p className="text-card font-semibold">{t('home.recommended.allSeen.title')}</p>
-              <p className="text-content-muted">{t('home.recommended.allSeen.body')}</p>
-            </div>
-          </SectionNotice>
-        }
-      >
-        {(clips) => <SectionGrid clips={clips} />}
-      </ClipsState>
-    </HomeSection>
-  );
+  switch (session.status) {
+    case 'anonymous':
+      return null;
+    case 'loading':
+      // Its place is kept, so what comes below does not jump when the session arrives.
+      return (
+        <HomeSection id={id} title={title}>
+          <SectionGridSkeleton />
+        </HomeSection>
+      );
+    case 'signed-in':
+      return <UnseenClips id={id} title={title} />;
+  }
 }

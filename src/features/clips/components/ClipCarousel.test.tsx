@@ -27,7 +27,7 @@ describe('ClipCarousel', () => {
     expect(await centre('Uno')).toBeInTheDocument();
   });
 
-  it('brings a clip to the centre from its dot or its picture, and only then opens it', async () => {
+  it('brings a clip to the centre from its dot or its picture, and then opens it', async () => {
     const { user, path } = renderAtHome(<ClipCarousel clips={clips} labelledBy="title" />);
     await centre('Uno');
 

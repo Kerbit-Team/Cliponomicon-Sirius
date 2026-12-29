@@ -2,7 +2,7 @@ import { Link } from '@tanstack/react-router';
 
 import { t } from '@/shared/i18n';
 
-import type { NavItem } from './nav-items';
+import type { NavItem } from '../nav-items';
 
 const VARIANTS = {
   /** Icon and text side by side, in the full sidebar. */
@@ -12,7 +12,7 @@ const VARIANTS = {
   },
   /** Icon over text, in the rail. */
   rail: {
-    box: 'w-full flex-col justify-center gap-1.5 rounded-lg py-3 text-tab',
+    box: 'w-full flex-col justify-center gap-1.5 rounded-lg py-3 text-center text-tab',
     icon: 'size-5.5',
   },
   /** The same in the bottom bar, where only the icon marks the current page. */

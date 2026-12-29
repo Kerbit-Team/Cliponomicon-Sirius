@@ -9,52 +9,55 @@ import {
   getListVideosVideosGetQueryOptions,
 } from '@/shared/api/generated/videos/videos';
 
-import { toPlayableClips } from './clip';
+import { toClipRow } from './clip';
 
 /**
  * Server data of the clip rows. Query keys always come from the generated client, never from a
- * string written here: when a path changes, invalidation follows.
+ * string written here: when a path changes, invalidation follows. How many clips a row has is up
+ * to the page that shows it.
  */
 
-/** Clips in a row of the Home, on every screen: its columns are divisors of 8. */
-export const CLIPS_PER_SECTION = 8;
 /** What the carousel has places for. The backend does not say how many it picks. */
 export const DAILY_CLIPS = 5;
 
-// Twice what is shown: videos still being processed come in the list and are left out.
-const SECTION_LIMIT = CLIPS_PER_SECTION * 2;
+// Seam: twice what is shown, because videos still being processed come in the list and are left
+// out here. It goes away when the backend can filter by state (docs/notes/backend.md).
+const toLimit = (count: number) => count * 2;
 
-const toSection = ({ items }: VideoListResponse) => toPlayableClips(items, CLIPS_PER_SECTION);
-const toDaily = ({ items }: CarouselResponse) => toPlayableClips(items, DAILY_CLIPS);
+const toRow =
+  (count: number) =>
+  ({ items }: VideoListResponse) =>
+    toClipRow(items, count);
+const toDaily = ({ items }: CarouselResponse) => toClipRow(items, DAILY_CLIPS);
 const toTotal = ({ total }: VideoListResponse) => total;
 
 /** The last uploads. Exported so a route can start loading them before it renders. */
-export const recentVideosQuery = () =>
+export const recentVideosQuery = (count: number) =>
   getListVideosVideosGetQueryOptions({
     sort_by: 'created_at',
     sort_direction: 'desc',
-    limit: SECTION_LIMIT,
+    limit: toLimit(count),
   });
 
-export function useRecentClips() {
-  return useQuery({ ...recentVideosQuery(), select: toSection });
+export function useRecentClips(count: number) {
+  return useQuery({ ...recentVideosQuery(count), select: toRow(count) });
 }
 
-/** How many videos the viewer can list, from the same request as `useRecentClips`. */
-export function useClipTotal(): number | undefined {
-  return useQuery({ ...recentVideosQuery(), select: toTotal }).data;
+/** How many videos the viewer can list, from the request of `useRecentClips(count)`. */
+export function useClipTotal(count: number): number | undefined {
+  return useQuery({ ...recentVideosQuery(count), select: toTotal }).data;
 }
 
 /** What the signed-in person has not seen, most favourited first. Without a session, a 401. */
-export function useUnseenClips() {
+export function useUnseenClips(count: number) {
   return useQuery({
     ...getListVideosVideosGetQueryOptions({
       seen: false,
       sort_by: 'favorite_count',
       sort_direction: 'desc',
-      limit: SECTION_LIMIT,
+      limit: toLimit(count),
     }),
-    select: toSection,
+    select: toRow(count),
   });
 }
 
@@ -65,8 +68,11 @@ export function useDailyClips() {
   return useQuery({ ...dailyVideosQuery(), select: toDaily });
 }
 
-/** Marks every clip the person may see as seen. There is no way back. */
-export function useMarkAllSeen() {
+/** Some clips, by id, or every clip the person may see. */
+export type SeenTarget = readonly string[] | 'all';
+
+/** Marks clips as seen, and brings again the rows that say what is seen. */
+export function useMarkSeen() {
   const queryClient = useQueryClient();
   const { mutate, isPending, isError } = useMarkVideosSeenVideosSeenPost({
     mutation: {
@@ -78,5 +84,8 @@ export function useMarkAllSeen() {
     },
   });
 
-  return { markAll: () => mutate({ data: { all: true } }), isPending, isError };
+  const markSeen = (target: SeenTarget) =>
+    mutate({ data: target === 'all' ? { all: true } : { video_ids: [...target] } });
+
+  return { markSeen, isPending, isError };
 }

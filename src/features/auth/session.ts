@@ -6,25 +6,50 @@ import { setAccessTokenProvider } from '@/shared/api/http';
 
 /**
  * Who is using the app. The only module that holds the access token: `http()` asks for it here.
+ * What changes the token stays inside this feature; the rest of the app reads `useSession()`.
  *
  * Seam: nothing signs a person in yet, so outside the example data there is never a session. The
  * token lives in memory; where it will be kept is open in docs/notes/backend.md.
  */
 let accessToken: string | null = null;
-const listeners = new Set<() => void>();
+const tokenListeners = new Set<() => void>();
+const personListeners = new Set<() => void>();
 
 setAccessTokenProvider(() => accessToken);
 
-export function setAccessToken(token: string | null): void {
+function setAccessToken(token: string | null): void {
   accessToken = token;
-  for (const listener of listeners) {
-    listener();
-  }
+  tokenListeners.forEach((listener) => listener());
 }
 
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
+/** Somebody signs in: whatever was loaded for the person before stops being valid. */
+export function startSession(token: string): void {
+  setAccessToken(token);
+  personListeners.forEach((listener) => listener());
+}
+
+/** A fresh token for the same person, whose data stays. */
+export function renewSession(token: string): void {
+  setAccessToken(token);
+}
+
+export function endSession(): void {
+  setAccessToken(null);
+  personListeners.forEach((listener) => listener());
+}
+
+/**
+ * Calls `listener` when somebody signs in or out, not when a token is renewed. Returns how to
+ * stop. The app uses it to forget the data of the person who left.
+ */
+export function onPersonChange(listener: () => void): () => void {
+  personListeners.add(listener);
+  return () => personListeners.delete(listener);
+}
+
+function subscribeToToken(listener: () => void): () => void {
+  tokenListeners.add(listener);
+  return () => tokenListeners.delete(listener);
 }
 
 export interface SessionUser {
@@ -32,13 +57,23 @@ export interface SessionUser {
   username: string;
 }
 
-function toSessionUser(user: AppModulesAccountsEntrypointsAuthSchemasUserResponse): SessionUser {
-  return { id: user.id, username: user.username };
+/** `loading` only happens with a token, while the backend says whose it is. */
+export type Session =
+  { status: 'loading' } | { status: 'anonymous' } | { status: 'signed-in'; user: SessionUser };
+
+const LOADING: Session = { status: 'loading' };
+const ANONYMOUS: Session = { status: 'anonymous' };
+
+function toSession(user: AppModulesAccountsEntrypointsAuthSchemasUserResponse): Session {
+  return { status: 'signed-in', user: { id: user.id, username: user.username } };
 }
 
-/** The signed-in person, or `null`: signed out, still loading, or a session that failed. */
-export function useSession(): SessionUser | null {
-  const hasToken = useSyncExternalStore(subscribe, () => accessToken !== null);
-  const { data } = useMeAuthMeGet({ query: { enabled: hasToken, select: toSessionUser } });
-  return hasToken ? (data ?? null) : null;
+/** Who is signed in. A token the backend does not recognise counts as nobody. */
+export function useSession(): Session {
+  const hasToken = useSyncExternalStore(subscribeToToken, () => accessToken !== null);
+  const { data, isError } = useMeAuthMeGet({ query: { enabled: hasToken, select: toSession } });
+  if (!hasToken) {
+    return ANONYMOUS;
+  }
+  return data ?? (isError ? ANONYMOUS : LOADING);
 }

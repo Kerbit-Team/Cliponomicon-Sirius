@@ -10,6 +10,8 @@ import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 
+import { TooltipProvider } from '@/shared/ui/tooltip';
+
 /**
  * Renders something that has links or server data, at `/`. Any other address is an empty page,
  * so a test can follow a link and look at `path()`. The first render is asynchronous: start with
@@ -28,7 +30,9 @@ export function renderAtHome(ui: ReactNode) {
 
   render(
     <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
+      <TooltipProvider delay={0}>
+        <RouterProvider router={router} />
+      </TooltipProvider>
     </QueryClientProvider>,
   );
   return { user: userEvent.setup(), path: () => router.state.location.pathname };

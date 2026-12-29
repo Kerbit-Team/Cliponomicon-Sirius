@@ -1,40 +1,25 @@
-import { CLIPS_PER_SECTION, ClipCard, ClipCardSkeleton, type Clip } from '@/features/clips';
+import { ClipCard, type Clip } from '@/features/clips';
+import { cn } from '@/shared/lib/cn';
 
-/**
- * Eight clips on every screen: only the columns change, and as 1, 2, 4 and 8 divide 8, no row is
- * left half full. It measures its own width, so the sidebar counts.
- */
-const GRID =
-  'grid grid-cols-1 gap-x-4 gap-y-5 md:gap-y-8 @clips-2:grid-cols-2 @clips-4:grid-cols-4 @clips-8:grid-cols-8';
+import { GRID } from './section-layout';
 
-const HIDDEN_WHEN_FOLDED = 'max-md:group-data-folded/section:not-first:hidden';
+interface SectionGridProps {
+  clips: readonly Clip[];
+  /** On a phone, only the first clip. */
+  isFolded: boolean;
+}
 
-export function SectionGrid({ clips }: { clips: readonly Clip[] }) {
+/** The clips of a section. How many columns they take depends on the width of the section. */
+export function SectionGrid({ clips, isFolded }: SectionGridProps) {
   return (
     <div className="@container">
       <ul className={GRID}>
         {clips.map((clip) => (
-          <li key={clip.id} className={`min-w-0 ${HIDDEN_WHEN_FOLDED}`}>
+          <li key={clip.id} className={cn('min-w-0', isFolded && 'max-md:not-first:hidden')}>
             <ClipCard clip={clip} edgeToEdge />
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-const slots = Array.from({ length: CLIPS_PER_SECTION }, (_, index) => index);
-
-export function SectionGridSkeleton() {
-  return (
-    <div className="@container">
-      <div className={GRID}>
-        {slots.map((slot) => (
-          <div key={slot} className={HIDDEN_WHEN_FOLDED}>
-            <ClipCardSkeleton edgeToEdge />
-          </div>
-        ))}
-      </div>
     </div>
   );
 }

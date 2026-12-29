@@ -26,7 +26,7 @@ test('the home shows the last eight clips and opens one', async ({ page }) => {
   await recent
     .getByRole('button', { name: t('clips.menu.open', { title: 'Clip número 0' }), exact: true })
     .click();
-  await expect(page.getByRole('button', { name: t('clips.menu.copyLink') })).toBeVisible();
+  await expect(page.getByRole('menuitem', { name: t('clips.menu.copyLink') })).toBeVisible();
   await page.keyboard.press('Escape');
 
   await recent.getByRole('link', { name: 'Clip número 0' }).click();
@@ -109,4 +109,68 @@ test('on a wide screen the sidebar folds, and stays folded', async ({ page }) =>
   await page.reload();
   await expect(page.getByRole('link', { name: t('nav.items.library'), exact: true })).toBeVisible();
   await expect(categories).toBeHidden();
+});
+
+test('a clip that cannot be drawn only breaks its section, and it is logged', async ({ page }) => {
+  const logged: string[] = [];
+  page.on('console', (message) => message.type() === 'error' && logged.push(message.text()));
+  const broken = makeVideo({ id: 'broken', title: 'Roto', created_at: 'yesterday' });
+  await page.route('**/api/videos?*', (route) =>
+    route.fulfill({ json: { items: [broken], total: 1, limit: 16, offset: 0 } }),
+  );
+  await page.goto('/');
+
+  await expect(page.getByRole('region', { name: t('home.recent.title') })).toContainText(
+    t('home.loadError.body'),
+  );
+  await expect(
+    page.getByRole('region', { name: t('home.daily.title') }).getByRole('link'),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: t('nav.items.library'), exact: true })).toBeVisible();
+  expect(logged.filter((text) => text.includes('[sirius] render'))).toHaveLength(1);
+});
+
+test('a text that does not fit shows whole on hover, and the date is always there', async ({
+  page,
+}) => {
+  const title = 'Un título que no cabe en dos líneas de una card. '.repeat(5).trim();
+  const username = 'nombre_larguisimo'.repeat(6).slice(0, 100);
+  const long = makeVideo({
+    id: 'long',
+    title,
+    owner: { id: 'user-long', username, display_name: null },
+    source_created_at: '2026-11-08T12:00:00',
+    seen: true,
+  });
+  await page.route('**/api/videos?*', (route) =>
+    route.fulfill({
+      json: {
+        items: [long, makeVideo({ id: 'short', title: 'Corto' })],
+        total: 2,
+        limit: 16,
+        offset: 0,
+      },
+    }),
+  );
+  await page.goto('/');
+  const recent = page.getByRole('region', { name: t('home.recent.title') });
+  const [longCard, shortCard] = [
+    recent.getByRole('article').nth(0),
+    recent.getByRole('article').nth(1),
+  ];
+
+  // The whole byline fits in its box: nothing of it is cut.
+  const byline = longCard.getByText('8 nov 2026');
+  await expect(byline).toBeVisible();
+  expect(await byline.evaluate((text) => text.scrollWidth <= text.clientWidth)).toBe(true);
+
+  const tooltip = page.locator('[data-slot="tooltip-content"][data-open]');
+  await longCard.getByRole('link').hover();
+  await expect(tooltip).toHaveText(title);
+
+  await longCard.getByRole('img', { name: t('clips.marks.seen') }).hover();
+  await expect(tooltip).toHaveText(t('clips.marks.seen'));
+
+  await shortCard.getByRole('link').hover();
+  await expect(tooltip).toBeHidden();
 });

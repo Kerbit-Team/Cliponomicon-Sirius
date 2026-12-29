@@ -1,15 +1,17 @@
-export type { Clip } from './clip';
+export type { Clip, ClipRow } from './clip';
 export {
-  CLIPS_PER_SECTION,
   dailyVideosQuery,
   recentVideosQuery,
   useClipTotal,
   useDailyClips,
-  useMarkAllSeen,
+  useMarkSeen,
   useRecentClips,
   useUnseenClips,
 } from './clip-queries';
-export { ClipCard, ClipCardSkeleton } from './components/ClipCard';
-export { ClipCarousel, ClipCarouselSkeleton } from './components/ClipCarousel';
+export { ClipCard } from './components/ClipCard';
+export { ClipCardSkeleton } from './components/ClipCardSkeleton';
+export { ClipCarousel } from './components/ClipCarousel';
+export { ClipCarouselSkeleton } from './components/ClipCarouselSkeleton';
+export { MarkSeenButton } from './components/MarkSeenButton';
 export { ClipPage } from './pages/ClipPage';
 export { LibraryPage } from './pages/LibraryPage';

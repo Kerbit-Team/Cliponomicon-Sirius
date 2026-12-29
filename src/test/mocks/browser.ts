@@ -1,6 +1,6 @@
 import { setupWorker } from 'msw/browser';
 
-import { setAccessToken } from '@/features/auth';
+import { startSession } from '@/test/session';
 
 import { createHandlers } from './handlers';
 
@@ -10,7 +10,7 @@ import { createHandlers } from './handlers';
  */
 export async function startMockApi(mode: string): Promise<void> {
   if (mode !== 'anonymous') {
-    setAccessToken('example-token');
+    startSession('example-token');
   }
   await setupWorker(...createHandlers()).start({ onUnhandledFrame: 'bypass', quiet: true });
 }

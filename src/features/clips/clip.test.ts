@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { makeVideo } from '@/test/mocks/videos';
 
-import { toClip, toPlayableClips } from './clip';
+import { toClip, toClipRow } from './clip';
 
 describe('toClip', () => {
   it('prefers the recording date over the upload date', () => {
@@ -30,7 +30,7 @@ describe('toClip', () => {
   });
 });
 
-describe('toPlayableClips', () => {
+describe('toClipRow', () => {
   it('leaves out what is not processed and keeps the order', () => {
     const videos = [
       makeVideo({ id: 'pending', processing_status: 'pending' }),
@@ -39,6 +39,14 @@ describe('toPlayableClips', () => {
       makeVideo({ id: 'second' }),
       makeVideo({ id: 'third' }),
     ];
-    expect(toPlayableClips(videos, 2).map((clip) => clip.id)).toEqual(['first', 'second']);
+    const { clips, isUnready } = toClipRow(videos, 2);
+    expect(clips.map((clip) => clip.id)).toEqual(['first', 'second']);
+    expect(isUnready).toBe(false);
+  });
+
+  it('says when there are videos but none can be played', () => {
+    const pending = makeVideo({ id: 'pending', processing_status: 'pending' });
+    expect(toClipRow([pending], 2)).toEqual({ clips: [], isUnready: true });
+    expect(toClipRow([], 2)).toEqual({ clips: [], isUnready: false });
   });
 });

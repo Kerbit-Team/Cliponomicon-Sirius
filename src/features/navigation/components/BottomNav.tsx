@@ -1,13 +1,12 @@
-import { Plus } from 'lucide-react';
-
-import type { SessionUser } from '@/features/auth';
+import type { Session } from '@/features/auth';
 import { t } from '@/shared/i18n';
 
-import { exploreItem, homeItem, libraryItem, signInItem, youItem } from './nav-items';
+import { exploreItem, homeItem, libraryItem, personItem, uploadItem } from '../nav-items';
+import { NavButton } from './NavButton';
 import { NavEntry } from './NavEntry';
 
 /** The menu of a phone, always within reach of the thumb. */
-export function BottomNav({ user }: { user: SessionUser | null }) {
+export function BottomNav({ session }: { session: Session }) {
   return (
     <nav
       aria-label={t('nav.label')}
@@ -20,24 +19,18 @@ export function BottomNav({ user }: { user: SessionUser | null }) {
         <li>
           <NavEntry item={libraryItem} variant="bar" />
         </li>
-        {user && (
+        {session.status !== 'anonymous' && (
           <li>
-            <button
-              type="button"
-              disabled
-              title={t('nav.comingSoon')}
-              aria-label={t('nav.items.upload')}
-              className="grid h-9 w-12 cursor-not-allowed place-items-center rounded-full bg-accent-strong opacity-60"
-            >
-              <Plus aria-hidden className="size-5.5" strokeWidth={2.4} />
-            </button>
+            <NavButton item={uploadItem} className="w-12 px-0">
+              <uploadItem.icon aria-hidden className="size-5.5" strokeWidth={2.4} />
+            </NavButton>
           </li>
         )}
         <li>
           <NavEntry item={exploreItem} variant="bar" />
         </li>
         <li>
-          <NavEntry item={user ? youItem : signInItem} variant="bar" />
+          <NavEntry item={personItem(session)} variant="bar" />
         </li>
       </ul>
     </nav>

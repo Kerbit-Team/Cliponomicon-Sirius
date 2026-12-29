@@ -3,4 +3,5 @@
 window.__SIRIUS_CONFIG__ = {
   apiBaseUrl: '/api',
   instanceName: 'Cliponomicon',
+  accentColor: '#8b5cf6',
 };

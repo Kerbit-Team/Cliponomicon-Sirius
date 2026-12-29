@@ -9,7 +9,7 @@ describe('t', () => {
   });
 
   it('fills the placeholders of a key', () => {
-    expect(t('clips.card.byline', { author: 'ada', date: '2 dic 2026' })).toBe('@ada · 2 dic 2026');
+    expect(t('clips.byline', { author: 'ada', date: '2 dic 2026' })).toBe('@ada · 2 dic 2026');
   });
 
   it('rejects missing or unknown params at compile time', () => {

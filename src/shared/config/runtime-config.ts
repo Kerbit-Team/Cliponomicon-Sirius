@@ -10,6 +10,11 @@ const runtimeConfigSchema = z.object({
   apiBaseUrl: z.string().min(1).default('/api'),
   /** Name of the instance, shown in the UI. */
   instanceName: z.string().min(1).default('Cliponomicon'),
+  /** The colour the whole palette comes from, as `#rrggbb`. */
+  accentColor: z
+    .string()
+    .regex(/^#[0-9a-f]{6}$/i)
+    .default('#8b5cf6'),
 });
 
 export type RuntimeConfig = z.infer<typeof runtimeConfigSchema>;

@@ -1,2 +1,2 @@
-export { setAccessToken, useSession } from './session';
-export type { SessionUser } from './session';
+export { onPersonChange, useSession } from './session';
+export type { Session, SessionUser } from './session';

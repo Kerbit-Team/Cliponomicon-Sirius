@@ -1,29 +1,28 @@
-import { Eye, Scissors, type LucideIcon } from 'lucide-react';
+import { useNavigate } from '@tanstack/react-router';
+import { Eye, Scissors } from 'lucide-react';
 
 import { t } from '@/shared/i18n';
 
 import type { Clip } from '../clip';
+import { ClipMark } from './ClipMark';
 
-function Mark({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
-  return (
-    <li
-      title={label}
-      className="grid size-6 place-items-center rounded-md bg-canvas/90 text-accent-icon"
-    >
-      <Icon role="img" aria-label={label} className="size-3.5" strokeWidth={2.2} />
-    </li>
-  );
-}
-
-/** What sets a clip apart, over its thumbnail. A clip nobody has seen carries no mark. */
+/**
+ * What sets a clip apart, over its thumbnail. A clip nobody has seen carries no mark. They sit
+ * over the link of the card so that pointing at one says its name; a click still opens the clip.
+ */
 export function ClipMarks({ clip }: { clip: Clip }) {
+  const navigate = useNavigate();
+
   if (!clip.isSeen && !clip.isEdited) {
     return null;
   }
   return (
-    <ul className="absolute top-2 left-2 flex gap-1">
-      {clip.isSeen && <Mark icon={Eye} label={t('clips.marks.seen')} />}
-      {clip.isEdited && <Mark icon={Scissors} label={t('clips.marks.edited')} />}
+    <ul
+      onClick={() => void navigate({ to: '/clip/$clipId', params: { clipId: clip.id } })}
+      className="absolute top-2 left-2 z-10 flex cursor-pointer gap-1"
+    >
+      {clip.isSeen && <ClipMark icon={Eye} label={t('clips.marks.seen')} />}
+      {clip.isEdited && <ClipMark icon={Scissors} label={t('clips.marks.edited')} />}
     </ul>
   );
 }
