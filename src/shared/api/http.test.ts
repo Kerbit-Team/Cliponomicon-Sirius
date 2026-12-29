@@ -1,8 +1,15 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { resetRuntimeConfig } from '@/shared/config/runtime-config';
 
-import { ApiError, http, normalizeErrorBody, resolveApiUrl, setAccessTokenProvider } from './http';
+import {
+  ApiError,
+  DEFAULT_TIMEOUT_MS,
+  http,
+  normalizeErrorBody,
+  resolveApiUrl,
+  setAccessTokenProvider,
+} from './http';
 
 function jsonResponse(body: unknown, init: ResponseInit = {}): Response {
   return new Response(JSON.stringify(body), {
@@ -155,6 +162,93 @@ describe('http', () => {
   it('lets an abort through untouched', async () => {
     stubFetch(new DOMException('Aborted', 'AbortError'));
     await expect(http('/videos')).rejects.toMatchObject({ name: 'AbortError' });
+  });
+});
+
+describe('the time limit of http', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  /** A backend that takes the request and never answers. Like the browser, it obeys the signal. */
+  function stubSilentBackend() {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn<typeof fetch>(
+        (_url, init) => new Promise((_resolve, reject) => onAbort(init?.signal, reject)),
+      ),
+    );
+  }
+
+  function onAbort(signal: AbortSignal | null | undefined, reject: (reason: unknown) => void) {
+    if (signal?.aborted) {
+      reject(signal.reason);
+    }
+    signal?.addEventListener('abort', () => reject(signal.reason));
+  }
+
+  it('gives up on a backend that does not answer, as on a network failure', async () => {
+    stubSilentBackend();
+    const settled = vi.fn();
+    const failure = captureError(http('/videos').finally(settled));
+
+    await vi.advanceTimersByTimeAsync(DEFAULT_TIMEOUT_MS - 1);
+    expect(settled).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(1);
+    const error = await failure;
+    expect(error.status).toBe(0);
+    expect(error.cause).toMatchObject({ name: 'TimeoutError' });
+  });
+
+  it('gives up on an answer that starts and never ends', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn<typeof fetch>((_url, init) => {
+        const body = new ReadableStream({
+          start: (controller) => onAbort(init?.signal, (reason) => controller.error(reason)),
+        });
+        return Promise.resolve(new Response(body));
+      }),
+    );
+    const failure = captureError(http('/videos'));
+
+    await vi.advanceTimersByTimeAsync(DEFAULT_TIMEOUT_MS);
+    expect((await failure).cause).toMatchObject({ name: 'TimeoutError' });
+  });
+
+  it('waits as long as the request asks for', async () => {
+    stubSilentBackend();
+    const settled = vi.fn();
+    const failure = captureError(http('/videos', { timeoutMs: 60_000 }).finally(settled));
+
+    await vi.advanceTimersByTimeAsync(59_999);
+    expect(settled).not.toHaveBeenCalled();
+
+    await vi.advanceTimersByTimeAsync(1);
+    expect((await failure).status).toBe(0);
+  });
+
+  it('still obeys the signal of the caller, before and during the request', async () => {
+    stubSilentBackend();
+    const caller = new AbortController();
+    const during = http('/videos', { signal: caller.signal });
+    caller.abort();
+
+    await expect(during).rejects.toMatchObject({ name: 'AbortError' });
+    await expect(http('/videos', { signal: caller.signal })).rejects.toMatchObject({
+      name: 'AbortError',
+    });
+  });
+
+  it('leaves no timer behind once it has the answer', async () => {
+    stubFetch(jsonResponse({}));
+    await http('/videos');
+    expect(vi.getTimerCount()).toBe(0);
   });
 });
 

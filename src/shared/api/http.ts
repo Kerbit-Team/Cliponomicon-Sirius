@@ -24,7 +24,7 @@ interface ApiErrorInit {
 }
 
 export class ApiError extends Error {
-  /** HTTP status, or 0 when no response arrived (network failure). */
+  /** HTTP status, or 0 when no whole response arrived (network failure or time limit). */
   readonly status: number;
   /** Machine-readable code, once the backend sends one. Undefined today. */
   readonly code: string | undefined;
@@ -133,15 +133,57 @@ async function readBody(response: Response): Promise<unknown> {
 }
 
 function isAbortError(error: unknown): boolean {
-  return error instanceof DOMException && error.name === 'AbortError';
+  return isRecord(error) && error.name === 'AbortError';
+}
+
+/**
+ * How long a request may take, reading its body included. A read is tried three times, with 1 s
+ * and 2 s between tries (src/app/query-client.ts), so a screen says it failed after 27 s at most.
+ */
+export const DEFAULT_TIMEOUT_MS = 8_000;
+
+interface HttpInit extends RequestInit {
+  /** For a request that is slow by nature, such as an upload. */
+  timeoutMs?: number;
+}
+
+/**
+ * Runs `send` with a signal that aborts when the caller cancels or when the time is up.
+ * `AbortSignal.any` would do it, but it needs Safari 17.4.
+ */
+async function withTimeLimit<T>(
+  send: (signal: AbortSignal) => Promise<T>,
+  timeoutMs: number,
+  callerSignal: AbortSignal | null | undefined,
+): Promise<T> {
+  const controller = new AbortController();
+  const cancel = () => controller.abort(callerSignal?.reason);
+  const timer = setTimeout(
+    () => controller.abort(new DOMException(`No answer in ${timeoutMs} ms`, 'TimeoutError')),
+    timeoutMs,
+  );
+  if (callerSignal?.aborted) {
+    cancel();
+  }
+  callerSignal?.addEventListener('abort', cancel);
+  try {
+    return await send(controller.signal);
+  } finally {
+    clearTimeout(timer);
+    callerSignal?.removeEventListener('abort', cancel);
+  }
 }
 
 /**
  * Sends a request to the backend and resolves to its parsed body (`undefined` for an empty one).
- * Rejects with an `ApiError` on a non-2xx status or a network failure; an aborted request
- * rejects with the browser's own `AbortError`, so TanStack Query can tell a cancellation apart.
+ * Rejects with an `ApiError` on a non-2xx status, a network failure or an answer that takes too
+ * long; a request the caller aborted rejects with the browser's own `AbortError`, so TanStack
+ * Query can tell a cancellation apart.
  */
-export async function http<T>(path: string, init: RequestInit = {}): Promise<T> {
+export async function http<T>(
+  path: string,
+  { timeoutMs = DEFAULT_TIMEOUT_MS, signal: callerSignal, ...init }: HttpInit = {},
+): Promise<T> {
   const headers = new Headers(init.headers);
   if (!headers.has('Accept')) {
     headers.set('Accept', 'application/json');
@@ -152,8 +194,16 @@ export async function http<T>(path: string, init: RequestInit = {}): Promise<T> 
   }
 
   let response: Response;
+  let body: unknown;
   try {
-    response = await fetch(resolveApiUrl(path), { ...init, headers });
+    [response, body] = await withTimeLimit(
+      async (signal) => {
+        const answer = await fetch(resolveApiUrl(path), { ...init, headers, signal });
+        return [answer, await readBody(answer)] as const;
+      },
+      timeoutMs,
+      callerSignal,
+    );
   } catch (cause) {
     if (isAbortError(cause)) {
       throw cause;
@@ -161,7 +211,6 @@ export async function http<T>(path: string, init: RequestInit = {}): Promise<T> 
     throw new ApiError({ status: 0, message: 'Network request failed', cause });
   }
 
-  const body = await readBody(response);
   if (!response.ok) {
     throw new ApiError({
       status: response.status,
