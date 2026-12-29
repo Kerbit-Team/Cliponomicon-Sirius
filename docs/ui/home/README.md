@@ -1,8 +1,8 @@
 # Home
 
 **Estado:** la primera versión en código está construida, conectada al backend y aprobada por vexo
-([ronda](rondas/archive/2026-12-16-esqueleto.md)). El canvas sigue esperando a que lo dé por bueno
-raider ([ronda de diseño](rondas/2026-12-13-diseno.md)).
+([ronda](rondas/archive/2026-12-16-esqueleto.md)). raider la revisó el 2026-12-25 y sus cambios están
+en curso ([ronda](rondas/2026-12-29-revision.md)).
 · **Ruta:** `/`
 
 ## El encargo
