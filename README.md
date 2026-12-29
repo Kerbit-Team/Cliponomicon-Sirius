@@ -50,7 +50,7 @@ Todo se ejecuta con `./run`, que lanza el comando dentro del contenedor.
 | `./run shot <ruta>` | Capturas de una ruta a 1920, 1280 y 390 px en `test-results/shots/`; con `--mock session`, con datos de ejemplo |
 | `./run api:generate` | Regenera el cliente de la API desde `openapi.json` |
 | `./run api:pull` | Actualiza `openapi.json` desde `SIRIUS_OPENAPI_URL` |
-| `./run mr <orden>` | Crea, actualiza o lee la merge request de la rama actual |
+| `./run mr <orden>` | Crea, actualiza, lee o comenta la merge request de la rama actual |
 | `./run pnpm <args>` | Ejecuta pnpm, por ejemplo `./run pnpm add <paquete>` |
 | `./run shell` | Terminal dentro del contenedor |
 | `./run image` | Construye la imagen de producción como `sirius:local` |

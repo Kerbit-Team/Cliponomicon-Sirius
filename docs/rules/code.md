@@ -14,7 +14,13 @@ están su detalle y su motivo.
   con sus tests y sin saber nada de quien lo usa.
 - **Los tests van junto a lo que prueban**, `*.test.ts(x)`. Los de extremo a extremo, en
   `tests/e2e/`.
-- **Un componente por fichero**, con el nombre del componente. Hooks en `useX.ts`.
+- **Un componente por fichero**, con el nombre del componente.
+- **Un hook va en `useX.ts`, y los hooks de datos de una funcionalidad pueden ir juntos** en
+  `<dominio>-queries.ts`, como `clip-queries.ts` (raider, 2026-12-25). Comparten claves de caché
+  e invalidación, y así ese fichero es la única puerta a los datos.
+- **Una cadena de clases y un import del cliente generado pueden pasar de 100 caracteres**
+  (raider, 2026-12-25): Prettier no los parte, y hacerlo a mano no los hace más legibles. Lo
+  demás se parte, también los comentarios y los títulos de los tests.
 
 ## TypeScript
 

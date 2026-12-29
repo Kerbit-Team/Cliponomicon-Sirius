@@ -76,6 +76,10 @@ cambio pequeño que mirar. Tiene 150 líneas como máximo, como las reglas.
 
 - **Tres anchos**: 1920, 1280 y 390 px. La barra lateral pasa a carril de iconos y luego a barra
   inferior; nada queda inalcanzable en móvil (en el frontend anterior, la subida desaparecía).
+- **En móvil en vertical, la cabecera y la barra inferior de navegación se ven siempre** (raider,
+  2026-12-28): en cualquier pantalla, también con un clip abierto, y sin esconderse al bajar. Son
+  la forma de moverse por la app. En horizontal no hace falta que salgan, y el teclado tapa la
+  inferior mientras se escribe.
 - **Los cuatro estados**: cargando, vacío, error y con datos.
 - **El caso límite se monta, no se espera a encontrarlo**: un título de 255 caracteres, un
   nombre de usuario largo, cero clips, mil clips, una miniatura que no carga, un clip sin

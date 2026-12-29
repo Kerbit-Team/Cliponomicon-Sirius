@@ -121,13 +121,14 @@ ya responden. El procedimiento completo está en [questions.md](docs/rules/quest
 
 **El trabajo llega a `develop` por una merge request que mergea quien revisa**; el agente nunca
 mergea. `main` solo recibe releases. **Nada va directo a `develop` ni a `main`**, tampoco
-documentación. El cómo está en [merge-requests.md](docs/rules/merge-requests.md).
+documentación; la excepción la decide y la sube una persona, nunca el agente. El cómo está en
+[merge-requests.md](docs/rules/merge-requests.md).
 
 1. **Toda tarea empieza limpiando las ramas locales ya mergeadas** y corta una rama nueva de
    `develop` al día: `feat/<qué>`, `fix/<qué>`, `docs/<qué>`, `chore/<qué>`,
    `ui/<pantalla>-<ronda>`, `<plan>/fase-<x>`.
-2. **Commit con libertad; push cuando quien conduce lo pide.** Pedirlo una vez vale para toda
-   la rama.
+2. **Commit con libertad, y cada commit se sube enseguida**, sin pedir permiso: nada se queda
+   solo en local (decidido por raider, 2026-12-25).
 3. **Una tarea sin plan ni doc de trabajo abre su MR como borrador tras el primer commit**, y
    guarda en su cuerpo las preguntas y respuestas.
 4. **Antes de pedir la revisión, `./run check` pasa en limpio**, y `./run test:e2e` si el cambio
@@ -173,7 +174,8 @@ El detalle y los motivos están en [code.md](docs/rules/code.md).
 - **Lo que llega de fuera se valida**: respuestas sin tipo generado, parámetros de la URL,
   `localStorage` y configuración de runtime pasan por un esquema zod.
 - **Los permisos vienen del backend** (`can_edit`, `can_delete`), nunca se deducen en el cliente.
-- **Una línea tiene 100 caracteres como máximo.**
+- **Una línea tiene 100 caracteres como máximo**, salvo las cadenas de clases y los imports del
+  cliente generado.
 
 ## Tests y hecho
 
