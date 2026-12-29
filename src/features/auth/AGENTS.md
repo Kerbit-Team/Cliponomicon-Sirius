@@ -1,13 +1,21 @@
 # auth — notas
 
 Sesión de la persona: login local, login por SSO (OIDC), *Recuérdame*, cierre de sesión y la
-protección de rutas. Requisitos: RF-01, RNF-10. Lee antes [backend.md](../../../docs/notes/backend.md).
+protección de rutas. Requisitos: RF-01, RNF-10. Lee antes
+[backend.md](../../../docs/notes/backend.md).
 
 ## Un solo dueño del token
 
 **Solo esta carpeta lee y escribe el token.** `src/shared/api/http.ts` lo pide por el hueco que
 deja para ello; ningún componente ni otra funcionalidad lo toca ni mira `localStorage`. Así,
-cambiar de cabecera a cookie cuando el backend lo permita es un cambio en un sitio.
+cambiar de cabecera a cookie cuando el backend lo permita es un cambio en un sitio. Por eso
+`index.ts` no exporta nada que lo cambie; los tests y el modo de ejemplo usan `src/test/session.ts`.
+
+- **`useSession()` tiene tres estados**: cargando, sin sesión y con sesión. Solo carga si hay token.
+- **Al cambiar de persona se vacía toda la caché de datos** (raider, 2026-12-25), para que nadie vea
+  los clips privados de quien estaba antes. Quien inicia o cierra sesión llama a `startSession` o
+  `endSession`, que avisan a `src/app/query-client.ts`. **Renovar el token de la misma persona es
+  `renewSession`**, y no vacía nada.
 
 ## Lo que ya está decidido
 

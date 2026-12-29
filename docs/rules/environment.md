@@ -125,3 +125,6 @@ La misma imagen sirve para cualquier instancia: al arrancar, el contenedor gener
 partir de sus variables de entorno. **Nada que cambie entre instancias se fija al compilar.** Las
 variables están en `.env.example`, y lo que hace nginx, en
 [architecture.md](../notes/architecture.md).
+
+**Con Podman, `docker run` de la imagen necesita `--user 101:101`** (2026-12-29): sin él arranca con
+tu usuario, no puede escribir su configuración y sirve la de desarrollo.

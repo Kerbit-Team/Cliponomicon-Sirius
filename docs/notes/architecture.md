@@ -23,7 +23,7 @@ compilar.
 | TanStack Router | Rutas con parámetros de búsqueda tipados | Los filtros viven en la URL y se validan |
 | TanStack Query | Estado del servidor, caché, scroll infinito | Sustituye a cualquier store global para datos remotos |
 | Orval | Cliente de la API generado desde OpenAPI | El generador mejor mantenido; `openapi-typescript` anunció su fin en 2026-09 |
-| Tailwind 4 + shadcn/ui sobre Base UI | Estilos y componentes accesibles | shadcn copia el código al repo; Base UI es su opción por defecto y Radix depende de una persona |
+| Tailwind 4 + shadcn/ui sobre Base UI | Estilos y componentes accesibles | shadcn copia el código al repo; Base UI es su opción por defecto y Radix depende de una persona. Trae `cn`, `class-variance-authority` y `tw-animate-css` (raider, 2026-12-25). Cómo se añade uno: [ui/](../../src/shared/ui/AGENTS.md) |
 | Inter, desde `@fontsource-variable/inter` | Tipografía | La sirve la propia instancia: nadie avisa a Google de cada visita (vexo, 2026-12-23) |
 | zod 4 | Validar lo que llega de fuera | Lo aceptan Orval y TanStack Router |
 | ESLint + Prettier | Lint y formato | Tienen las reglas de hooks y los plugins de TanStack |
@@ -104,6 +104,15 @@ tests/e2e/    Playwright
 - **Sin permiso se muestra un aviso en el sitio del clip**, también dentro de MultiPOV, donde el
   resto de la composición se sigue viendo (RF-04).
 - **MultiPOV es lo más complejo**: su prueba de concepto va pronto.
+- **La paleta sale de un solo color**, `--brand`, que cada instancia elige con `SIRIUS_ACCENT_COLOR`
+  (raider, 2026-12-25). `app.css` calcula cada tono: conserva su claridad y toma el matiz del color,
+  y por eso el texto se lee con cualquiera. Más adelante el color vendrá del backend. Pide Chrome
+  119, Firefox 128 o Safari 16.4.
+- **Los errores se registran en un solo sitio cada uno**, con `logError`: los de una petición, en
+  `query-client.ts`; los de un componente que falla al pintarse, en `main.tsx`. Una pantalla solo
+  enseña su aviso.
+- **Lo que falla al pintarse no deja la app en blanco**: `ErrorPage` ocupa el sitio de la página y
+  las barras siguen. Una página con partes independientes pone además un límite en cada una.
 
 ## Contenedor
 
