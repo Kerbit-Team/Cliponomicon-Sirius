@@ -1,7 +1,8 @@
 # Home
 
-**Estado:** construida y conectada al backend. Los cambios de la revisión de raider (2026-12-25)
-están hechos y esperan a que vexo los mire ([ronda](rondas/2026-12-29-revision.md)).
+**Estado:** construida y conectada al backend, con los cambios de la revisión de raider aprobados
+por vexo ([ronda](rondas/archive/2026-12-29-revision.md)). Falta que raider revise otra vez la
+MR !10.
 · **Ruta:** `/`
 
 ## El encargo
@@ -27,12 +28,12 @@ y con sus respuestas, están en la [ronda de diseño](rondas/2026-12-13-diseno.m
 
 | Pieza | Qué es | Estado |
 |---|---|---|
-| [Clips del día](piezas/clips-del-dia.md) | Los cinco clips públicos del día (RNF-07), en carrusel | EN CURSO |
-| Recomendados | Ocho clips sin ver, los de más favoritos primero, con «Marcar estos como vistos» | EN CURSO |
-| Recientes | Los ocho últimos clips | EN CURSO |
+| [Clips del día](piezas/clips-del-dia.md) | Los cinco clips públicos del día (RNF-07), en carrusel | APROBADA |
+| Recomendados | Ocho clips sin ver, los de más favoritos primero, con «Marcar estos como vistos» | APROBADA |
+| Recientes | Los ocho últimos clips | APROBADA |
 | Botón a la Biblioteca | Al final de la Home, fuera de las filas; sale siempre | APROBADA |
-| Card de clip | La card de RF-02, la misma que en la Biblioteca | EN CURSO |
-| Navegación | Barra superior, barra lateral, carril de iconos y barra inferior | EN CURSO |
+| Card de clip | La card de RF-02, la misma que en la Biblioteca | APROBADA |
+| Navegación | Barra superior, barra lateral, carril de iconos y barra inferior | APROBADA |
 
 ## La disposición
 
@@ -125,8 +126,7 @@ Lo del carrusel está en [su pieza](piezas/clips-del-dia.md#decidido-y-descartad
 
 ## Esperando a que se mire
 
-Los cambios de la revisión, por vexo: están en la [ronda](rondas/2026-12-29-revision.md). Y lo que
-la primera versión hace distinto del canvas, que raider no ha objetado:
+Lo que la primera versión hace distinto del canvas, que raider no ha objetado:
 
 - **A 1280 px con la barra lateral abierta caben 2 columnas**, no 4; al plegarla, 4.
 - La card no enseña el recuento de favoritos (★), y sus acciones van en un menú ⋮.
