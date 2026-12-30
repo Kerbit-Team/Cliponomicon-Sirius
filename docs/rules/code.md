@@ -15,6 +15,11 @@ están su detalle y su motivo.
 - **Los tests van junto a lo que prueban**, `*.test.ts(x)`. Los de extremo a extremo, en
   `tests/e2e/`.
 - **Un componente por fichero**, con el nombre del componente.
+- **En `src/shared/ui/`, cada fichero lleva una familia de shadcn entera, a propósito** (raider,
+  2026-12-30): `dialog.tsx` tiene `Dialog`, `DialogTitle` y el resto de sus piezas. No funcionan
+  sueltas y se importan juntas. Además, la CLI trae un fichero por familia y compara por fichero
+  (`--diff`): partirlos obligaría a rehacerlo a mano con cada componente nuevo y perdería esa
+  comparación.
 - **Un hook va en `useX.ts`, y los hooks de datos de una funcionalidad pueden ir juntos** en
   `<dominio>-queries.ts`, como `clip-queries.ts` (raider, 2026-12-25). Comparten claves de caché
   e invalidación, y así ese fichero es la única puerta a los datos.
