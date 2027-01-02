@@ -7,3 +7,6 @@ import { afterEach } from 'vitest';
 afterEach(() => {
   cleanup();
 });
+
+// The router restores the scroll on every navigation, and jsdom only knows how to complain.
+window.scrollTo = () => undefined;

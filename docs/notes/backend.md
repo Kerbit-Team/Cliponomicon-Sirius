@@ -53,10 +53,11 @@ contra lo mismo.
   cliente.
 - **Un PATCH reemplaza las listas enteras** (`category_ids`, `tag_ids`).
 - **`GET /videos` devuelve también vídeos pendientes y fallidos de todo el mundo**, sin filtro
-  de estado. La interfaz los oculta o los marca.
+  de estado. La interfaz los oculta o los marca. `total` también los cuenta.
 - **El cuerpo de `POST /auth/login` y los endpoints de ficheros no salen tipados** en el esquema.
-- **`GET /videos` ordena solo por** `created_at`, `source_created_at`, `updated_at`, `title`,
-  `favorite_count` y `duration_seconds`; otro valor da 422. El esquema dice solo *string*.
+- **`GET /videos` ordena solo por** `created_at` (la subida), `source_created_at`, `updated_at`,
+  `title`, `favorite_count` y `duration_seconds`; otro valor da 422. El esquema dice solo *string*.
+- **Los filtros de fecha miran `created_at`**, la subida, no la fecha original del clip.
 - **`GET /videos?seen=…` sin sesión da 401**, no una lista vacía.
 - **Paginación mezclada**: vídeos y favoritos dan `{items, total, limit, offset}`; categorías,
   tags y usuarios, una lista sin total.
@@ -78,12 +79,13 @@ Lo que el frontend necesita y hoy no existe o no encaja. Una fase que dependa de
 |---|---|---|---|
 | Autenticación de vídeo y miniatura | El esquema solo declara la cabecera `Authorization`, que `<video src>` e `<img src>` no pueden enviar | Cookie o URL firmada | Reproducir clips privados con salto; RF-03 |
 | *Recuérdame* | Una sesión dice si se recuerda (`remember`), pero el esquema no dice cómo se pide al entrar | Saber qué campo lo pide, y cuánto dura | RNF-10 |
+| Filtrar el listado por estado | `GET /videos` mezcla los procesados con los pendientes y los fallidos | Pedir solo los que se pueden reproducir | Home, Biblioteca |
 | Deshacer «Marcar todos como vistos» | `POST /videos/seen` devuelve solo cuántos marcó, y se desmarcan de uno en uno | Los clips marcados, y desmarcar varios a la vez | RF-02, RNF-02 |
 | Quién puede ver un clip, en el listado | `is_registered_only` ya no está; las reglas de acceso se piden clip a clip | Un dato en el listado, si la card lo va a enseñar | RF-02 |
 | Reacciones propias | Solo recuentos | Qué reacciones son del usuario, y borrar una | RF-06.1 |
 | Paginación por cursor | `limit`/`offset` | Cursor, para el scroll infinito | Listados |
 | Formato de error | `detail` variable, sin código | Carga única con código | Todo |
-| Configuración pública de la instancia | No existe | SSO activo, modo demo, máximo de reacciones | RF-01, RNF-04 |
+| Configuración pública de la instancia | No existe | SSO activo, modo demo, máximo de reacciones, color de la interfaz | RF-01, RNF-04 |
 | MultiPOV | No existe | Composición guardada, pistas de audio separadas, error por clip sin permiso | RF-04 |
 | Sugerencias de tags | No existen | Según *Solución Técnica* | RNF-06 |
 | Recuento de clips por categoría | No existe | Para las cards de categorías | Categorías |

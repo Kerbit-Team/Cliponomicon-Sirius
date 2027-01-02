@@ -26,7 +26,7 @@ este repo: su pipeline no vive aquí.
 | `./run format` | Reescribe los ficheros con el formato de Prettier |
 | `./run test` · `./run test:watch` | Tests de Vitest. Admite argumentos: `./run test src/features/clips` |
 | `./run test:e2e` | Tests de Playwright contra la compilación de producción. Borra `test-results/` |
-| `./run shot <ruta> [nombre]` | Capturas de esa ruta a 1920, 1280 y 390 px en `test-results/shots/`. Usa la compilación de producción sin backend: una página con datos enseña su estado vacío o de error |
+| `./run shot <ruta> [nombre]` | Capturas de esa ruta a 1920, 1280 y 390 px en `test-results/shots/`. Usa la compilación de producción sin backend: una página con datos enseña su estado vacío o de error. Con `--mock session` o `--mock anonymous`, el [modo de ejemplo](#el-modo-de-ejemplo) |
 | `./run api:generate` | Regenera el cliente de la API desde `openapi.json` |
 | `./run api:pull` | Descarga el esquema de `SIRIUS_OPENAPI_URL` y reescribe `openapi.json`. Solo en una rama `chore/contrato-<fecha>` |
 | `./run build` | Compila para producción en `dist/` |
@@ -70,6 +70,19 @@ prueba en un repo temporal, también sin Docker.
   Las extensiones de Vitest y Playwright se desaconsejan: lanzan los tests con el Node del
   equipo, fuera del contenedor (acordado 2026-11-27).
 
+## El modo de ejemplo
+
+`SIRIUS_MOCK_API=session ./run dev`, o la misma variable en tu `.env`, sirve la web con clips
+simulados y una sesión iniciada; con `anonymous`, sin sesión (vexo, 2026-12-23). MSW contesta a
+`/api` en el navegador y no hace falta backend.
+
+- **Las respuestas llevan los tipos del cliente generado**: un cambio de contrato las rompe al
+  compilar, no en pantalla.
+- **Solo existe en desarrollo**: la compilación de producción no lo incluye.
+- **Los datos están en `src/test/mocks/`, y los tests usan los mismos.** Una pantalla nueva añade
+  ahí sus respuestas. Llevan a propósito los casos límite: título larguísimo, miniatura rota, sin
+  categoría, sin procesar.
+
 ## Ficheros de cada persona
 
 | Fichero | Para | En git |
@@ -112,3 +125,6 @@ La misma imagen sirve para cualquier instancia: al arrancar, el contenedor gener
 partir de sus variables de entorno. **Nada que cambie entre instancias se fija al compilar.** Las
 variables están en `.env.example`, y lo que hace nginx, en
 [architecture.md](../notes/architecture.md).
+
+**Con Podman, `docker run` de la imagen necesita `--user 101:101`** (2026-12-29): sin él arranca con
+tu usuario, no puede escribir su configuración y sirve la de desarrollo.

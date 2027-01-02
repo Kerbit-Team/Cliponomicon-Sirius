@@ -49,7 +49,8 @@ ENV NGINX_ENVSUBST_FILTER="^SIRIUS_" \
     SIRIUS_API_UPSTREAM="http://backend:8000" \
     SIRIUS_MAX_BODY_SIZE="600m" \
     SIRIUS_API_BASE_URL="/api" \
-    SIRIUS_INSTANCE_NAME="Cliponomicon"
+    SIRIUS_INSTANCE_NAME="Cliponomicon" \
+    SIRIUS_ACCENT_COLOR="#8b5cf6"
 
 COPY docker/nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --chmod=755 docker/docker-entrypoint.d/40-sirius-config.sh /docker-entrypoint.d/

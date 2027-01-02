@@ -1,27 +1,64 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter/wght.css';
 
 /*
  * Design tokens. Each one becomes a utility (bg-canvas, text-content-muted, border-line…), so a
  * component never writes a raw colour. Dark is the only theme for now.
+ *
+ * The palette comes from a single colour, `--brand`, which each instance chooses: every tone
+ * keeps its own lightness and takes the hue and the intensity of the brand. The lightness is what
+ * keeps the text readable, so a very light brand comes out darker.
  */
 @theme {
-  --color-canvas: #040412;
-  --color-surface: #0d1117;
-  --color-surface-raised: #161b26;
-  --color-line: #262c3a;
-  --color-content: #e6e8ee;
-  --color-content-muted: #9aa3b5;
-  --color-accent: #8b5cf6;
-  --color-accent-strong: #6d28d9;
+  --color-canvas: oklch(from var(--brand) 0.09 calc(min(c, 0.219) * 0.211) h);
+  --color-surface: oklch(from var(--brand) 0.21 calc(min(c, 0.219) * 0.027) h);
+  --color-surface-raised: oklch(from var(--brand) 0.258 calc(min(c, 0.219) * 0.034) h);
+  --color-line: oklch(from var(--brand) 0.304 calc(min(c, 0.219) * 0.049) h);
+  --color-content: #f4f4f5;
+  --color-content-muted: #a1a1aa;
+  --color-accent: oklch(from var(--brand) 0.606 min(c, 0.219) h);
+  /* Active icons, the marks on a card and the focus ring. */
+  --color-accent-icon: oklch(from var(--brand) 0.709 calc(min(c, 0.219) * 0.727) h);
+  /* Links on the canvas. */
+  --color-accent-text: oklch(from var(--brand) 0.811 calc(min(c, 0.219) * 0.463) h);
+  /* The main button. */
+  --color-accent-strong: oklch(from var(--brand) 0.491 calc(min(c, 0.219) * 1.102) h);
+  /* With a red brand it looks like the accents, so an error never depends on its colour alone. */
   --color-danger: #f87171;
+  /* Over a picture, so the text on it reads whatever the picture is. */
+  --color-scrim: rgb(0 0 0 / 0.85);
+  /* Over the page, behind a dialog. */
+  --color-backdrop: rgb(0 0 0 / 0.6);
+
+  /* The height of the top bar: whatever sticks under it starts here. */
+  --spacing-topbar: 3.5rem;
 
   --radius-card: 0.75rem;
 
-  --font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --text-card: 0.9375rem;
+  --text-card--line-height: 1.35;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.4;
+  --text-tab: 0.6875rem;
+  --text-tab--line-height: 1.2;
+
+  /*
+   * Widths at which a row fits 2, 4 or 8 clip cards of at least 260px with 16px gaps. They are
+   * container widths (`@clips-4:`), so a grid answers to its own space, not to the window.
+   */
+  --container-clips-2: 33.5rem;
+  --container-clips-4: 68rem;
+  --container-clips-8: 137rem;
+
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
 }
 
 :root {
   color-scheme: dark;
+  /* Until the configuration of the instance sets its own (src/main.tsx). */
+  --brand: #8b5cf6;
 }
 
 body {
@@ -29,4 +66,9 @@ body {
   background-color: var(--color-canvas);
   color: var(--color-content);
   font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent-icon);
+  outline-offset: 2px;
 }
