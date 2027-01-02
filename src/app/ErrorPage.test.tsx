@@ -14,7 +14,7 @@ import { t } from '@/shared/i18n';
 
 import { ErrorPage } from './ErrorPage';
 
-it('takes the place of a page that breaks, keeps what surrounds it, and can try again', async () => {
+it('takes the place of a broken page, keeps what surrounds it, and can try again', async () => {
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   let isBroken = true;
 

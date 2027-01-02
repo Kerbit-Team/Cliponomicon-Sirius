@@ -14,6 +14,7 @@ import { signInItem } from './nav-items';
 
 const anonymous: Session = { status: 'anonymous' };
 const loading: Session = { status: 'loading' };
+const unknown: Session = { status: 'unknown' };
 const ada: Session = { status: 'signed-in', user: { id: 'user-ada', username: 'ada' } };
 
 const you = t('nav.items.you');
@@ -73,6 +74,7 @@ describe('the bars without room for a group', () => {
       <>
         <section aria-label="in">{bar(ada)}</section>
         <section aria-label="loading">{bar(loading)}</section>
+        <section aria-label="unknown">{bar(unknown)}</section>
         <section aria-label="out">{bar(anonymous)}</section>
       </>,
     );
@@ -80,8 +82,9 @@ describe('the bars without room for a group', () => {
     const signedIn = await screen.findByRole('region', { name: 'in' });
     expect(signedIn).toHaveTextContent(you);
     expect(signedIn).not.toHaveTextContent(signIn);
-    // Whoever has a session does not see «sign in» go by while the page loads.
+    // Whoever has a session does not see «sign in» while the page loads, nor if that fails.
     expect(screen.getByRole('region', { name: 'loading' })).not.toHaveTextContent(signIn);
+    expect(screen.getByRole('region', { name: 'unknown' })).not.toHaveTextContent(signIn);
     const signedOut = screen.getByRole('region', { name: 'out' });
     expect(signedOut).toHaveTextContent(signIn);
     expect(signedOut).not.toHaveTextContent(you);
@@ -112,6 +115,13 @@ describe('AccountActions', () => {
     rerender(<AccountActions session={anonymous} />);
     expect(screen.getByRole('button', { name: signIn })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: upload })).toBeNull();
+  });
+
+  it('has an account without a name when the backend could not say whose it is', () => {
+    render(<AccountActions session={unknown} />);
+    expect(screen.getByRole('button', { name: you })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: upload })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: signIn })).toBeNull();
   });
 });
 

@@ -58,6 +58,11 @@ describe('ClipCard', () => {
     await user.hover(mark);
     expect(await screen.findByText(t('clips.marks.seen'))).toBeInTheDocument();
 
+    // A real link, out of the way of the keyboard: the browser opens it in a tab if asked to.
+    const link = screen.getByRole('link', { name: t('clips.marks.seen') });
+    expect(link).toContainElement(mark);
+    expect(link).toHaveAttribute('href', '/clip/a');
+    expect(link).toHaveAttribute('tabindex', '-1');
     await user.click(mark);
     await waitFor(() => expect(path()).toBe('/clip/a'));
   });

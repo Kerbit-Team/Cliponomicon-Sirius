@@ -15,8 +15,9 @@ Cómo se ve vive en [docs/ui/home/](../../../docs/ui/home/README.md).
 - **Hay dos ☰, uno por ancho.** Desde 1280 px pliega la barra al carril y lo guarda en la
   preferencia `nav-collapsed`; por debajo, `MenuDrawer` abre la barra completa encima de la página.
 - **Quién ha entrado lo dice `useSession()` de `auth`**, que se lee en `AppShell` y baja por props.
-  Sin sesión no hay grupo «Tú» ni Subir, y el avatar es «Iniciar sesión». **Mientras carga no se
-  ofrece iniciar sesión**: solo carga si hay un token, así que casi siempre es alguien que ya entró.
+  Sin sesión no hay grupo «Tú» ni Subir, y el avatar es «Iniciar sesión». **Mientras carga, o
+  si no se pudo saber de quién es, no se ofrece iniciar sesión**: hay un token, así que casi siempre
+  es alguien que ya entró.
 - **El alto de la barra superior es el token `topbar`** (`top-topbar`, `h-topbar`): lo que se queda
   fijo bajo ella lo usa, nunca un número.
 - **En móvil en vertical las dos barras se ven siempre** ([docs/ui/](../../../docs/ui/README.md)).

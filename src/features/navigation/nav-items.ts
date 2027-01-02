@@ -52,8 +52,8 @@ export const youItems: readonly NavItem[] = [
 ];
 
 /**
- * Where a bar without room for a group sends the person: to their things or to sign in. While the
- * session loads there is a token, so it is most likely somebody.
+ * Where a bar without room for a group sends the person: to their things or to sign in. With a
+ * token there is most likely somebody, also before it is known who.
  */
 export function personItem(session: Session): NavItem {
   return session.status === 'anonymous' ? signInItem : youItem;

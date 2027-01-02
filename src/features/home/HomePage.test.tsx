@@ -15,6 +15,8 @@ const videos = Array.from({ length: 12 }, (_, index) =>
   makeVideo({ id: `clip-${index}`, title: `Clip ${index}`, favorite_count: 12 - index }),
 );
 
+const recentAnswer = { items: videos, total: 12, limit: 16, offset: 0 };
+
 const daily = t('home.daily.title');
 const recommended = t('home.recommended.title');
 const recent = t('home.recent.title');
@@ -102,7 +104,10 @@ describe('HomePage', () => {
   it('keeps a clip that cannot be drawn inside its section, until it can', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const broken = makeVideo({ id: 'broken', created_at: 'yesterday' });
+    const carousel = vi.fn<() => undefined>();
     server.use(
+      // Answers nothing: the next handler does.
+      http.get('/api/carousel', () => carousel()),
       http.get('/api/videos', () =>
         HttpResponse.json({ items: [broken], total: 1, limit: 16, offset: 0 }),
       ),
@@ -115,13 +120,15 @@ describe('HomePage', () => {
     expect(await within(await section(daily)).findByRole('link')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: t('home.library.link') })).toBeInTheDocument();
 
-    server.use(...createHandlers(videos));
+    server.use(http.get('/api/videos', () => HttpResponse.json(recentAnswer)));
     await user.click(
       within(await section(recent)).getByRole('button', { name: t('home.loadError.retry') }),
     );
     await waitFor(async () =>
       expect(within(await section(recent)).getAllByRole('article')).toHaveLength(8),
     );
+    // The other sections were fine: their data is not asked for again.
+    expect(carousel).toHaveBeenCalledTimes(1);
   });
 });
 
@@ -148,6 +155,14 @@ describe('Recomendados', () => {
 
     expect(await section(recommended)).toBeInTheDocument();
     expect(screen.queryByRole('button', mark)).toBeNull();
+  });
+
+  it('still has its clips when the backend could not say who it is', async () => {
+    server.use(http.get('/api/auth/me', () => HttpResponse.json({ detail: '' }, { status: 500 })));
+    renderAtHome(<HomePage />);
+
+    const unseen = await unseenClips();
+    expect(unseen.getAllByRole('article')).toHaveLength(8);
   });
 
   it('marks only the clips on show, once confirmed, and brings the next ones', async () => {

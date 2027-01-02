@@ -49,16 +49,16 @@ export function useClipTotal(count: number): number | undefined {
 }
 
 /** What the signed-in person has not seen, most favourited first. Without a session, a 401. */
-export function useUnseenClips(count: number) {
-  return useQuery({
-    ...getListVideosVideosGetQueryOptions({
-      seen: false,
-      sort_by: 'favorite_count',
-      sort_direction: 'desc',
-      limit: toLimit(count),
-    }),
-    select: toRow(count),
+export const unseenVideosQuery = (count: number) =>
+  getListVideosVideosGetQueryOptions({
+    seen: false,
+    sort_by: 'favorite_count',
+    sort_direction: 'desc',
+    limit: toLimit(count),
   });
+
+export function useUnseenClips(count: number) {
+  return useQuery({ ...unseenVideosQuery(count), select: toRow(count) });
 }
 
 /** The videos of the day. Exported so a route can start loading them before it renders. */

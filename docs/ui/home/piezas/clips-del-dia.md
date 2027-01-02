@@ -9,6 +9,9 @@ El carrusel con el que abre la [Home](../README.md): los cinco clips públicos d
   central mide la mitad de la fila, hasta 800 px; en pantallas más anchas, los de detrás se separan
   hasta los bordes, con huecos iguales.
 - **La duración va abajo a la derecha**, como en las cards, y la línea del autor le deja ese hueco.
+- **Los textos no se salen nunca de la miniatura** (raider, 2026-12-30). En tableta es pequeña, y el
+  título y el autor van en letra menor. Si aun así no caben, se recorta el principio del nombre de
+  usuario, no el título, la fecha ni el juego.
 - **En móvil:** el título y el autor van debajo, y solo se ven los dos vecinos del central: los
   otros dos no caben.
 - **Se mueve con las flechas y los puntos**, también en móvil.

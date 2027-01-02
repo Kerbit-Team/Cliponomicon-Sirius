@@ -62,6 +62,17 @@ describe('useSession', () => {
     act(() => startSession('expired'));
     await waitFor(() => expect(result.current).toEqual({ status: 'anonymous' }));
   });
+
+  it.each([
+    ['the backend fails', () => HttpResponse.json({ detail: '' }, { status: 500 })],
+    ['the network fails', () => HttpResponse.error()],
+  ])('does not take somebody for nobody when %s', async (_name, answer) => {
+    server.use(http.get('/api/auth/me', answer));
+    const { result } = renderSession();
+
+    act(() => startSession('token'));
+    await waitFor(() => expect(result.current).toEqual({ status: 'unknown' }));
+  });
 });
 
 describe('onPersonChange', () => {

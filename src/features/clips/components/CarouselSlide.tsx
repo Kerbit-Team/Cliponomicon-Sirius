@@ -38,16 +38,21 @@ export function CarouselSlide({ clip, offset, onBring }: CarouselSlideProps) {
         >
           <span
             ref={texts}
-            className="absolute inset-x-5.5 bottom-5 flex flex-col gap-2 max-md:hidden"
+            className="absolute inset-x-4 top-1.5 bottom-3 flex flex-col justify-end gap-1 max-md:hidden @3xl:inset-x-5.5 @3xl:bottom-5 @3xl:gap-2"
           >
             <span
               ref={title}
-              className="line-clamp-2 text-2xl leading-tight font-bold tracking-tight wrap-anywhere"
+              className="line-clamp-2 flex-none text-lg leading-tight font-bold tracking-tight wrap-anywhere @3xl:text-2xl"
             >
               {clip.title}
             </span>
-            {/* The padding leaves the corner to the duration. */}
-            <span className="pr-14 wrap-anywhere">{clipBylineWithCategory(clip)}</span>
+            {/* If there is no room for everything, it loses the start of the name, at the top. */}
+            <span className="flex min-h-0 flex-col justify-end overflow-hidden">
+              {/* What follows the text keeps its last line away from the duration. */}
+              <span className="text-meta wrap-anywhere after:inline-block after:w-14 after:content-[''] @3xl:text-sm">
+                {clipBylineWithCategory(clip)}
+              </span>
+            </span>
           </span>
         </ClipLink>
       ) : (

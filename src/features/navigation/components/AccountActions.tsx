@@ -4,7 +4,7 @@ import type { Session } from '@/features/auth';
 import { t } from '@/shared/i18n';
 import { Button } from '@/shared/ui/button';
 
-import { signInItem, uploadItem } from '../nav-items';
+import { signInItem, uploadItem, youItem } from '../nav-items';
 import { NavButton } from './NavButton';
 
 /**
@@ -41,12 +41,25 @@ export function AccountActions({ session }: { session: Session }) {
       >
         <Bell aria-hidden className="size-5" />
       </Button>
-      {session.status === 'loading' ? (
+      {session.status === 'loading' && (
         <span
           aria-hidden
           className="size-8.5 animate-pulse rounded-full bg-surface-raised motion-reduce:animate-none max-md:hidden"
         />
-      ) : (
+      )}
+      {session.status === 'unknown' && (
+        <Button
+          disabled
+          variant="ghost"
+          size="icon"
+          title={t('nav.comingSoon')}
+          aria-label={t(youItem.label)}
+          className="max-md:hidden"
+        >
+          <youItem.icon aria-hidden className="size-5" />
+        </Button>
+      )}
+      {session.status === 'signed-in' && (
         <Button
           disabled
           title={t('nav.comingSoon')}

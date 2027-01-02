@@ -11,7 +11,10 @@ deja para ello; ningún componente ni otra funcionalidad lo toca ni mira `localS
 cambiar de cabecera a cookie cuando el backend lo permita es un cambio en un sitio. Por eso
 `index.ts` no exporta nada que lo cambie; los tests y el modo de ejemplo usan `src/test/session.ts`.
 
-- **`useSession()` tiene tres estados**: cargando, sin sesión y con sesión. Solo carga si hay token.
+- **`useSession()` tiene cuatro estados**: sin sesión, cargando, con sesión y sin saber de quién es.
+  Los tres últimos solo se dan con un token. **Solo un 401 cuenta como «sin sesión»** (raider,
+  2026-12-30): un 500 o un fallo de red no dicen nada del token, y pedirle a esa persona que inicie
+  sesión sería mentira.
 - **Al cambiar de persona se vacía toda la caché de datos** (raider, 2026-12-25), para que nadie vea
   los clips privados de quien estaba antes. Quien inicia o cierra sesión llama a `startSession` o
   `endSession`, que avisan a `src/app/query-client.ts`. **Renovar el token de la misma persona es

@@ -20,7 +20,8 @@ Recomendados, Recientes) y el botón a la Biblioteca. Cómo se ve vive en
 - **Cada sección es un componente que se basta solo**: pide sus datos a `clips` y resuelve sus
   estados con `ClipsState`. **Un fallo en una no toca a las demás**, ni el de una petición ni el de
   un clip que no se puede pintar: de lo segundo se ocupa `SectionBoundary`. Al reintentar vuelve a
-  pedir los datos, porque los que la rompieron siguen en la caché.
+  pedir los datos de esa sección (`queryKey` en `HOME_SECTIONS`), porque los que la rompieron siguen
+  en la caché, y no toca los de las demás.
 - **«No hay clips» no es «ninguno está listo»**: el listado trae vídeos sin procesar, y si todos los
   que llegan lo están, `isUnready` lo dice.
 - **El `h1` es de la página**, solo para lectores de pantalla: así ninguna sección es

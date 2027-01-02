@@ -165,7 +165,7 @@ test('a text that does not fit shows whole on hover, and the date is always ther
   expect(await byline.evaluate((text) => text.scrollWidth <= text.clientWidth)).toBe(true);
 
   const tooltip = page.locator('[data-slot="tooltip-content"][data-open]');
-  await longCard.getByRole('link').hover();
+  await longCard.getByRole('link', { name: title }).hover();
   await expect(tooltip).toHaveText(title);
 
   await longCard.getByRole('img', { name: t('clips.marks.seen') }).hover();
@@ -173,4 +173,64 @@ test('a text that does not fit shows whole on hover, and the date is always ther
 
   await shortCard.getByRole('link').hover();
   await expect(tooltip).toBeHidden();
+});
+
+test('a click on a mark does what it does on the rest of the card', async ({ page, context }) => {
+  const edited = makeVideo({ id: 'edited', title: 'Editado', edited: true });
+  await page.route('**/api/videos?*', (route) =>
+    route.fulfill({ json: { items: [edited], total: 1, limit: 16, offset: 0 } }),
+  );
+  await page.goto('/');
+  const mark = page.getByRole('article').getByRole('img', { name: t('clips.marks.edited') });
+
+  const openInTab = [
+    () => mark.click({ modifiers: ['ControlOrMeta'] }),
+    () => mark.click({ button: 'middle' }),
+  ];
+  for (const click of openInTab) {
+    const opened = context.waitForEvent('page');
+    await click();
+    await expect(await opened).toHaveURL('/clip/edited');
+    await expect(page).toHaveURL('/');
+  }
+
+  await mark.click();
+  await expect(page).toHaveURL('/clip/edited');
+});
+
+test('on a tablet, the longest texts stay inside the clip of the day', async ({ page }) => {
+  const long = (text: string, length: number) => text.repeat(20).slice(0, length).trim();
+  const title = long('Un título que no cabe de ninguna manera ', 255);
+  const video = makeVideo({
+    id: 'long',
+    title,
+    owner: { id: 'user-long', username: long('nombre_larguisimo', 100), display_name: null },
+    source_created_at: '2026-11-28T12:00:00',
+    categories: [
+      {
+        id: 'category-long',
+        name: long('La crónica interminable del reino ', 100),
+        source: 'custom',
+        steam_appid: null,
+        steamgriddb_game_id: null,
+        thumbnail_horizontal_url: null,
+        thumbnail_vertical_url: null,
+      },
+    ],
+  });
+  await page.route('**/api/carousel', (route) =>
+    route.fulfill({ json: { date: '2026-12-23', items: [video] } }),
+  );
+  await page.goto('/');
+  const clip = page.getByRole('link', { name: t('clips.carousel.play', { title }) });
+
+  for (const width of [768, 820, 1024]) {
+    await page.setViewportSize({ width, height: 900 });
+    const picture = (await clip.boundingBox())!;
+    for (const text of [clip.getByText(title), clip.getByText('28 nov 2026')]) {
+      const box = (await text.boundingBox())!;
+      expect(box.y, `${width} px`).toBeGreaterThanOrEqual(picture.y);
+      expect(box.y + box.height).toBeLessThanOrEqual(picture.y + picture.height);
+    }
+  }
 });

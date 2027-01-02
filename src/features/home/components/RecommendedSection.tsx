@@ -22,6 +22,8 @@ export function RecommendedSection({ id, title }: HomeSectionProps) {
           <SectionGridSkeleton />
         </HomeSection>
       );
+    // The request for the clips carries the token, whoever it belongs to.
+    case 'unknown':
     case 'signed-in':
       return <UnseenClips id={id} title={title} />;
   }

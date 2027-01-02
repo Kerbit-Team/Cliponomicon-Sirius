@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 
 import { useMeAuthMeGet } from '@/shared/api/generated/auth/auth';
 import type { AppModulesAccountsEntrypointsAuthSchemasUserResponse } from '@/shared/api/generated/model';
-import { setAccessTokenProvider } from '@/shared/api/http';
+import { ApiError, setAccessTokenProvider } from '@/shared/api/http';
 
 /**
  * Who is using the app. The only module that holds the access token: `http()` asks for it here.
@@ -57,23 +57,35 @@ export interface SessionUser {
   username: string;
 }
 
-/** `loading` only happens with a token, while the backend says whose it is. */
+/**
+ * `loading` and `unknown` only happen with a token: while the backend says whose it is, and when
+ * it could not say. In both there is most likely somebody, so nobody is asked to sign in.
+ */
 export type Session =
-  { status: 'loading' } | { status: 'anonymous' } | { status: 'signed-in'; user: SessionUser };
+  | { status: 'loading' }
+  | { status: 'unknown' }
+  | { status: 'anonymous' }
+  | { status: 'signed-in'; user: SessionUser };
 
 const LOADING: Session = { status: 'loading' };
+const UNKNOWN: Session = { status: 'unknown' };
 const ANONYMOUS: Session = { status: 'anonymous' };
 
 function toSession(user: AppModulesAccountsEntrypointsAuthSchemasUserResponse): Session {
   return { status: 'signed-in', user: { id: user.id, username: user.username } };
 }
 
-/** Who is signed in. A token the backend does not recognise counts as nobody. */
+/** A token the backend does not recognise. Any other failure says nothing about the token. */
+function isRejectedToken(error: unknown): boolean {
+  return error instanceof ApiError && error.status === 401;
+}
+
+/** Who is signed in. */
 export function useSession(): Session {
   const hasToken = useSyncExternalStore(subscribeToToken, () => accessToken !== null);
-  const { data, isError } = useMeAuthMeGet({ query: { enabled: hasToken, select: toSession } });
-  if (!hasToken) {
+  const { data, error } = useMeAuthMeGet({ query: { enabled: hasToken, select: toSession } });
+  if (!hasToken || isRejectedToken(error)) {
     return ANONYMOUS;
   }
-  return data ?? (isError ? ANONYMOUS : LOADING);
+  return data ?? (error ? UNKNOWN : LOADING);
 }

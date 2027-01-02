@@ -2,6 +2,7 @@ export type { Clip, ClipRow } from './clip';
 export {
   dailyVideosQuery,
   recentVideosQuery,
+  unseenVideosQuery,
   useClipTotal,
   useDailyClips,
   useMarkSeen,
