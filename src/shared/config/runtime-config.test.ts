@@ -12,19 +12,28 @@ describe('parseRuntimeConfig', () => {
     expect(parseRuntimeConfig(undefined)).toEqual({
       apiBaseUrl: '/api',
       instanceName: 'Cliponomicon',
+      accentColor: '#8b5cf6',
     });
   });
 
   it('keeps the values it is given and fills the rest', () => {
-    expect(parseRuntimeConfig({ instanceName: 'Clips de casa' })).toEqual({
+    expect(parseRuntimeConfig({ instanceName: 'Clips de casa', accentColor: '#0EA5E9' })).toEqual({
       apiBaseUrl: '/api',
       instanceName: 'Clips de casa',
+      accentColor: '#0EA5E9',
     });
   });
 
   it('throws on a malformed value', () => {
     expect(() => parseRuntimeConfig({ apiBaseUrl: 42 })).toThrow(/Invalid runtime config/);
   });
+
+  it.each(['purple', '#8b5', '8b5cf6', '#8b5cf6; color: red'])(
+    'throws on %s, which is not a colour as #rrggbb',
+    (accentColor) => {
+      expect(() => parseRuntimeConfig({ accentColor })).toThrow(/accentColor/);
+    },
+  );
 });
 
 describe('getRuntimeConfig', () => {

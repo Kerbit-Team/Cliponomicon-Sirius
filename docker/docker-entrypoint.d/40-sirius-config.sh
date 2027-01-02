@@ -17,7 +17,8 @@ mkdir -p "$target_dir"
 cat > "$target_dir/config.js" <<EOF
 window.__SIRIUS_CONFIG__ = {
   "apiBaseUrl": "$(json_escape "${SIRIUS_API_BASE_URL:-/api}")",
-  "instanceName": "$(json_escape "${SIRIUS_INSTANCE_NAME:-Cliponomicon}")"
+  "instanceName": "$(json_escape "${SIRIUS_INSTANCE_NAME:-Cliponomicon}")",
+  "accentColor": "$(json_escape "${SIRIUS_ACCENT_COLOR:-#8b5cf6}")"
 };
 EOF
 

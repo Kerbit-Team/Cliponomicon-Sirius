@@ -2,8 +2,8 @@
 
 **Estado:** diseño en el canvas, cuarta vuelta aplicada; falta que la mire quien conduce y
 comentarla con el equipo. Sin código. Dónde está, en la
-[ronda de diseño](rondas/2026-12-13-diseno.md). · **Ruta:** sin decidir (hoy el listado del
-frontend anterior está en `/`)
+[ronda de diseño](rondas/2026-12-13-diseno.md). · **Ruta:** `/biblioteca` (vexo, 2026-12-23);
+hoy, una página provisional
 
 ## El encargo
 
@@ -52,7 +52,7 @@ Lo que raider pidió en cada vuelta sobre el canvas, citado y con sus respuestas
 
 El listado de vídeos ya existe con filtros de título, propietario, categorías, tags, fechas y
 editado ([backend.md](../../notes/backend.md)). Falta el estado de visto para el chip y el
-filtro «Sin ver», y el orden por popularidad está sin comprobar. El número de ocultos sale de
+filtro «Sin ver». «Más populares» es `sort_by=favorite_count`; por `popularity_score` no ordena. El número de ocultos sale de
 pedir el total con la misma búsqueda y sin filtros; `total` ya viene en la respuesta.
 
 ## Decidido y descartado
@@ -73,7 +73,6 @@ pedir el total con la misma búsqueda y sin filtros; `total` ya viene en la resp
 
 ## Preguntas abiertas
 
-- La ruta: si la Home ocupa `/`, ¿la Biblioteca va en `/biblioteca`, en `/clips` o en otra?
 - ¿Qué categorías salen como chips: las de más clips, las últimas usadas o una lista fija?
 - Clips por fila pasa a Ajustes, y RNF-08 de *Solución Técnica* dice que va en la barra lateral
   o la superior. Falta que una persona actualice Outline.

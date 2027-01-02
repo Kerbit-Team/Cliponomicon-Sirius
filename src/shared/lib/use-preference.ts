@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
+import type { z } from 'zod';
 
 /**
  * A per-browser preference (card size, volume…) kept in localStorage and shared by every
@@ -49,14 +50,14 @@ function parseJson(raw: string): unknown {
 }
 
 /**
- * Reads and writes one preference. `decode` validates what storage holds, since anything may be
- * there (an older shape, a hand edit): it returns the value, or `undefined` to use `fallback`.
- * Pass a stable `decode` (module-level) so an object value keeps its identity between renders.
+ * Reads and writes one preference. `schema` validates what storage holds, since anything may be
+ * there (an older shape, a hand edit): what does not pass it is ignored and `fallback` is used.
+ * Pass a stable `schema` (module-level) so an object value keeps its identity between renders.
  */
 export function usePreference<T>(
   key: string,
   fallback: T,
-  decode: (stored: unknown) => T | undefined,
+  schema: z.ZodType<T>,
 ): readonly [value: T, setValue: (next: T) => void] {
   const raw = useSyncExternalStore(
     subscribe,
@@ -68,8 +69,9 @@ export function usePreference<T>(
     if (raw === null) {
       return fallback;
     }
-    return decode(parseJson(raw)) ?? fallback;
-  }, [raw, fallback, decode]);
+    const stored = schema.safeParse(parseJson(raw));
+    return stored.success ? stored.data : fallback;
+  }, [raw, fallback, schema]);
 
   const setValue = useCallback((next: T) => writeRaw(key, JSON.stringify(next)), [key]);
 
